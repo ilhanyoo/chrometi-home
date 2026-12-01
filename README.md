@@ -9,9 +9,10 @@ ChatGPT Sites의 `chrometi.ilhanyoo.chatgpt.site`와는 별도 소스이므로, 
 
 ## Neardia
 
-- `services/neardia.html`은 정보 유출 방지를 위해 **준비 중** 안내만 보여 줍니다(검색 제외 `noindex`).
-- 이전 소개 페이지와 이미지·영상·브랜드 키트는 공개 사이트에서 내렸습니다. 원본은 git 기록의 커밋 `9ca7fee`에 남아 있습니다.
-- 남은 파일: 메인 카드용 심벌(`assets/neardia/brand/vector/neardia-symbol.svg`)과 파비콘(`assets/neardia/brand/favicon/`).
+- 메인 카드와 `services/neardia.html`에서 출시 전 서비스 소개를 공개합니다.
+- 소개 페이지에서 사용하는 로고, 하늘의 집 이미지와 시안 영상은 `assets/neardia/`에 있습니다.
+- 실제 서비스 출시와 소개 페이지 공개는 별개입니다. 소개는 공개하되 기존 출시 예정 안내를 유지합니다.
+- 소개에 사용하지 않는 브랜드 키트 및 원본 다운로드 자료는 공개하지 않습니다.
 
 ## 딧(DIT)
 
