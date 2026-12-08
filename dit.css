@@ -232,3 +232,13 @@
 #dit .dit-card{display:grid;grid-template-columns:55px 1fr;gap:5px 12px;align-items:center;padding:10px 14px}
 #dit .dit-card img{grid-row:1/3;height:56px}#dit figcaption{grid-column:2;grid-row:1}#dit figcaption b{display:inline;margin-right:7px}
 #dit .dit-say{grid-column:2;grid-row:2;padding:4px 8px}#dit .dit-say::before{display:none}}
+
+/* Reveal the next portrait above the moving scan edge. */
+[data-dit-stage] .ditx-stage-art { overflow:hidden; }
+[data-dit-stage] .ditx-stage-art img { transition:none; clip-path:inset(var(--scan-edge,0%) 0 0); }
+[data-dit-stage] .ditx-stage-art img[hidden] { display:none; }
+[data-dit-stage] img.ditx-incoming { clip-path:inset(0 0 calc(100% - var(--scan-edge,0%))); }
+.ditx-scan-beam { pointer-events:none; position:absolute; left:9%; width:82%; bottom:calc(100% - var(--scan-edge,0%)); height:27px; opacity:0; background:linear-gradient(0deg,#ffd23f44,transparent); mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent); }
+.ditx-scan-beam::after { content:''; position:absolute; inset:auto 0 0; height:1.5px; background:#ffdf69; box-shadow:0 0 6px #ffd23f; }
+.ditx-stage[data-brand=darak] { background:#30271f; }
+.ditx-stage[data-brand=darak] .ditx-stage-say { box-shadow:4px 4px 0 #b87d42; }

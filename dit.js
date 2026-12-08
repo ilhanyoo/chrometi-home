@@ -1,6 +1,4 @@
 "use strict";
-// DIT story page: the stage takes turns between AIOudit's DIT (reading a page) and VIDEOudit's DIT (listening to a video),
-// saying the lines it says on the real progress screens; the faces grid switches between the two palettes.
 (() => {
   const stage = document.querySelector('[data-dit-stage]');
   if (stage) {
@@ -9,22 +7,53 @@
     const art = stage.querySelectorAll('[data-dit-art]');
     const brands = { aio: 'AIOudit', video: 'VIDEOudit', darak: 'daraktok' };
     const toggle = stage.querySelector('[data-dit-toggle]'), next = stage.querySelector('[data-dit-next]');
-    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let index = 0, timer = null, paused = still;
-    const show = i => {
-      index = (i + lines.length) % lines.length;
-      const line = lines[index];
-      stage.classList.toggle('is-video', line.svc === 'video');
-      art.forEach(image => { image.hidden = image.dataset.ditArt !== line.svc; });
-      tag.textContent = brands[line.svc];
-      say.textContent = line.text;
-    };
-    const run = () => { clearInterval(timer); timer = paused ? null : setInterval(() => show(index + 1), 3600); toggle.textContent = paused ? '재생' : '멈춤'; toggle.setAttribute('aria-pressed', String(paused)); };
-    toggle.addEventListener('click', () => { paused = !paused; run(); });
-    next.addEventListener('click', () => { show(index + 1); if (!paused) run(); });
-    stage.addEventListener('mouseenter', () => { if (!paused) clearInterval(timer); });
-    stage.addEventListener('mouseleave', () => { if (!paused) run(); });
-    show(0); run();
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const order = ['aio', 'video', 'darak'];
+    const beam = stage.querySelector('.ditx-scan-beam');
+    let step = 0, elapsed = 0, frame = 0, previous = null, paused = motion.matches;
+    function display() {
+      const brand = order[step % order.length];
+      const following = order[(step + 1) % order.length];
+      const captions = lines.filter(line => line.svc === brand);
+      tag.textContent = brands[brand];
+      say.textContent = captions[Math.floor(step / order.length) % captions.length].text;
+      stage.dataset.brand = brand;
+      stage.classList.toggle('is-video', brand === 'video');
+      art.forEach(image => {
+        const key = image.dataset.ditArt;
+        image.hidden = key !== brand && key !== following;
+        image.classList.toggle('ditx-incoming', key === following);
+        image.setAttribute('aria-hidden', String(key !== brand));
+      });
+    }
+    function paint() {
+      const progress = Math.max(0, Math.min(1, (elapsed - 2000) / 1600));
+      stage.style.setProperty('--scan-edge', progress * 100 + '%');
+      beam.style.opacity = Math.min(1, progress * 12, (1 - progress) * 12);
+    }
+    function tick(now) {
+      if (previous !== null) elapsed += Math.min(now - previous, 100);
+      previous = now;
+      if (elapsed >= 3600) { step++; elapsed = 0; display(); }
+      paint();
+      frame = requestAnimationFrame(tick);
+    }
+    function playback() {
+      cancelAnimationFrame(frame);
+      previous = null;
+      toggle.textContent = paused ? '재생' : '멈춤';
+      toggle.setAttribute('aria-pressed', String(paused));
+      if (!paused && !document.hidden) frame = requestAnimationFrame(tick);
+    }
+    toggle.addEventListener('click', () => { paused = !paused; playback(); });
+    next.addEventListener('click', () => {
+      if (paused) { step++; elapsed = 0; display(); }
+      else elapsed = Math.max(elapsed, 2000);
+      paint();
+    });
+    motion.addEventListener('change', () => { paused = motion.matches; playback(); });
+    document.addEventListener('visibilitychange', playback);
+    display(); paint(); playback();
   }
   const faces = document.querySelector('[data-dit-faces]');
   if (faces) {
