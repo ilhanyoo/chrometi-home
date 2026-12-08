@@ -21,6 +21,12 @@
       stage.classList.toggle('is-video', brand === 'video');
       art.forEach(image => {
         const key = image.dataset.ditArt;
+        if (key === 'look' && (key === brand || key === following)) {
+          const lookLines = lines.filter(line => line.svc === 'look');
+          const index = Math.floor((key === brand ? step : step + 1) / order.length);
+          const src = lookLines[index % lookLines.length].art;
+          if (image.getAttribute('src') !== src) image.setAttribute('src', src);
+        }
         image.hidden = key !== brand && key !== following;
         image.classList.toggle('ditx-incoming', key === following);
         image.setAttribute('aria-hidden', String(key !== brand));
