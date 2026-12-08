@@ -6,7 +6,8 @@
   if (stage) {
     const lines = JSON.parse(stage.querySelector('script[type="application/json"]').textContent);
     const say = stage.querySelector('[data-dit-line]'), tag = stage.querySelector('[data-dit-tag]');
-    const art = { aio: stage.querySelector('[data-dit-art="aio"]'), video: stage.querySelector('[data-dit-art="video"]') };
+    const art = stage.querySelectorAll('[data-dit-art]');
+    const brands = { aio: 'AIOudit', video: 'VIDEOudit', darak: 'daraktok' };
     const toggle = stage.querySelector('[data-dit-toggle]'), next = stage.querySelector('[data-dit-next]');
     const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let index = 0, timer = null, paused = still;
@@ -14,8 +15,8 @@
       index = (i + lines.length) % lines.length;
       const line = lines[index];
       stage.classList.toggle('is-video', line.svc === 'video');
-      art.aio.hidden = line.svc !== 'aio'; art.video.hidden = line.svc !== 'video';
-      tag.textContent = line.svc === 'video' ? 'VIDEOudit' : 'AIOudit';
+      art.forEach(image => { image.hidden = image.dataset.ditArt !== line.svc; });
+      tag.textContent = brands[line.svc];
       say.textContent = line.text;
     };
     const run = () => { clearInterval(timer); timer = paused ? null : setInterval(() => show(index + 1), 3600); toggle.textContent = paused ? '재생' : '멈춤'; toggle.setAttribute('aria-pressed', String(paused)); };

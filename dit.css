@@ -209,3 +209,7 @@
 }
 @media(max-width:360px){.ditx-faces{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px}}
 @media(prefers-reduced-motion:reduce){.ditx-stage-art img{transition:none}.ditx-cta a:hover{transform:none}}
+
+@media(min-width:1000px){.dit-pair,.ditx-worlds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ditx-switch button[data-palette=darak][aria-pressed=true]{background:#fff5e6;color:#483022}
+.ditx-faces img{object-fit:contain}
