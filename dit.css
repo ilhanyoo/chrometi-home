@@ -242,3 +242,10 @@
 .ditx-scan-beam::after { content:''; position:absolute; inset:auto 0 0; height:1.5px; background:#ffdf69; box-shadow:0 0 6px #ffd23f; }
 .ditx-stage[data-brand=darak] { background:#30271f; }
 .ditx-stage[data-brand=darak] .ditx-stage-say { box-shadow:4px 4px 0 #b87d42; }
+
+.dit-card.is-look,.ditx-world.is-look{background:#eef3eb;color:#21324b;box-shadow:6px 6px 0 #829783}
+.is-look .dit-say{background:#fff;color:#21324b;border:2px solid #21324b;box-shadow:3px 3px 0 #829783}
+.is-look .dit-say::before{background:#fff;border-left:2px solid #21324b;border-top:2px solid #21324b;top:-8px}
+.ditx-stage[data-brand=look]{background:#21324b}
+.ditx-stage[data-brand=look] .ditx-stage-say{box-shadow:4px 4px 0 #c1d6be}
+@media(min-width:761px){#dit .dit-pair{grid-template-columns:repeat(2,minmax(0,1fr))}.ditx-worlds{grid-template-columns:repeat(2,minmax(0,1fr))}}

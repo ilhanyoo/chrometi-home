@@ -5,10 +5,10 @@
     const lines = JSON.parse(stage.querySelector('script[type="application/json"]').textContent);
     const say = stage.querySelector('[data-dit-line]'), tag = stage.querySelector('[data-dit-tag]');
     const art = stage.querySelectorAll('[data-dit-art]');
-    const brands = { aio: 'AIOudit', video: 'VIDEOudit', darak: 'daraktok' };
+    const brands = { aio: 'AIOudit', video: 'VIDEOudit', darak: 'daraktok', look: 'LookAmigo' };
     const toggle = stage.querySelector('[data-dit-toggle]'), next = stage.querySelector('[data-dit-next]');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const order = ['aio', 'video', 'darak'];
+    const order = ['aio', 'video', 'darak', 'look'];
     const beam = stage.querySelector('.ditx-scan-beam');
     let step = 0, elapsed = 0, frame = 0, previous = null, paused = motion.matches;
     function display() {
