@@ -1,377 +1,23 @@
-const dataset=[
-  {
-    "name": "공기청정기",
-    "brands": [
-      "LG",
-      "삼성",
-      "위닉스"
-    ],
-    "pct": [
-      85,
-      71,
-      60
-    ],
-    "vid": [
-      [
-        "HAW1BlwXtTY",
-        "미세먼지 때문에 공기청정기 구매한다면 꼭 보세요! 가격대별 추천 제품 총정리",
-        "가전만랩",
-        "7:11"
-      ],
-      [
-        "xjyu43CCVww",
-        "S급 공기청정기 골라내기. 고르는 법부터 추천 제품까지!",
-        "노써치",
-        "12:53"
-      ],
-      [
-        "lRhM_hkkHIw",
-        "\"공기청정기 비싼거 안사도 되는 이유\" 2026 가성비 공기청정기 추천🔥 그냥 이거 사세요!｜공기청정기추천｜쿠쿠공기청정기｜미로공기청정기｜에어메",
-        "리뷰머신",
-        "14:26"
-      ]
-    ],
-    "rates": [
-      [
-        83,
-        92,
-        100,
-        50,
-        83
-      ],
-      [
-        58,
-        100,
-        58,
-        50,
-        83
-      ],
-      [
-        50,
-        83,
-        83,
-        17,
-        33
-      ]
-    ],
-    "options": [
-      [
-        [
-          "HAW1BlwXtTY",
-          "미세먼지 때문에 공기청정기 구매한다면 꼭 보세요! 가격대별 추천 제품 총정리",
-          "가전만랩",
-          "7:11"
-        ],
-        [
-          "xjyu43CCVww",
-          "S급 공기청정기 골라내기. 고르는 법부터 추천 제품까지!",
-          "노써치",
-          "12:53"
-        ],
-        [
-          "lRhM_hkkHIw",
-          "\"공기청정기 비싼거 안사도 되는 이유\" 2026 가성비 공기청정기 추천🔥 그냥 이거 사세요!｜공기청정기추천｜쿠쿠공기청정기｜미로공기청정기｜에어메",
-          "리뷰머신",
-          "14:26"
-        ]
-      ],
-      [
-        [
-          "Ww39nfcX7fQ",
-          "“구매 전 필수 시청!“ 2026년 공기청정기 제발 이렇게 사세요🔥｜공청기｜가성비공기청정기｜공기청정기추천｜샤오미｜삼성｜LG｜다이슨｜위닉스｜위니",
-          "리뷰머신",
-          "10:50"
-        ],
-        [
-          "aqrno5B1UuM",
-          "K-공기청정기의 위엄? 마케팅팀 대신 연막탄 터트려봄. 공기청정기 8종 성능비교!",
-          "노써치",
-          "13:14"
-        ],
-        [
-          "PSDPlZu0GE8",
-          "공청기에 수백만원 쓴 인간을 정착하게 만든 5가지 이유! 다이슨 빅+콰이엇 포름알데히드 공기청정기 리뷰ㅣ니돈내맘",
-          "귀곰",
-          "11:41"
-        ]
-      ],
-      [
-        [
-          "lRhM_hkkHIw",
-          "\"공기청정기 비싼거 안사도 되는 이유\" 2026 가성비 공기청정기 추천🔥 그냥 이거 사세요!｜공기청정기추천｜쿠쿠공기청정기｜미로공기청정기｜에어메",
-          "리뷰머신",
-          "14:26"
-        ],
-        [
-          "HAW1BlwXtTY",
-          "미세먼지 때문에 공기청정기 구매한다면 꼭 보세요! 가격대별 추천 제품 총정리",
-          "가전만랩",
-          "7:11"
-        ],
-        [
-          "eVOvbL-s2Aw",
-          "26년 공기청정기 추천 구매가이드 | 가성비공기청정기｜공기청정기추천｜샤오미｜삼성｜LG｜다이슨｜위닉스",
-          "리뷰아재",
-          "11:54"
-        ]
-      ]
-    ]
-  },
-  {
-    "name": "선크림",
-    "brands": [
-      "라운드랩",
-      "닥터지",
-      "에스트라"
-    ],
-    "pct": [
-      54,
-      48,
-      29
-    ],
-    "vid": [
-      [
-        "ceS3gQ6IqjM",
-        "2026 선크림 판도변화 총정리, 20년차 BM이 성분부터 제형까지 비교분석 후 고른 선크림 추천 Top 9종",
-        "수리얼 SUREAL",
-        "14:56"
-      ],
-      [
-        "BtHmub08FZY",
-        "[SUB]요청폭주🔥2026 톤업 선크림 왕중왕전🥇21개 장단점비교 정리 (광고X) Highly Requested 🔥 2026 Tone-Up",
-        "소살 Sora Salon",
-        "19:21"
-      ],
-      [
-        "bDX4hpxXlYc",
-        "[SUB] 2026 선크림 왕중왕전🔥 결국 1등은 이겁니다! (22개 비교) 2026 Sunscreen Showdown🔥 The Ultima",
-        "소살 Sora Salon",
-        "17:16"
-      ]
-    ],
-    "rates": [
-      [
-        50,
-        67,
-        75,
-        17,
-        33
-      ],
-      [
-        42,
-        58,
-        67,
-        17,
-        33
-      ],
-      [
-        33,
-        17,
-        67,
-        0,
-        0
-      ]
-    ],
-    "options": [
-      [
-        [
-          "ceS3gQ6IqjM",
-          "2026 선크림 판도변화 총정리, 20년차 BM이 성분부터 제형까지 비교분석 후 고른 선크림 추천 Top 9종",
-          "수리얼 SUREAL",
-          "14:56"
-        ],
-        [
-          "BtHmub08FZY",
-          "[SUB]요청폭주🔥2026 톤업 선크림 왕중왕전🥇21개 장단점비교 정리 (광고X) Highly Requested 🔥 2026 Tone-Up",
-          "소살 Sora Salon",
-          "19:21"
-        ],
-        [
-          "bDX4hpxXlYc",
-          "[SUB] 2026 선크림 왕중왕전🔥 결국 1등은 이겁니다! (22개 비교) 2026 Sunscreen Showdown🔥 The Ultima",
-          "소살 Sora Salon",
-          "17:16"
-        ]
-      ],
-      [
-        [
-          "MoLjUnnhI6M",
-          "\"선크림 100개 직접 써보고 골랐습니다\" | 2026 남자 선크림 총정리 ✅",
-          "스완SWAN_현실남자관리",
-          "8:26"
-        ],
-        [
-          "obj7xGT6GvM",
-          "[SUB] 만원대부터 48만원까지.. ☀️선크림 200만원치☀️ 내돈내산 리뷰⎪2026 선크림 종결판",
-          "유리하다",
-          "19:43"
-        ],
-        [
-          "0B18b5qx1ac",
-          "선크림 100개 넘게 써보고 만든 선크림 티어리스트",
-          "스완SWAN_현실남자관리",
-          "17:34"
-        ]
-      ],
-      [
-        [
-          "MoLjUnnhI6M",
-          "\"선크림 100개 직접 써보고 골랐습니다\" | 2026 남자 선크림 총정리 ✅",
-          "스완SWAN_현실남자관리",
-          "8:26"
-        ],
-        [
-          "BtHmub08FZY",
-          "[SUB]요청폭주🔥2026 톤업 선크림 왕중왕전🥇21개 장단점비교 정리 (광고X) Highly Requested 🔥 2026 Tone-Up",
-          "소살 Sora Salon",
-          "19:21"
-        ],
-        [
-          "rhQrmiA_t-Q",
-          "브랜드 관계자 시청금지🚫 올영 선크림 13종 UV 테스트🔥 자차 안 되는 유명 제품 걸러드림;; (지성, 여드름, 민감성,유기자차,무기자차,",
-          "조말랭Jomalraeng",
-          "25:39"
-        ]
-      ]
-    ]
-  },
-  {
-    "name": "커피 원두",
-    "brands": [
-      "프릳츠",
-      "테라로사",
-      "모모스"
-    ],
-    "pct": [
-      42,
-      50,
-      35
-    ],
-    "vid": [
-      [
-        "9DygnieuWts",
-        "커피 원두에 5,000만 원 쓰고 알게 된 실패하지 않는 원두 구매처와 원두 추천",
-        "양지원ㅣ커피 브루잉 다이어리",
-        "16:54"
-      ],
-      [
-        "L-aLFzSdq0o",
-        "커피원두에 1억넘게 쓴 바리스타가 30개 원두 싹 다 마셔보고 분석했습니다. 실패없는 TOP3 홈카페 원두 추천은?(마켓컬리)",
-        "커피는 오로지 맛 | 핸드드립 도하커피",
-        "26:02"
-      ],
-      [
-        "yz1v8dcQT8A",
-        "마켓컬리 산미 없는 고소한 원두 TOP 5 (1위는 무조건 사세요!)",
-        "람쥐의 홈카페 및 커피하는 람쥐",
-        "20:48"
-      ]
-    ],
-    "rates": [
-      [
-        58,
-        83,
-        17,
-        0,
-        17
-      ],
-      [
-        42,
-        83,
-        58,
-        17,
-        17
-      ],
-      [
-        33,
-        83,
-        8,
-        17,
-        17
-      ]
-    ],
-    "options": [
-      [
-        [
-          "9DygnieuWts",
-          "커피 원두에 5,000만 원 쓰고 알게 된 실패하지 않는 원두 구매처와 원두 추천",
-          "양지원ㅣ커피 브루잉 다이어리",
-          "16:54"
-        ],
-        [
-          "L-aLFzSdq0o",
-          "커피원두에 1억넘게 쓴 바리스타가 30개 원두 싹 다 마셔보고 분석했습니다. 실패없는 TOP3 홈카페 원두 추천은?(마켓컬리)",
-          "커피는 오로지 맛 | 핸드드립 도하커피",
-          "26:02"
-        ],
-        [
-          "yz1v8dcQT8A",
-          "마켓컬리 산미 없는 고소한 원두 TOP 5 (1위는 무조건 사세요!)",
-          "람쥐의 홈카페 및 커피하는 람쥐",
-          "20:48"
-        ]
-      ],
-      [
-        [
-          "xrNlCJouGvw",
-          "원두에만 2천만원 태운 직장인이 알려 드립니다 | 원두맛집 (모모스커피, 언스페셜티, 홈바리스타클럽, 로스터리향초)",
-          "모닝커피",
-          "14:23"
-        ],
-        [
-          "rUtxUYj72JY",
-          "이거 모르고 커피 먹어? 커피원두 원산지별 특징",
-          "커피 배우는 남자",
-          "3:01"
-        ],
-        [
-          "Um4U8T1EwJY",
-          "뭘 사야할지 모르는 당신에게 추천하는 맛도리 커피 원두",
-          "안스타",
-          "13:24"
-        ]
-      ],
-      [
-        [
-          "xNfmgTOncjY",
-          "역대급 난이도의 코스트코 가성비 원두 티어표...Top 3 정말 맛있네요",
-          "안스타",
-          "21:08"
-        ],
-        [
-          "Um4U8T1EwJY",
-          "뭘 사야할지 모르는 당신에게 추천하는 맛도리 커피 원두",
-          "안스타",
-          "13:24"
-        ],
-        [
-          "yz1v8dcQT8A",
-          "마켓컬리 산미 없는 고소한 원두 TOP 5 (1위는 무조건 사세요!)",
-          "람쥐의 홈카페 및 커피하는 람쥐",
-          "20:48"
-        ]
-      ]
-    ]
-  }
-];
-const titles=[['가격대별 공기청정기 추천','S급 공기청정기 고르는 법','가성비 공기청정기 추천'],['선크림 성분과 제형 비교','톤업 선크림 21종 비교','선크림 22종 비교'],['실패 없는 원두 구매처와 추천','홈카페 원두 30종 비교','산미 없는 고소한 원두 5종']];
-function still(k,i){
-const g=['#8299bc','#e4d5bc','#677b89','#9baedd','#e4b79a','#f5d7b0','#aa7856','#68625d','#6b819a'][k*3+i];
-const air='<ellipse rx="43" ry="8" cy="28" fill="#0b1328" opacity=".32"/><path d="M-29 19 V-51H29V19C28 33-28 33-29 19" fill="url(#metal)"/><path d="M-29 -27 Q0 -16 29 -27V19C28 33-28 33-29 19" fill="url(#dots)" opacity=".45"/><ellipse rx="29" ry="10" cy="-51" fill="#e2e8f2"/><ellipse rx="25" ry="8" cy="-51" fill="#131b24"/><ellipse rx="12" ry="4" cy="-51" fill="#8598b0"/><path d="M-29 -34 Q0 -24 29 -34" fill="none" stroke="#121d28" stroke-width="2"/><path d="M-5 -30H6" stroke="#5ce2ff" stroke-width="2"/>';
-const sun='<path d="M-16 15L-24 -66H24L16 15Z" fill="url(#metal)"/><path d="M-16 15H16V30H-16" fill="#37456d"/><path d="M-23 -61H23" stroke="#838caf"/><circle r="9" cy="-33" fill="#f19157"/><path d="M-10 -13H10M-10 -8H10" stroke="#485065" stroke-width="2"/>';
-const coffee='<ellipse rx="59" ry="27" cy="4" fill="#e9e3db"/><ellipse rx="46" ry="22" fill="#bab3ac"/><path d="M32 -24Q67 -35 49 -10L32 -4" stroke="white" fill="none" stroke-width="9"/><path d="M-40 -32Q-39 10 -16 10Q32 21 40 -32" fill="url(#metal)"/><ellipse rx="40" ry="18" cy="-32" fill="white"/><ellipse rx="35" ry="14" cy="-31" fill="#572a15" stroke="#bb7443" stroke-width="3"/><path d="M0 -22 Q-32 -34 -10 -38 Q-5 -39 0 -34 Q8 -43 18 -35Q21 -30 0 -22" fill="#f9dab1"/>';
-let body=[air,sun,coffee][k];
-const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 108"><defs><linearGradient id="metal"><stop stop-color="#87929e"/><stop offset=".28" stop-color="#f7fbff"/><stop offset=".58" stop-color="#e7e8ec"/><stop offset="1" stop-color="#586274"/></linearGradient><linearGradient id="wall" x2="1" y2=".65"><stop stop-color="'+g+'"/><stop offset=".6" stop-color="'+g+'" stop-opacity=".7"/><stop offset="1" stop-color="#172232" stop-opacity=".4"/></linearGradient><pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle r="1" cx="2" cy="2" fill="#101722"/></pattern></defs><path fill="#17202b" d="M0 0H192V108H0z"/><path fill="url(#wall)" d="M0 0H192V108H0z"/><path fill="#ffffff" opacity=".15" d="M0 0H64L20 108H0M68 0H93L49 108H24M0 78L192 63V108H0Z"/><g transform="translate(49 65) scale(.76) rotate('+[0,-11,5][k]+')">'+body+'</g><g transform="translate('+(i==1?135:110)+' 67) scale('+(i==2?1.38:1.04)+') rotate('+[0,12,-11][k]+')">'+body+'</g></svg>';
-return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg).replaceAll('(','%28').replaceAll(')','%29');
-}
+// Generated by the public-rank refresh job. No user or diagnostic data is collected.
+const {ai:aiFeed,video:videoFeed}=window.chrometiRanks;
+const dataset=aiFeed.categories.map((entry,i)=>({...entry,options:videoFeed.categories[i].options}));
+const platformImages=Array.from(document.querySelectorAll('.intro .platforms img'));
+const answerTotal=dataset[0].answers;
+const dates=[...aiFeed.dates].sort();
+const dateLabel=date=>date.slice(0,10).replaceAll('-','.');
+const aiDates=[...new Set([dates[0],dates.at(-1)])].map(dateLabel).join(' – ');
+const asText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 function rows(k,v){
  const d=dataset[k];return d.brands.map((brand,i)=>{
- let [id,title,channel,time]=d.vid[i];
- return '<div class="line"><small>0'+(i+1)+'</small>'+(v?'<span class="thumb" style="background-image:url('+still(k,i)+')"><em>'+time+'</em></span><div class="vn"><b>'+titles[k][i]+'</b><span>'+channel+'</span></div>':'<b>'+brand+'</b><div class="bar"><i style="--val:'+d.pct[i]+'%"></i></div><strong>'+d.pct[i]+'%</strong>')+'</div>'
+ const [id,title,channel,time]=d.options[query][i];
+ const photo=['purifier','sunscreen','coffee'][k]+'-'+(i+1);
+ const position=v?i+1:d.positions[i];
+ const label=(v||!d.tied[i]?'':'공동 ')+String(position).padStart(2,'0');
+ return '<div class="line"><small>'+label+'</small>'+(v?'<span class="thumb '+photo+'" aria-hidden="true"><em>'+asText(time)+'</em></span><div class="vn"><b>'+asText(title.replace(/^\[SUB\]\s*/,''))+'</b><span>'+asText(channel)+'</span></div>':'<b>'+asText(brand)+'</b><div class="bar"><i style="--val:'+d.pct[i]+'%"></i></div><strong>'+d.pct[i]+'%</strong>')+'</div>'
  }).join('')
 }
 function pane(k,v){
- return '<div class="topline"><img src="'+(v?'./assets/flow/videoudit.svg':'./assets/flow/aioudit.svg')+'" alt="'+(v?'VIDEOudit':'AIOudit')+'"><span>'+(v?'유튜브 검색 순위':'AI 추천 순위')+'</span></div><div class="subline"><span>'+(v?'상위 영상':'브랜드')+'</span><span>'+(v?'한국 · 비개인화 검색':'AI 답변 48개 · 언급률')+'</span></div><div class="results">'+rows(k,v)+'</div><div class="shine"></div>'
+ return '<div class="topline"><img src="'+(v?'./assets/flow/videoudit.svg':'./assets/flow/aioudit.svg')+'" alt="'+(v?'VIDEOudit':'AIOudit')+'"><span>'+(v?'유튜브 검색 순위':'AI 추천 순위')+'</span></div><div class="subline"><span>'+(v?'상위 영상':'브랜드')+'</span><span>'+(v?'한국 · 비개인화 검색':'AI 답변 언급률')+'</span></div><div class="results">'+rows(k,v)+'</div><div class="shine"></div>'
 }
 
 
@@ -391,17 +37,25 @@ const demos=[
 ];
 function select(group,index){all(group+' button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index))}
 let engine=0,query=0;
-function rankRows(){
+$('.stat small').textContent='AIOudit　'+aiDates+' 측정';
+$('.second .panel>small').textContent=dateLabel(videoFeed.measured)+' 한국 비개인화 검색　·　품목별 예시 사진';
+function rankRows(engineOnly=false){
+ all('.engines button').forEach((b,i)=>b.setAttribute('aria-pressed',engine===i+1));
+ $('.first .panel>small').textContent=(engine?dateLabel(aiFeed.dates[engine-1]):aiDates)+' 측정　·　AIOudit';
  const d=dataset[topic],names=['ChatGPT','Gemini','Claude','네이버','Google'],q=['추천','후기','가성비 추천'][query],videos=d.options[query];
  const a=$('.tables .a'),v=$('.tables .v');
- a.querySelector('.subline').innerHTML='<span>종합 순위</span><span>'+(engine?names[engine-1]+' 답변 '+(engine<=3?12:6)+'개':'AI 답변 48개')+' · 언급률</span>';
- a.querySelector('.results').innerHTML=rows(topic,false);
- if(engine)all('.tables .a .line').forEach((el,i)=>{let pct=d.rates[i][engine-1]+'%';el.querySelector('strong').textContent=pct;el.querySelector('i').style.setProperty('--val',pct)});
+ a.querySelector('.subline').innerHTML='<span>종합 순위</span><span>'+(engine?names[engine-1]+' 답변 '+d.counts[engine-1]+'개':'AI 답변 '+d.answers+'개')+' · 언급률</span>';
+ all('.tables .a .line').forEach((el,i)=>{
+  const pct=(engine?d.rates[i][engine-1]:d.pct[i])+'%';
+  el.querySelector('strong').textContent=pct;
+  el.querySelector('i').style.setProperty('--val',pct)
+ });
  $('.tables article p').textContent=engine?'종합 순위에 오른 세 브랜드를 '+names[engine-1]+' 답변에서 얼마나 자주 언급했는지 비교한 결과입니다.':'다섯 AI의 답변에서 브랜드가 언급된 비율과 등장 순서를 함께 반영한 순위입니다.';
+ if(engineOnly)return;
  v.querySelector('.results').innerHTML=rows(topic,true);
  all('.tables .v .line').forEach((l,i)=>{
- let [id,title,ch,len]=videos[i],a=document.createElement('a');a.className=l.className;a.innerHTML=l.innerHTML;a.target='_blank';a.rel='noopener';a.title=title;a.href='https://www.youtube.com/watch?v='+id;
- if(query){a.querySelector('.vn b').textContent=title.replace(/^\[SUB\]\s*/,'');a.querySelector('.vn span').textContent=ch;a.querySelector('em').textContent=len}
+ let [id,title]=videos[i],a=document.createElement('a');a.className=l.className;a.innerHTML=l.innerHTML;a.target='_blank';a.rel='noopener';a.title=title;a.href='https://www.youtube.com/watch?v='+id;
+
  l.replaceWith(a)});
  $('.tables article+article p').textContent='한국에서 ‘'+d.name+' '+q+'’을 검색했을 때 상위에 나온 영상입니다. 영상을 선택해 원본을 볼 수 있어요.';
  if(!reduce.matches&&!paused){gsap.from('.tables .line',{opacity:0,x:12,stagger:.036,duration:.38,ease:'power3.out'});gsap.from('.tables .bar i',{scaleX:0,duration:.56,stagger:.08,ease:'power3.out'})}
@@ -410,8 +64,25 @@ function ranks(k){
  select('#topics',k);topic=k;
  $('.tables .a').innerHTML=pane(k,false);$('.tables .v').innerHTML=pane(k,true);
  for(let [n,title,options] of [[0,'AI별 언급률',['AI 5곳 종합','ChatGPT','Gemini','Claude','네이버','Google']],[1,'유튜브 검색어',['추천','후기','가성비 추천'].map(s=>dataset[k].name+' '+s)]]){
- let x=all('.tables .topline')[n];x.insertAdjacentHTML('afterend','<label class="opt"><span>'+title+'</span><span class="picker"><select aria-label="'+title+'">'+options.map((o,i)=>'<option value="'+i+'">'+o+'</option>').join('')+'</select><svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span></label>');
- let sel=x.nextElementSibling.querySelector('select');sel.value=n?query:engine;sel.onchange=()=>{if(n)query=+sel.value;else engine=+sel.value;rankRows()}
+ let x=all('.tables .topline')[n];x.insertAdjacentHTML('afterend','<div class="opt"><span>'+title+'</span><span class="picker"><select aria-label="'+title+'">'+options.map((o,i)=>'<option value="'+i+'">'+o+'</option>').join('')+'</select><svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span></div>');
+ const opt=x.nextElementSibling;
+ const sel=opt.querySelector('select');
+ if(n){
+  opt.firstChild.prepend(platformImages[5].cloneNode());
+ }else{
+  const buttons=document.createElement('div');
+  buttons.className='engines';
+  platformImages.slice(0,5).forEach((img,j)=>{
+   const b=document.createElement('button');
+   b.title=img.alt+' 언급률';
+   b.setAttribute('aria-label',b.title);
+   b.append(img.cloneNode());
+   b.onclick=()=>{engine=engine===j+1?0:j+1;sel.value=engine;rankRows(true)};
+   buttons.append(b);
+  });
+  opt.firstChild.replaceWith(buttons);
+ }
+ sel.value=n?query:engine;sel.onchange=()=>{if(n)query=+sel.value;else engine=+sel.value;rankRows(!n)}
  }
  rankRows()
 }
@@ -458,7 +129,7 @@ function drawWave(){
  const point=(x,s,k)=>{
  let z=x*2-1,e=Math.pow(Math.abs(z),1.12),f=(W/H<1?.62:1);
  const l=x<.5?-1:1;
- const core=.653+(W/H<1?.0:.004);
+ const core=W/H<1?.45:.495;
  let delta=k==0?(-.112*Math.sin(4.8*x+1.03)*e+.124*Math.cos(6.2*x-1.82)*e+.067*Math.sin(9.5*x-.44)*Math.abs(z)):(.135*Math.sin(7.3*x+1.1)*e-.045*Math.cos(10*x)*Math.abs(z));
  const spread=(.018+.285*e)*Math.sin(s*2.6+(k?.5:0)+x*3.8+s*e*.95);
  return H*(core+f*(delta+spread+.014*Math.sin(11*x+s*6+k*1.7)+.18*s*s*s*e*l))
@@ -508,6 +179,7 @@ $('.tiles').innerHTML='<i></i>'.repeat(48);
 function sceneAt(i){
  if(i===index)return;
  index=i;stage.dataset.step=i;
+ if(!playing&&$('.playback'))playback(false);
  const active=i<4?i:i===7?5:4;
  scenes.forEach((el,j)=>el.inert=j!==active);
  phases.forEach((el,j)=>el.setAttribute('aria-hidden',i!==j+4));
@@ -546,6 +218,7 @@ function create(){
  t.set('.intro',{autoAlpha:1},0)
  .to('.query .pointer',{xPercent:-18,yPercent:-15,scale:.81,duration:.18},0)
  .to('.submit',{scale:.84,yoyo:true,repeat:1,duration:.08},.11)
+ .to('.service-brief',{autoAlpha:0,yPercent:19,stagger:.04,duration:.25},.03)
  .to('.scroll',{autoAlpha:0,yPercent:30,duration:.22},0)
  .to('.front>*',{autoAlpha:0,yPercent:-100,stagger:.038,scale:1.074,duration:.35},.055)
  .to('.query',{y:'-9vh',scale:1.12,duration:.28,ease:'power1.in'},.045)
@@ -565,7 +238,7 @@ function create(){
  out('.stat .suptitle,.stat p,.stat small',1.06,1.42,{yPercent:-53});
  out('.stat strong',1.13,1.62,{scale:2.23,xPercent:-27,rotationY:21});
  t.set('.tally',{autoAlpha:0},1.69)
- .to('.waves',{scale:1.21,yPercent:11,xPercent:-5,rotation:-4,opacity:.26,duration:.83},1.1)
+ .to('.waves',{scale:1.21,yPercent:25,xPercent:-5,rotation:-4,opacity:.26,duration:.83},1.1)
  .to('.aura',{xPercent:25,yPercent:-5,scale:1,opacity:.62,duration:.83},1.09);
  inView('.first',1.36,1.71);
  inView('.first .panel',1.33,1.94,{rotationY:-29,rotation:3,xPercent:54,yPercent:9,scale:.69});
@@ -578,7 +251,7 @@ function create(){
  .set('.first',{autoAlpha:0},2.66)
  .to('.grid',{xPercent:-7,scale:1.46,opacity:.83,duration:.41},2.05)
  .to('.grid',{xPercent:-14,scale:1.3,opacity:.55,duration:.47},2.46)
- .to('.waves',{rotation:5,xPercent:5,scale:1.32,yPercent:9,duration:.91},2.04)
+ .to('.waves',{rotation:5,xPercent:5,scale:1.32,yPercent:25,duration:.91},2.04)
  .to('.aura',{xPercent:3,yPercent:4,opacity:.91,duration:.42},2.04)
  .to('.aura',{xPercent:26,yPercent:-3,opacity:.53,duration:.48},2.46)
  .set('.second',{autoAlpha:1},2.29);
@@ -623,7 +296,7 @@ function create(){
  out('.phases,.links',6.025,6.37,{yPercent:-45});
  out('.editor',6.085,6.51,{scale:.74,rotationX:22,yPercent:-29});
  t.set('.examine',{autoAlpha:0},6.52)
- .to('.waves',{scale:1.08,opacity:.55,yPercent:13,rotation:0,duration:.9},6.04)
+ .to('.waves',{scale:1.08,opacity:.55,yPercent:32,rotation:0,duration:.9},6.04)
  .to('.grid',{scale:1.36,opacity:.32,duration:.84},6.05)
  .to('.aura',{scale:1.55,opacity:.84,yPercent:1,xPercent:0,duration:.42},6.01)
  .to('.aura',{scale:1.12,opacity:.32,yPercent:6,duration:.53},6.43)
@@ -644,7 +317,7 @@ function render(n){
  const v=reduce.matches?i:base+(.55*u+.45*ramp(u));
  sequence.time(v,true);crop(v);sceneAt(i);
  if(v<=1.75){
- const value=String(Math.min(48,Math.max(1,Math.round((v-.42)*101))));
+ const value=String(Math.min(answerTotal,Math.max(1,Math.round((v-.42)*answerTotal/.48))));
  if(value!==stat.textContent)stat.textContent=value;
  }
  bars.forEach((el,j)=>{let x='scaleX('+clamp(n-j+1)+')';if(el.style.transform!==x)el.style.transform=x});
@@ -726,7 +399,7 @@ function go(i){
   .call(()=>position(1)).to(veil,{opacity:0,duration:.32,ease:'power2.out'})
  }else{
   const curve={p:0};
-  anim.to(curve,{p:1,duration:i>7?.67:.9,ease:'sine.inOut',onUpdate(){position(curve.p)}})
+  anim.to(curve,{p:1,duration:i>7 ? .67 : playing ? .68 : .9,ease:'sine.inOut',onUpdate(){position(curve.p)}})
  }
 }
 all('[data-go]').forEach(el=>el.onclick=e=>{e.preventDefault();go(+el.dataset.go)});
@@ -742,6 +415,70 @@ addEventListener('resize',()=>{
  dimensions();measure();readScroll();clearTimeout(resizeJob);resizeJob=setTimeout(drawWave,120)
 });
 reduce.onchange=()=>{stopMotion();example(mode,item);readScroll()};
+
+// The film uses the same reversible timeline as manual scrolling.
+const player=$('.playback');
+let playing=false, timer=0, autoWeb=false;
+const holds=[3400,820,1650,1830,1700,1950,3450];
+function cue(delay){
+ clearTimeout(timer);
+ if(!playing||document.hidden)return;
+ timer=setTimeout(advance,delay);
+}
+function playback(on){
+ playing=on;
+ const label=playing?'자동 재생 일시정지':index===7?'처음부터 다시 재생':'자동 재생';
+ player.title=label;
+ player.setAttribute('aria-label',label);
+ player.classList.toggle('running',on);
+ clearTimeout(timer);
+ if(on)cue(holds[index]||300);
+}
+function advance(){
+ if(!playing||document.hidden)return;
+ if(anim||down||settling){cue(90);return}
+ if(index===2&&engine<5){
+  $('.a select').value=++engine;
+  rankRows(true);cue(1150);return;
+ }
+ if(index===3&&query<2){
+  $('.v select').value=++query;
+  rankRows();cue(1700);return;
+ }
+ if(index===6&&!autoWeb&&mode===1){
+  autoWeb=true;example(0,0);cue(3700);return;
+ }
+ if(index===7){playback(false);return}
+ const dest=index+1;
+ go(dest);
+ if(dest===7)playback(false);
+ else cue(holds[dest]+(reduce.matches?0:690));
+}
+function manual(){if(playing)playback(false)}
+player.onclick=()=>{
+ if(playing){playback(false);return}
+ if(index===7){
+  engine=query=0;autoWeb=false;ranks(0);example(1,1);go(0);
+  playback(true);cue(holds[0]+600);
+ }else playback(true);
+};
+document.addEventListener('pointerdown',e=>{if(!player.contains(e.target))manual()},true);
+document.addEventListener('wheel',manual,{passive:true});
+document.addEventListener('touchmove',manual,{passive:true});
+document.addEventListener('keydown',e=>{
+ if(!e.metaKey&&!e.ctrlKey&&!e.altKey&&!player.contains(e.target))manual();
+ if(e.key==='Escape')manual();
+},true);
+document.addEventListener('click',e=>{if(!player.contains(e.target))manual()},true);
+document.addEventListener('visibilitychange',()=>cue(holds[index]));
+$('.query').addEventListener('click',()=>{
+ if(!reduce.matches){
+  engine=query=0;autoWeb=false;ranks(0);example(1,1);playback(true);cue(1450)
+ }
+});
+addEventListener('hashchange',manual);
+addEventListener('pagehide',manual);
+reduce.addEventListener('change',manual);
 dimensions();measure();lastY=scrollY;goal=7*clamp(scrollY/limit);render(goal);
 document.fonts.ready.then(measure);
 
@@ -768,3 +505,5 @@ dimensions();
 measure();
 openSection();
 addEventListener('hashchange',openSection);
+
+playback(!location.hash&&!reduce.matches&&scrollY<2);

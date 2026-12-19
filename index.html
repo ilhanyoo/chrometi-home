@@ -16,10 +16,11 @@
   <link rel="manifest" href="./site.webmanifest?v=chrometi-1">
   <link rel="canonical" href="https://chrometi.com/">
   <link rel="preload" href="./assets/flow/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/flow/home.css?v=ed3963e094">
+  <link rel="stylesheet" href="./assets/flow/home.css?v=980d8de35c">
   <script defer src="./assets/flow/gsap.min.js?v=a54d1eac09"></script>
   <script defer src="./assets/flow/motion.js?v=631dbfc698"></script>
-  <script defer src="./assets/flow/home.js?v=638b8d4847"></script>
+  <script defer src="./assets/flow/ranks.js"></script>
+  <script defer src="./assets/flow/home.js?v=d14daa4a81"></script>
 </head><body>
 <a class="skip-link" href="#main">본문으로 이동</a>
 <header><a data-go="0" href="#search" aria-label="크로메티 첫 화면"><img class="logo" src="./assets/chrometi-logo-on-dark.svg" alt="CHROMETI"></a>
@@ -32,9 +33,8 @@
 <div class="waves" aria-hidden="true"><canvas></canvas><div id="stars"></div></div>
 <section class="shot intro" aria-label="검색">
 <div class="front">
-<div class="duo"><img src="./assets/flow/aioudit.svg" alt="AIOudit"><i>×</i><img src="./assets/flow/videoudit.svg" alt="VIDEOudit"></div>
 <h1>우리 브랜드, <span>어디에 뜰까?</span></h1>
-<p>AI와 유튜브에서 우리 브랜드가 보이는지,<br class="phone"> 무엇을 고치면 좋을지 확인하세요.</p>
+<p>AI가 추천하는 브랜드와 유튜브 검색 상위 영상을<br class="phone"> 한눈에 비교하세요.</p>
 </div>
 <button class="query" data-go="1" aria-label="공기청정기 추천 검색 결과로 이동"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="mag"><circle cx="10.4" cy="10.4" r="7.7"/><path d="M16 16l6 6"/></svg><b>공기청정기 추천</b><span class="submit"><svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span><svg viewBox="0 0 96 110" class="pointer" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
@@ -43,24 +43,34 @@
 <linearGradient id="pe"><stop stop-color="#485fb3"/><stop offset=".35" stop-color="#9eb9fe"/><stop offset=".71" stop-color="#2e4288"/><stop offset="1" stop-color="#c9deff"/></linearGradient>
 </defs>
 <g transform="rotate(-10 46 51)"><path d="M17 7L85 69Q90 78 82 79L52 74L28 99Q19 105 18 94L12 12Z" fill="url(#pe)" stroke="#acbfff" stroke-width="1.7"/><path d="M17 6L85 66Q87 71 81 71L48 66L22 92Q17 94 17 89L12 10Q12 5 17 6" fill="url(#pl)" stroke="white" stroke-width="2"/><path d="M15 8L49 65L82 70Z" fill="url(#pr)"/><path d="M16 8L49 65L20 91" stroke="#f4f8ff" stroke-width="1.3" fill="none"/></g></svg></button>
-<button class="scroll" data-go="1">스크롤해서 살펴보기 <svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg></button>
+<div class="services" aria-label="서비스 소개 및 바로가기"><article class="service-brief">
+<a class="mascot" href="https://aioudit.com/" target="_blank" rel="noopener" aria-label="AIOudit 홈페이지"><picture><source media="(prefers-reduced-motion:reduce)" srcset="./assets/flow/dit-aio.png"><img src="./assets/flow/dit-aio-wave.webp" width="360" height="360" alt="인사하는 AIOudit 딧"></picture></a>
+<div><a class="site-name" href="https://aioudit.com/" target="_blank" rel="noopener">AIOudit <svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+<p>AI 답변에 내 페이지가 빠진 이유와<br>고칠 문장을 확인하세요.</p>
+<div class="direct"><a href="https://aioudit.com/" target="_blank" rel="noopener" aria-label="AIOudit 바로가기">바로가기 <svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a><a href="./services/aioaudit.html" aria-label="AIOudit 서비스 소개">서비스 소개</a></div></div></article>
+<article class="service-brief">
+<a class="mascot" href="https://videoudit.com/" target="_blank" rel="noopener" aria-label="VIDEOudit 홈페이지"><picture><source media="(prefers-reduced-motion:reduce)" srcset="./assets/flow/dit-video.png"><img src="./assets/flow/dit-video-wave.webp" width="360" height="360" alt="인사하는 VIDEOudit 딧"></picture></a>
+<div><a class="site-name" href="https://videoudit.com/" target="_blank" rel="noopener">VIDEOudit <svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+<p>유튜브 검색을 위해 제목부터<br>자막까지 점검하세요.</p>
+<div class="direct"><a href="https://videoudit.com/" target="_blank" rel="noopener" aria-label="VIDEOudit 바로가기">바로가기 <svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a><a href="./services/videoudit.html" aria-label="VIDEOudit 서비스 소개">서비스 소개</a></div></div></article></div>
+<div class="scroll platforms" role="group" aria-label="순위 비교 플랫폼"><span><img src="./assets/flow/chatgpt.svg" alt="ChatGPT" width="24" height="24"><b aria-hidden="true">ChatGPT</b></span><span><img src="./assets/flow/gemini.svg" alt="Gemini" width="24" height="24"><b aria-hidden="true">Gemini</b></span><span><img src="./assets/flow/claude.svg" alt="Claude" width="24" height="24"><b aria-hidden="true">Claude</b></span><span><img src="./assets/flow/naver.svg" alt="NAVER" width="24" height="24"><b aria-hidden="true">NAVER</b></span><span><img src="./assets/flow/google.svg" alt="Google" width="24" height="24"><b aria-hidden="true">Google</b></span><span><img src="./assets/flow/youtube.svg" alt="YouTube" width="24" height="24"><b aria-hidden="true">YouTube</b></span></div>
 </section>
 <section class="shot tally" aria-label="측정 데이터">
 <div class="tiles" aria-hidden="true"></div>
-<div class="stat"><div class="suptitle">공기청정기 하나를 두고 모은 AI 답변</div><strong>48</strong><p>ChatGPT · Gemini · Claude · 네이버 · Google</p><small>AIOudit　 2026.12.12–14 측정</small></div>
+<div class="stat"><div class="suptitle">공기청정기 하나를 두고 모은 AI 답변</div><strong></strong><p class="platforms"><span><img src="./assets/flow/chatgpt.svg" alt="ChatGPT" width="24" height="24"><b aria-hidden="true">ChatGPT</b></span><span><img src="./assets/flow/gemini.svg" alt="Gemini" width="24" height="24"><b aria-hidden="true">Gemini</b></span><span><img src="./assets/flow/claude.svg" alt="Claude" width="24" height="24"><b aria-hidden="true">Claude</b></span><span><img src="./assets/flow/naver.svg" alt="NAVER" width="24" height="24"><b aria-hidden="true">NAVER</b></span><span><img src="./assets/flow/google.svg" alt="Google" width="24" height="24"><b aria-hidden="true">Google</b></span></p><small>AIOudit</small></div>
 </section>
 <div class="tables">
 <article class="shot first">
 <div class="spread">
-<div class="words"><small>AIOudit　 /　 AI 추천 순위</small>
+<div class="words"><small><a class="rank-name" href="https://aioudit.com/" target="_blank" rel="noopener"><picture><source media="(prefers-reduced-motion:reduce)" srcset="./assets/flow/dit-aio.png"><img class="found" src="./assets/flow/dit-aio-found.gif" alt=""></picture>AIOudit <svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>　 /　 AI 추천 순위</small>
 <h2>AI는 누구를<br><span>추천했을까?</span></h2><p></p><a class="out" target="_blank" rel="noopener" href="https://aioudit.com/rank">AI 추천 순위 전체 보기 <svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div>
-<div class="panel"><div class="pane a"></div><small>2026.12.12–14 측정　·　AIOudit</small></div>
+<div class="panel"><div class="pane a"></div><small>AIOudit</small></div>
 </div></article>
 <article class="shot second">
 <div class="spread">
-<div class="words"><small>VIDEOudit　 /　 유튜브 검색 순위</small>
+<div class="words"><small><a class="rank-name" href="https://videoudit.com/" target="_blank" rel="noopener"><picture><source media="(prefers-reduced-motion:reduce)" srcset="./assets/flow/dit-video.png"><img class="found" src="./assets/flow/dit-video-found.gif" alt=""></picture>VIDEOudit <svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>　 /　 유튜브 검색 순위</small>
 <h2>어떤 영상이<br><span>먼저 보일까?</span></h2><p></p><a class="out" target="_blank" rel="noopener" href="https://videoudit.com/rank">유튜브 순위 전체 보기 <svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div>
-<div class="panel"><div class="pane v"></div><small>2026.12.19 한국 비개인화 검색　·　제목 축약 및 이미지 재구성</small></div>
+<div class="panel"><div class="pane v"></div><small>VIDEOudit</small></div>
 </div></article>
 <div class="choices" id="topics" role="group" aria-label="순위 비교 상품"><button>공기청정기</button><button>선크림</button><button>커피 원두</button></div>
 </div>
@@ -85,13 +95,14 @@
 </section>
 <section class="shot ending">
 <div class="closing">
-<div class="duo"><img src="./assets/flow/aioudit.svg" alt="AIOudit"><i>×</i><img src="./assets/flow/videoudit.svg" alt="VIDEOudit"></div>
+<div class="duo"><a href="https://aioudit.com/" target="_blank" rel="noopener" aria-label="AIOudit 바로가기"><img src="./assets/flow/aioudit.svg" alt="AIOudit"></a><i>×</i><a href="https://videoudit.com/" target="_blank" rel="noopener" aria-label="VIDEOudit 바로가기"><img src="./assets/flow/videoudit.svg" alt="VIDEOudit"></a></div>
 <h2 aria-label="무엇이 문제인지, 왜 그런지, 어떻게 고칠지까지."><b>무엇이 문제인지,</b> <b>왜 그런지,</b><br><span>어떻게 고칠지까지.</span></h2>
 <div class="dest"><a class="pill white" target="_blank" rel="noopener" href="https://aioudit.com/#aio-home-address">웹페이지 진단하기 <svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a><a class="pill" target="_blank" rel="noopener" href="https://videoudit.com/?lang=ko#handoff-url">영상 진단하기 <svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div>
 </div>
 </section>
 <div class="sweep" aria-hidden="true"></div><div class="veil" aria-hidden="true"></div><div class="transport">
 <button class="prev" aria-label="이전 장면"><svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></svg></button>
+<button class="playback" aria-label="자동 재생"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 3L21 12 6 21Z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
 <div class="counter"><b>01</b><i>/</i>08</div>
 <div id="meter" role="group" aria-label="장면 바로가기"></div>
 <div class="chapter">검색</div>

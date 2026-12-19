@@ -1,0 +1,44 @@
+name: Refresh CHROMETI ranks
+on:
+  schedule:
+    - cron: '17 4,14 * * *' # 13:17 and 23:17 Asia/Seoul
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: chrometi-rank-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - name: Read public snapshots
+        id: sync
+        continue-on-error: true
+        run: node .github/scripts/sync-ranks.mjs
+      - name: Publish only validated changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=assets/flow/ranks.js
+          node --check "$file"
+          if ! git diff --quiet -- "$file"; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- "$file"
+            git commit -m 'Refresh public AIOudit and VIDEOudit ranks' -- "$file"
+            git push origin HEAD:main
+          elif [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
+            echo "No new measurements."
+            exit 0
+          fi
+          # A bot push does not automatically publish branch-based Pages.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Flag missing or invalid source data
+        if: steps.sync.outcome == 'failure'
+        run: exit 1
