@@ -7,13 +7,15 @@ const dates=[...aiFeed.dates].sort();
 const dateLabel=date=>date.slice(0,10).replaceAll('-','.');
 const aiDates=[...new Set([dates[0],dates.at(-1)])].map(dateLabel).join(' – ');
 const asText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+// Keep the original ranking feed intact. Linked video labels are text-only.
+const linkLabel=text=>text.replace(/[\u2197\u279A\u27B6\u2B08\u{1F855}][\uFE0E\uFE0F]?/gu,'').trim();
 function rows(k,v){
  const d=dataset[k];return d.brands.map((brand,i)=>{
  const [id,title,channel,time]=d.options[query][i];
  const photo=['purifier','sunscreen','coffee','clinic','legal','school'][k]+'-'+(i+1);
  const position=v?i+1:d.positions[i];
  const label=(!v&&d.local)?'':(v||!d.tied[i]?'':'공동 ')+String(position).padStart(2,'0');
- return '<div class="line"><small>'+label+'</small>'+(v?'<span class="thumb '+photo+'" aria-hidden="true"><em>'+asText(time)+'</em></span><div class="vn"><b>'+asText(title.replaceAll('\u2197','').replace(/^\[SUB\]\s*/,''))+'</b><span>'+asText(channel)+'</span></div>':'<b>'+asText(brand)+'</b><div class="bar"><i style="--val:'+d.pct[i]+'%"></i></div><strong>'+d.pct[i]+'%</strong>')+'</div>'
+ return '<div class="line"><small>'+label+'</small>'+(v?'<span class="thumb '+photo+'" aria-hidden="true"><em>'+asText(time)+'</em></span><div class="vn"><b>'+asText(linkLabel(title).replace(/^\[SUB\]\s*/,''))+'</b><span>'+asText(linkLabel(channel))+'</span></div>':'<b>'+asText(brand)+'</b><div class="bar"><i style="--val:'+d.pct[i]+'%"></i></div><strong>'+d.pct[i]+'%</strong>')+'</div>'
  }).join('')
 }
 function pane(k,v){
@@ -105,7 +107,7 @@ function rankRows(engineOnly=false){
  if(engineOnly)return;
  v.querySelector('.results').innerHTML=rows(topic,true);
  all('.tables .v .line').forEach((l,i)=>{
- let [id,title]=videos[i],a=document.createElement('a');a.className=l.className;a.innerHTML=l.innerHTML;a.target='_blank';a.rel='noopener';a.title=title.replaceAll('\u2197','');a.href='https://www.youtube.com/watch?v='+id;
+ let [id,title]=videos[i],a=document.createElement('a');a.className=l.className;a.innerHTML=l.innerHTML;a.target='_blank';a.rel='noopener';a.title=linkLabel(title);a.href='https://www.youtube.com/watch?v='+id;
 
  l.replaceWith(a)});
  $('.tables article+article p').textContent='‘'+q+'’ 검색 결과입니다. '+(d.regulated?'영상의 노출 순서만 보여줍니다.':'영상을 선택하면 유튜브에서 원본을 볼 수 있어요.');
@@ -142,41 +144,63 @@ all('#topics button').forEach((b,i)=>b.onclick=()=>{if(topic!==i){query=0;ranks(
 ranks(0);
 const audio=$('.audio');
 audio.innerHTML=Array.from({length:104},(_,i)=>'<i style="height:'+Math.round(8+84*Math.abs(Math.sin(i*.93)*Math.cos(i*.15)*Math.sin(i*.33)))+'%"></i>').join('');
-// Public YouTube metadata, creator-provided chapter labels and an automatic
-// transcript excerpt observed together. The edits are suggestions, not scores.
+// A dated, signed-out YouTube search sample, independent of the live rank feed.
+// Each observation is [position or null, number of standard video results examined].
 const film={
  url:'https://www.youtube.com/watch?v=HUIhVzjekfo',
- channel:'두끼맨',date:'2026.12.14',duration:'17:56',
+ channel:'두끼맨',date:'2026.12.14',duration:'17:56',checked:'2026.12.20',
+ searches:[
+  ['강남역 맛집',[1,10],[2,10]],
+  ['강남역 데이트 맛집',[null,10],[null,9]],
+  ['강남역 화덕피자',[null,10],[null,10]]
+ ],
  parts:[
   {
    key:'title',name:'제목',source:'원제',time:0,
    before:'강남역 맛집: 강남에서 약속 있으세요? 이곳들만 가시면됩니다.',
-   issue:'‘강남’은 두 번 나오지만 장소 수와 대표 메뉴가 빠져 있습니다.',
-   why:'‘강남역 화덕 피자’를 찾는 사람은 영상을 열기 전까지 피자집이 포함됐는지 알기 어렵습니다.',
-   action:'장소 수와 대표 메뉴를 제목 앞에 배치',
-   copy:'강남역 맛집·카페 10곳 | 곰탕부터 화덕 피자, 베이커리까지',
-   detail:'인트로를 제외하면 설명란에 식당과 카페 10곳이 나옵니다. 영상 첫 화면도 10곳을 강조합니다.'
+   issue:'제목에는 ‘약속’만 있고 ‘데이트’와 ‘화덕피자’가 없습니다.',
+   why:'‘강남역 데이트 맛집’ 4번째 영상은 제목부터 데이트 코스를 제안합니다. 두끼맨은 06:30에야 데이트를 언급합니다.',
+   action:'기존 검색어에 방문 목적과 메뉴 추가',
+   copy:'강남역 맛집 10곳 | 데이트에 좋은 화덕피자부터 카페까지',
+   detail:'첫 검색과 재검색 모두 4번째 일반 영상 제목에 ‘강남 데이트코스’가 나옵니다. 두끼맨 영상은 총 10곳 중 나폴리회관을 데이트 장소로 추천하므로, 10곳 전부를 데이트 맛집으로 소개하지 않았습니다.'
   },
   {
-   key:'captions',name:'자막',source:'04:52 한국어 자동 자막 발췌',time:292,
-   before:'화덕 피자 맛집 나폴리 외관이에요.',
-   issue:'자동 자막은 ‘나폴리 외관’으로 인식했지만 간판과 챕터의 상호는 ‘나폴리회관’입니다.',
-   why:'간판을 놓친 시청자가 자막을 복사해 지도에서 찾을 때 검색어가 가게 이름과 달라 매장을 찾기 어렵습니다.',
-   action:'04:52 자동 자막에서 상호 수정',
-   copy:'화덕 피자 맛집 나폴리회관이에요.',
-   detail:'04:52부터 시작하는 자동 생성 스크립트를 04:55의 간판 및 영상에 삽입된 자막과 비교했습니다. 화면 자막에는 올바른 이름이 보입니다. 수정 대상은 유튜브의 자동 자막입니다.'
+   key:'captions',name:'자막',source:'자동 자막 발췌',time:292,
+   before:'04:52  “강남역 근처 화덕 피자 맛집”\n06:30  “강남역 데이트나 …”',
+   issue:'화덕피자 소개와 데이트 추천이 1분 38초 떨어져 있습니다.',
+   why:'데이트 메뉴를 찾는 시청자는 04:52에 가게를 보고도 둘이 뭘 시켰는지 05:20까지 기다려야 합니다.',
+   action:'04:52 내레이션과 자막을 함께 수정',
+   copy:'강남역 데이트 맛집을 찾으세요? 나폴리회관에서 둘이 화덕피자와 까르보나라를 먹어봤어요.',
+   detail:'04:52에는 지역과 메뉴가 이미 나옵니다. 05:20에 소개한 두 사람의 주문과 06:30의 데이트 추천을 장면 첫 문장에 모았습니다. 재편집할 때 내레이션과 자막을 함께 바꾸는 예시입니다. 기존 음성을 유지한다면 자막은 발화에 맞게 두고 설명란과 챕터부터 수정하세요.'
   },
   {
-   key:'description',name:'설명란',source:'도입부와 챕터 발췌',time:292,
+   key:'description',name:'설명란',source:'첫 줄과 챕터 발췌',time:292,
    before:'구독자님의 권면으로 만든 영상입니다!\n04:52 나폴리회관',
-   issue:'첫 줄에 소개할 장소 수가 없고 04:52 챕터에는 상호만 있습니다.',
-   why:'피자집을 찾는 사람은 ‘나폴리회관’만 보고 어느 구간으로 건너뛸지 알기 어렵습니다.',
-   action:'첫 줄에 요약, 챕터에 메뉴 추가',
-   copy:'강남역 약속 장소 10곳을 소개합니다.\n01:12 거대곰탕 · 곰탕\n04:52 나폴리회관 · 화덕 피자',
-   detail:'기존 00:00 인트로와 나머지 챕터는 그대로 두고 첫 문장과 두 개의 챕터만 고친 예시입니다. 01:12와 04:52는 원본 설명란의 시작 시각입니다.'
+   issue:'설명란에 ‘데이트’와 ‘화덕피자’가 없고 챕터에는 상호만 있습니다.',
+   why:'‘강남역 화덕피자’를 찾는 사람은 가게 이름을 모르면 10개 챕터 중 어디를 눌러야 할지 알기 어렵습니다.',
+   action:'첫 줄에 방문 목적, 챕터에 메뉴 추가',
+   copy:'강남역 데이트 맛집을 찾는다면 이 구간부터 보세요.\n04:52 나폴리회관 · 화덕피자와 까르보나라',
+   detail:'첫 검색에서 ‘강남역 화덕피자’의 9번째 일반 영상은 같은 식당인 나폴리회관을 제목에 표시했습니다. 두끼맨 영상에서는 00:00 인트로 등 기존 챕터와 시각을 유지하고, 04:52 옆에 실제 주문한 메뉴를 추가합니다.'
   }
  ]
 };
+function showSearchSample(){
+ const result=([pos,size])=>pos?pos+'번째':size+'개 중 없음';
+ const row=$('.searchSample'),table=$('#queryData');
+ for(const [query,first,second] of film.searches){
+  const cell=document.createElement('div');
+  const name=document.createElement('span'),value=document.createElement('b');
+  name.textContent=query;value.textContent=first[0]?result(first):'상위 '+first[1]+'개 미포함';
+  cell.append(name,value);row.append(cell);
+  const tr=table.insertRow(),a=document.createElement('a');
+  a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(query)+'&hl=ko&gl=KR';
+  a.target='_blank';a.rel='noopener noreferrer';a.textContent=query;
+  a.setAttribute('aria-label',query+' 유튜브에서 다시 검색하기');
+  tr.insertCell().append(a);
+  tr.insertCell().textContent=result(first);tr.insertCell().textContent=result(second);
+ }
+}
+showSearchSample();
 let restaurant=0;
 const sourceURL=t=>film.url+(t?'&t='+t+'s':'');
 function videoContent(i){
@@ -195,7 +219,7 @@ function example(m,i){
  if(!video)restaurant=i;
  const r=video?film.parts[i]:reports[i];
  const [label,old,finding,why,action,copy]=video?
-  ['영상 진단 · 0'+(i+1)+' / 03','',r.issue,r.why,r.action,r.copy]:
+  [film.checked+' 검색','',r.issue,r.why,r.action,r.copy]:
   live?[r.scope,r.shop,r.issue,r.why,r.action,r.copy]:r.web;
  const options=video?film.parts.map(x=>x.name):reports.map(x=>x.city);
  $('#items').setAttribute('aria-label',video?'영상 진단 항목':'진단 지역');
@@ -212,11 +236,19 @@ function example(m,i){
  $('.tag').textContent=label;
  $('.original span').textContent=old;
  $('.finding').textContent=finding;
- $('.explanation strong').textContent=video?'시청자가 놓치는 정보':'추천에 미칠 수 있는 영향';
+ $('.explanation strong').textContent=video?'검색한 사람의 입장에서':'추천에 미칠 수 있는 영향';
  $('.explanation p').textContent=why;
  $('.fix small span').textContent=action;
  $('.prior span').textContent=live?r.before:'';
- $('.fix b').textContent=copy;$('.fix b').lang=video?'ko':live||i?'en':'id';
+ $('.fix b').textContent=copy;
+ if(video){
+  const words=copy.split(/(강남역 데이트 맛집|강남역 맛집|데이트|화덕피자)/g);
+  $('.fix b').replaceChildren(...words.map((word,j)=>{
+   if(j%2===0)return word;
+   const mark=document.createElement('mark');mark.textContent=word;return mark;
+  }));
+ }
+ $('.fix b').lang=video?'ko':live||i?'en':'id';
  $('.fix .verify').textContent=live?r.verify:'';
  $('.dit').src=char[kind][+!reduce.matches];
  $('.reportLink').textContent=live?'방한 관광 진단':video?'영상 진단하기':'전체 보고서 예시';
