@@ -42,8 +42,7 @@ const reports=[
   audit:'영문 매장 안내의 메뉴 버튼은 /en/menu로 연결됩니다. 반면 검색 시스템에 매장 정보를 전달하는 코드(JSON-LD)에서 민락본점의 hasMenu 값은 한국어 페이지 /menu입니다. 영문 페이지의 해당 값만 바꾸고, 한국어 페이지와 매장 식별자는 유지합니다.',
   check:'배포 후 영문 페이지의 소스에서 민락본점의 hasMenu를 확인하세요. 이후 인도네시아에서 같은 검색어로 두 AI의 응답을 다시 비교하세요.',
   sources:[['영문 매장 안내 · 민락본점','https://subyeon.com/en/stores#minrak'],['현재 등록된 한국어 메뉴','https://subyeon.com/menu'],['연결할 영문 메뉴','https://subyeon.com/en/menu']],
-  web:['부산 · 영문 매장 안내','Millak Main Branch','지점명 아래에는 주소와 영업시간이 있고, 대표 음식 설명은 메뉴 페이지에 따로 있습니다.','‘Dwaeji Gukbap’을 모르는 여행객이 매장 안내만 읽으면 돼지고기를 넣은 음식인지 알기 어렵습니다.','민락본점 제목 아래에 인도네시아어 소개 한 줄 추가','Di Millak, Busan, kami menyajikan dwaeji gukbap, sup daging babi dengan nasi.'],
-  video:['부산 · 자막 예시','이렇게 드시면 돼요.','자막에 메뉴 이름과 먹는 방법이 빠졌습니다.','이 장면을 보지 않고 자막만 읽으면 무엇을 어떻게 먹는지 알 수 없습니다. 음식명으로 해당 구간을 찾기도 어렵습니다.','첫 자막에서 메뉴 이름과 동작을 함께 설명','Cara menikmati dwaeji gukbap di Busan — Campurkan nasi ke dalam sup.']
+  web:['부산 · 영문 매장 안내','Millak Main Branch','지점명 아래에는 주소와 영업시간이 있고, 대표 음식 설명은 메뉴 페이지에 따로 있습니다.','‘Dwaeji Gukbap’을 모르는 여행객이 매장 안내만 읽으면 돼지고기를 넣은 음식인지 알기 어렵습니다.','민락본점 제목 아래에 인도네시아어 소개 한 줄 추가','Di Millak, Busan, kami menyajikan dwaeji gukbap, sup daging babi dengan nasi.']
  },
  {
   city:'강남 맛집',shop:'삼원가든 본점',scope:'Gemini · Gangnam restaurants',lang:'en',
@@ -58,8 +57,7 @@ const reports=[
   audit:'영문 소개 첫 단락은 갈비 손질법을 설명합니다. 반면 Our Cuisine에서는 첫 문장에 한식을 포괄적으로 소개하고 다음 문장에서 삼겹살을 강조합니다. 한국관광공사는 양념갈비와 생갈비를 대표 메뉴로 소개합니다. 본점의 실제 메뉴를 확인한 뒤 영문 소개 첫 문장과 메뉴의 표기를 맞추세요.',
   check:'웹페이지 탭에는 또 다른 문제가 있습니다. 영문 FAQ는 주차 불가로, 본사 안내는 건물 주차 2시간 무료로 표시합니다. 현재 정책을 매장에 확인한 뒤 두 페이지를 함께 수정하세요.',
   sources:[['영문 소개 · Our Cuisine과 주차 FAQ','https://samwongarden.orwst.com/en'],['본사 매장 안내 · Parking','https://sgdinehill.co.kr/samwon-garden/overview/'],['한국관광공사 · 대표 메뉴','https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=352&vcontsId=100105']],
-  web:['강남 · 영문 주차 FAQ','There is no parking available.','영문 FAQ는 주차 불가, 본사 안내는 건물 주차 2시간 무료로 표시합니다.','주차할 수 있는 식당을 찾는 여행객에게 두 페이지가 정반대의 답을 줍니다. 어느 쪽이 현재 정책인지 확인이 필요합니다.','본사 조건이 맞다면 FAQ와 예약 안내를 같은 문구로 수정','On-site parking is free for two hours. Valet parking costs KRW 4,000.'],
-  video:['강남 · 영상 제목 예시','여기는 꼭 다시 올 거예요','방문한 지역과 음식이 제목에 보이지 않습니다.','강남에서 갈비를 찾는 여행객이 검색 결과의 제목만 보고는 방문 지역과 메뉴를 확인할 수 없습니다.','영상 제목 앞에 지역과 음식명을 배치','Gangnam Korean BBQ — Marinated Beef Ribs at Samwon Garden']
+  web:['강남 · 영문 주차 FAQ','There is no parking available.','영문 FAQ는 주차 불가, 본사 안내는 건물 주차 2시간 무료로 표시합니다.','주차할 수 있는 식당을 찾는 여행객에게 두 페이지가 정반대의 답을 줍니다. 어느 쪽이 현재 정책인지 확인이 필요합니다.','본사 조건이 맞다면 FAQ와 예약 안내를 같은 문구로 수정','On-site parking is free for two hours. Valet parking costs KRW 4,000.']
  }
 ];
 function select(group,index){all(group+' button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index))}
@@ -144,44 +142,117 @@ all('#topics button').forEach((b,i)=>b.onclick=()=>{if(topic!==i){query=0;ranks(
 ranks(0);
 const audio=$('.audio');
 audio.innerHTML=Array.from({length:104},(_,i)=>'<i style="height:'+Math.round(8+84*Math.abs(Math.sin(i*.93)*Math.cos(i*.15)*Math.sin(i*.33)))+'%"></i>').join('');
+// Public YouTube metadata, creator-provided chapter labels and an automatic
+// transcript excerpt observed together. The edits are suggestions, not scores.
+const film={
+ url:'https://www.youtube.com/watch?v=HUIhVzjekfo',
+ channel:'두끼맨',date:'2026.12.14',duration:'17:56',
+ parts:[
+  {
+   key:'title',name:'제목',source:'원제',time:0,
+   before:'강남역 맛집: 강남에서 약속 있으세요? 이곳들만 가시면됩니다.',
+   issue:'‘강남’은 두 번 나오지만 장소 수와 대표 메뉴가 빠져 있습니다.',
+   why:'‘강남역 화덕 피자’를 찾는 사람은 영상을 열기 전까지 피자집이 포함됐는지 알기 어렵습니다.',
+   action:'장소 수와 대표 메뉴를 제목 앞에 배치',
+   copy:'강남역 맛집·카페 10곳 | 곰탕부터 화덕 피자, 베이커리까지',
+   detail:'인트로를 제외하면 설명란에 식당과 카페 10곳이 나옵니다. 영상 첫 화면도 10곳을 강조합니다.'
+  },
+  {
+   key:'captions',name:'자막',source:'04:52 한국어 자동 자막 발췌',time:292,
+   before:'화덕 피자 맛집 나폴리 외관이에요.',
+   issue:'자동 자막은 ‘나폴리 외관’으로 인식했지만 간판과 챕터의 상호는 ‘나폴리회관’입니다.',
+   why:'간판을 놓친 시청자가 자막을 복사해 지도에서 찾을 때 검색어가 가게 이름과 달라 매장을 찾기 어렵습니다.',
+   action:'04:52 자동 자막에서 상호 수정',
+   copy:'화덕 피자 맛집 나폴리회관이에요.',
+   detail:'04:52부터 시작하는 자동 생성 스크립트를 04:55의 간판 및 영상에 삽입된 자막과 비교했습니다. 화면 자막에는 올바른 이름이 보입니다. 수정 대상은 유튜브의 자동 자막입니다.'
+  },
+  {
+   key:'description',name:'설명란',source:'도입부와 챕터 발췌',time:292,
+   before:'구독자님의 권면으로 만든 영상입니다!\n04:52 나폴리회관',
+   issue:'첫 줄에 소개할 장소 수가 없고 04:52 챕터에는 상호만 있습니다.',
+   why:'피자집을 찾는 사람은 ‘나폴리회관’만 보고 어느 구간으로 건너뛸지 알기 어렵습니다.',
+   action:'첫 줄에 요약, 챕터에 메뉴 추가',
+   copy:'강남역 약속 장소 10곳을 소개합니다.\n01:12 거대곰탕 · 곰탕\n04:52 나폴리회관 · 화덕 피자',
+   detail:'기존 00:00 인트로와 나머지 챕터는 그대로 두고 첫 문장과 두 개의 챕터만 고친 예시입니다. 01:12와 04:52는 원본 설명란의 시작 시각입니다.'
+  }
+ ]
+};
+let restaurant=0;
+const sourceURL=t=>film.url+(t?'&t='+t+'s':'');
+function videoContent(i){
+ const part=film.parts[i];
+ $('.clipSource').href=sourceURL(part.time);
+ $('.clipSource').setAttribute('aria-label',i?'두끼맨 영상 4분 52초부터 보기':'두끼맨 강남역 맛집 원본 영상 보기');
+ $('.clipSource .sourcePoint').textContent=i?'04:52부터 보기':'원본 영상 보기';
+ $('.clipSource .sourceName').textContent='강남역 맛집 · '+film.channel;
+ $('.clipSource .cover').style.backgroundImage='url("https://i.ytimg.com/vi/HUIhVzjekfo/hqdefault.jpg")';
+ $('.clipBefore small').textContent=part.source;
+ $('.clipBefore b').textContent=part.before;
+}
 function example(m,i){
  mode=m;item=i;
- const r=reports[i],live=m===0,video=m===2,kind=video?1:0;
- const [label,old,finding,why,action,copy]=live?
-  [r.scope,r.shop,r.issue,r.why,r.action,r.copy]:video?r.video:r.web;
+ const live=m===0,video=m===2,kind=video?1:0;
+ if(!video)restaurant=i;
+ const r=video?film.parts[i]:reports[i];
+ const [label,old,finding,why,action,copy]=video?
+  ['영상 진단 · 0'+(i+1)+' / 03','',r.issue,r.why,r.action,r.copy]:
+  live?[r.scope,r.shop,r.issue,r.why,r.action,r.copy]:r.web;
+ const options=video?film.parts.map(x=>x.name):reports.map(x=>x.city);
+ $('#items').setAttribute('aria-label',video?'영상 진단 항목':'진단 지역');
+ all('#items button').forEach((button,j)=>{
+  button.hidden=j>=options.length;
+  button.textContent=options[j]||'';
+ });
  select('#modes',m);select('#items',i);
  $('.editor').classList.toggle('web',!video);
  $('.readout').classList.toggle('observed',live);
+ $('.readout').classList.toggle('filmCase',video);
+ $('.readout').classList.toggle('record',!video);
  $('.service').src=logos[kind];$('.service').alt=video?'VIDEOudit':'AIOudit';
  $('.tag').textContent=label;
  $('.original span').textContent=old;
  $('.finding').textContent=finding;
+ $('.explanation strong').textContent=video?'시청자가 놓치는 정보':'추천에 미칠 수 있는 영향';
  $('.explanation p').textContent=why;
  $('.fix small span').textContent=action;
  $('.prior span').textContent=live?r.before:'';
- $('.fix b').textContent=copy;$('.fix b').lang=m===0?'en':i?'en':'id';
- $('.readout').classList.toggle('record',!video);
+ $('.fix b').textContent=copy;$('.fix b').lang=video?'ko':live||i?'en':'id';
  $('.fix .verify').textContent=live?r.verify:'';
  $('.dit').src=char[kind][+!reduce.matches];
- $('.reportLink').textContent=live?'방한 관광 진단':'전체 보고서 예시';
- $('.reportLink').href=live?'https://aioudit.com/rank#inbound':video?'https://videoudit.com/report-samples':'https://aioudit.com/report-samples?lang=ko';
+ $('.reportLink').textContent=live?'방한 관광 진단':video?'영상 진단하기':'전체 보고서 예시';
+ $('.reportLink').href=live?'https://aioudit.com/rank#inbound':video?'https://videoudit.com/?lang=ko#handoff-url':'https://aioudit.com/report-samples?lang=ko';
  if(live){
   $('.pair').innerHTML=r.proof.map(([term,names])=>{
    const pos=names.indexOf(r.shop)+1;
    return '<div><span>'+asText(term)+'</span><b>'+(pos?pos+'번째':'미포함')+'</b></div>';
   }).join('');
  }
+ if(video)videoContent(i);
  stepLabel();
- move('.original span',{transform:['translateY(8px)','translateY(0)'],opacity:[.25,1]},.26)
+ move(video?'.clipBefore':'.original span',{transform:['translateY(8px)','translateY(0)'],opacity:[.25,1]},.26);
+ if(video)move('.clipSource',{opacity:[.55,1]},.24);
 }
 function stepLabel(){
  const b=$('.nextStep');
  if(!b.firstChild)return;
  const i=Number($('.screen').dataset.step);
- b.firstChild.textContent=(i===4?'이유 보기':i===5?'수정안 보기':mode===0&&item===0?'강남 사례 보기':'내 콘텐츠 진단')+' ';
+ const more=mode===2?(item===0?'자막 보기':item===1?'설명란 보기':'진단 시작하기'):mode===0&&item===0?'강남 사례 보기':'영상 사례 보기';
+ b.firstChild.textContent=(i===4?'이유 보기':i===5?'수정안 보기':more)+' ';
+}
+function showVideoProof(){
+ const part=film.parts[item];
+ $('#videoHeading').textContent=film.channel+' · '+part.name+' 진단';
+ $('#videoProof .sourceTitle').textContent=film.parts[0].before;
+ $('#videoProof .sourceDate').textContent=film.date+' 게시 · '+film.duration;
+ $('#videoProof .evidenceText').textContent=part.detail;
+ $('#videoProof .sourceLink').href=sourceURL(part.time);
+ $('#videoProof .sourceLink').textContent=part.time?'유튜브에서 04:52 확인하기':'유튜브에서 원본 확인하기';
+ $('#videoProof').showModal();
+ $('#videoProof').scrollTop=0;
 }
 const proofDialog=$('#evidence');
 $('.openProof').onclick=()=>{
+ if(mode===2){showVideoProof();return}
  const r=reports[item];
  $('#proofTitle').textContent=r.shop;
  $('#proofSummary').textContent=r.detail;
@@ -198,8 +269,19 @@ $('.openProof').onclick=()=>{
 proofDialog.onwheel=e=>e.stopPropagation();
 proofDialog.onkeydown=e=>e.stopPropagation();
 $('#proofClose').onclick=()=>proofDialog.close();
-all('#modes button').forEach((el,i)=>el.onclick=()=>example(i,item));
-all('#items button').forEach((el,i)=>el.onclick=()=>example(mode,i));
+$('#closeVideo').onclick=()=>$('#videoProof').close();
+$('#videoProof').onwheel=e=>e.stopPropagation();
+$('#videoProof').onkeydown=e=>e.stopPropagation();
+all('#modes button').forEach((el,i)=>el.onclick=()=>{
+ if(i===2){
+  if(mode!==2)example(2,0);
+  if(!reduce.matches&&!userPaused)playback(true);
+ }else example(i,restaurant);
+});
+all('#items button').forEach((el,i)=>el.onclick=()=>{
+ example(mode,i);
+ if(mode===2&&index<6)go(6);
+});
 example(0,0);
 const stage=$('.screen'),track=$('.track'),canvas=$('canvas'),ctx=canvas.getContext('2d');
 const names=['검색','방한 관광','AI 순위','유튜브 순위','무엇이','왜','어떻게','진단 시작'],ids=['search','inbound','ai','yt','what','why','how','end'];
@@ -267,7 +349,7 @@ function sceneAt(i){
  if(i===index)return;
  index=i;stage.dataset.step=i;
  // Direct entry into a ranking cycles only that panel. Never scroll the visitor away.
- if(loopRanks)playback(false);
+ if(loopRanks||loopCases)playback(false);
  if(!playing){
   if((i===2||i===3)&&!userPaused&&!reduce.matches)playback(true,true);
   else playback(false);
@@ -418,7 +500,7 @@ function menu(on){header.classList.toggle('open',on);$('#hamb').setAttribute('ar
 $('#hamb').onclick=()=>menu(!header.classList.contains('open'));
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape')menu(false);
- if(proofDialog.open)return;
+ if(proofDialog.open||$('#videoProof').open)return;
  if(['INPUT','BUTTON','SELECT','SUMMARY','TEXTAREA'].includes(e.target.tagName)||e.metaKey||e.altKey||e.ctrlKey)return;
  if(scrollY>limit+40)return;
  if(['ArrowDown','ArrowRight','PageDown','ArrowLeft','ArrowUp','PageUp'].includes(e.key)){
@@ -496,12 +578,24 @@ function go(i,swap){
 }
 all('[data-go]').forEach(el=>el.onclick=e=>{
  e.preventDefault();
- if(el.matches('nav [data-go="4"]'))example(0,0);
+ if(el.matches('nav [data-go="4"]')){
+  example(0,0);
+  if(!reduce.matches&&!userPaused){playback(true);cue(holds[4]+850)}
+ }
  go(+el.dataset.go)
 });
 $('.prev').onclick=()=>go(index-1);$('.next').onclick=()=>go(index+1);
-function gangnamCase(){go(4,()=>example(0,1))}
-$('.nextStep').onclick=()=>index===6&&mode===0&&item===0?gangnamCase():go(index+1);
+function nextReport(){
+ if(mode===0&&item===0){
+  go(4,()=>example(0,1));return;
+ }
+ if(mode!==2){
+  go(4,()=>example(2,0));return;
+ }
+ if(item<2)example(2,item+1);
+ else go(7);
+}
+$('.nextStep').onclick=()=>index===6?nextReport():go(index+1);
 $('.caseJump').onclick=()=>{example(0,market===1?1:0);go(4)};
 $('a[href="#brand"]').onclick=e=>{e.preventDefault();go(8)};
 function takeOver(){if(anim||settling){stopMotion();readScroll()}}
@@ -517,8 +611,11 @@ reduce.onchange=()=>{stopMotion();example(mode,item);readScroll()};
 
 // The film uses the same reversible timeline as manual scrolling.
 const player=$('.playback');
-let playing=false, timer=0, loopRanks=false, userPaused=false;
-const holds=[2950,3850,1950,2070,3650,4950,6700];
+let playing=false, timer=0, loopRanks=false, loopCases=false, userPaused=false, scrollIdle=0;
+const holds=[2950,3850,1950,2070,3100,3600,5950];
+function readingTime(){
+ return loopCases||mode===2&&item>0?7700:holds[6];
+}
 const tour=[0,3,1,4,2,5];
 let rankStep=0;
 function nextTopic(){
@@ -532,7 +629,8 @@ function cue(delay){
  timer=setTimeout(advance,delay);
 }
 function playback(on,loop=false){
- loopRanks=on&&loop;
+ loopRanks=on&&loop&&index!==6;
+ loopCases=on&&loop&&index===6;
  playing=on;
  const label=playing?'자동 재생 일시정지':index===7?'처음부터 다시 재생':'자동 재생';
  player.title=label;
@@ -541,7 +639,7 @@ function playback(on,loop=false){
  clearTimeout(timer);
  if(on){
   if(index===2||index===3)rankStep=tour.indexOf(topic);
-  cue(holds[index]||300);
+  cue(index===6?readingTime():holds[index]||300);
  }
 }
 function advance(){
@@ -552,8 +650,18 @@ function advance(){
   if(loopRanks||rankStep<tour.length-1){nextTopic();cue(holds[index]);return}
   rankStep=0;
  }
- if(index===6&&mode===0&&item===0){
-  gangnamCase();cue(holds[4]+600);return;
+ if(loopCases){
+  // Stay on the expanded view when the visitor got here by scrolling.
+  if(mode===2) item<2?example(2,item+1):example(0,0);
+  else if(mode===0&&item===0) example(0,1);
+  else example(2,0);
+  cue(7700);return;
+ }
+ if(index===6){
+  // Additional examples stay expanded, so all edits can be compared at once.
+  if(mode===0&&item===0){example(0,1);cue(7400);return}
+  if(mode!==2){nextReport();cue(holds[4]+600);return}
+  if(item<2){nextReport();cue(readingTime());return}
  }
  if(index===7){playback(false);return}
  const dest=index+1;
@@ -561,7 +669,15 @@ function advance(){
  if(dest===7)playback(false);
  else cue(holds[dest]+(reduce.matches?0:690));
 }
-function manual(){if(playing)playback(false)}
+function manual(){clearTimeout(scrollIdle);if(playing)playback(false)}
+function onGesture(){
+ manual();
+ scrollIdle=setTimeout(()=>{
+  if(!playing&&!anim&&!down&&!userPaused&&!reduce.matches&&index===6&&Math.abs(at-6)<.12&&!document.querySelector('dialog[open]')){
+   playback(true,true);cue(7700);
+  }
+ },1100);
+}
 player.onclick=()=>{
  if(playing){userPaused=true;playback(false);return}
  userPaused=false;
@@ -571,14 +687,14 @@ player.onclick=()=>{
  }else playback(true);
 };
 document.addEventListener('pointerdown',e=>{if(!player.contains(e.target))manual()},true);
-document.addEventListener('wheel',manual,{passive:true});
-document.addEventListener('touchmove',manual,{passive:true});
+document.addEventListener('wheel',onGesture,{passive:true});
+document.addEventListener('touchmove',onGesture,{passive:true});
 document.addEventListener('keydown',e=>{
  if(!e.metaKey&&!e.ctrlKey&&!e.altKey&&!player.contains(e.target))manual();
  if(e.key==='Escape')manual();
 },true);
 document.addEventListener('click',e=>{if(!player.contains(e.target))manual()},true);
-document.addEventListener('visibilitychange',()=>cue(holds[index]));
+document.addEventListener('visibilitychange',()=>cue(index===6?readingTime():holds[index]));
 $('.query').addEventListener('click',()=>{
  if(!reduce.matches&&!userPaused){
   engine=query=rankStep=0;showMarket(0);ranks(0);example(0,0);playback(true);cue(holds[1]+850)
@@ -594,6 +710,19 @@ document.fonts.ready.then(measure);
 // Support links from the service pages and direct links to individual chapters.
 function openSection(){
  const key=location.hash.slice(1);
+ const videoIndex=film.parts.findIndex(x=>key==='video-'+x.key);
+ const autoDemo=key==='diagnosis'||key==='video';
+ if(autoDemo||videoIndex>=0){
+  stopMotion();
+  if(drawing)cancelAnimationFrame(drawing);
+  drawing=0;velocity=0;
+  const target=videoIndex>=0?6:4;
+  example(key==='diagnosis'?0:2,Math.max(0,videoIndex));
+  scrollTo(0,Math.round(limit*target/7));
+  goal=target;render(target);measure();
+  if(autoDemo&&!reduce.matches&&!userPaused)playback(true);
+  return;
+ }
  const route=key.match(/^(busan|gangnam)(-why|-how)?$/);
  if(route)example(0,route[1]==='gangnam'?1:0);
  const chapter=route?(route[2]==='-how'?6:route[2]==='-why'?5:4):key==='responses'?1:ids.indexOf(key);
@@ -616,4 +745,4 @@ measure();
 openSection();
 addEventListener('hashchange',()=>{manual();openSection()});
 
-if(!loopRanks)playback(!location.hash&&!reduce.matches&&scrollY<2);
+if(!playing)playback(!location.hash&&!reduce.matches&&scrollY<2);

@@ -16,15 +16,15 @@
   <link rel="manifest" href="./site.webmanifest?v=chrometi-1">
   <link rel="canonical" href="https://chrometi.com/">
   <link rel="preload" href="./assets/flow/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/flow/home.css?v=e84c772129">
+  <link rel="stylesheet" href="./assets/flow/home.css?v=d6ce4387c1">
   <script defer src="./assets/flow/gsap.min.js?v=a54d1eac09"></script>
   <script defer src="./assets/flow/motion.js?v=631dbfc698"></script>
   <script defer src="./assets/flow/ranks.js?v=dining1"></script>
-  <script defer src="./assets/flow/home.js?v=db38621b97"></script>
+  <script defer src="./assets/flow/home.js?v=e42e48677f"></script>
 </head><body>
 <a class="skip-link" href="#main">본문으로 이동</a>
 <header><a data-go="0" href="#search" aria-label="크로메티 첫 화면"><img class="logo" src="./assets/chrometi-logo-on-dark.svg" alt="CHROMETI"></a>
-<nav aria-label="주 메뉴"><a href="#inbound" data-go="1">방한 관광 진단</a><a href="#ai" data-go="2">AI 언급 순위</a><a href="#yt" data-go="3">유튜브 순위</a><a href="#what" data-go="4">진단 체험</a><a href="#brand">브랜드 스토리</a></nav>
+<nav aria-label="주 메뉴"><a href="#inbound" data-go="1">방한 관광 진단</a><a href="#ai" data-go="2">AI 언급 순위</a><a href="#yt" data-go="3">유튜브 순위</a><a href="#diagnosis" data-go="4">진단 체험</a><a href="#brand">브랜드 스토리</a></nav>
 <a href="#end" data-go="7" class="pill white">진단 시작하기</a><button id="hamb" aria-label="메뉴" aria-expanded="false"><svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></button></header>
 <main id="main" tabindex="-1">
 <div class="track">
@@ -103,9 +103,15 @@
 </div>
 <div class="editor">
 <div class="row meta"><img class="service" alt=""><div class="choices" id="modes" role="group" aria-label="보고서 선택"><button>방한 관광</button><button>웹페이지</button><button>영상</button></div></div>
-<div class="row detail"><small class="tag"></small><div class="choices" id="items" role="group" aria-label="진단 지역"><button>부산 맛집</button><button>강남 맛집</button></div></div>
+<div class="row detail"><small class="tag"></small><div class="choices" id="items" role="group" aria-label="진단 지역"><button>부산 맛집</button><button>강남 맛집</button><button hidden></button></div></div>
 <div class="original"><span></span><small>2026.12.14 주간 실측</small></div>
 <div class="pair"></div><div class="timeline" aria-hidden="true"><div class="audio"></div><div class="playhead"><i></i></div></div>
+<div class="clip">
+<a class="clipSource" target="_blank" rel="noopener noreferrer">
+<span class="cover"><img src="./assets/flow/youtube.svg" alt=""></span>
+<span class="sourceName"></span><span class="sourcePoint"></span></a>
+<div class="clipBefore"><small></small><b></b></div>
+</div>
 <div class="finding"></div>
 <div class="drawer cause"><div><div class="explanation"><img class="dit" alt="딧"><div><strong>추천에 미칠 수 있는 영향</strong><p></p></div></div></div></div>
 <div class="drawer solution"><div><div class="fix"><small><svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg> <span></span></small><div class="prior"><i>현재</i><span></span></div><div class="proposed"><i>제안</i><b></b></div><p class="verify"></p></div></div></div>
@@ -144,5 +150,15 @@
 <p>AI가 어떤 자료를 근거로 매장을 제외했는지는 공개되지 않았습니다. 아래 페이지를 대조해 개선안을 제안했으며, 수정 효과는 아직 측정하지 않았습니다.</p>
 <div id="auditSources"></div>
 <a href="https://aioudit.com/rank#inbound" target="_blank" rel="noopener">AIOudit 최신 방한 관광 자료</a>
+</dialog>
+<dialog id="videoProof" aria-labelledby="videoHeading">
+<button id="closeVideo" aria-label="닫기" autofocus>×</button>
+<small>VIDEOudit　·　공개 영상 진단 예시</small>
+<h2 id="videoHeading"></h2>
+<p class="sourceTitle"></p><small class="sourceDate"></small>
+<p class="evidenceText"></p>
+<p>공개 제목, 유튜브 한국어 자동 자막, 설명란과 영상 속 표기를 대조했습니다. 제안 문구는 원본에 적용되지 않았으며 조회수나 검색 순위의 변화는 측정하지 않았습니다.</p>
+<a class="sourceLink" target="_blank" rel="noopener noreferrer"></a>
+<a href="https://videoudit.com/report-samples" target="_blank" rel="noopener">VIDEOudit 보고서 예시</a>
 </dialog>
 </body></html>
