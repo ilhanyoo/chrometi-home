@@ -13,7 +13,7 @@ function rows(k,v){
  const photo=['purifier','sunscreen','coffee','clinic','legal','school'][k]+'-'+(i+1);
  const position=v?i+1:d.positions[i];
  const label=(!v&&d.local)?'':(v||!d.tied[i]?'':'공동 ')+String(position).padStart(2,'0');
- return '<div class="line"><small>'+label+'</small>'+(v?'<span class="thumb '+photo+'" aria-hidden="true"><em>'+asText(time)+'</em></span><div class="vn"><b>'+asText(title.replace(/^\[SUB\]\s*/,''))+'</b><span>'+asText(channel)+'</span></div>':'<b>'+asText(brand)+'</b><div class="bar"><i style="--val:'+d.pct[i]+'%"></i></div><strong>'+d.pct[i]+'%</strong>')+'</div>'
+ return '<div class="line"><small>'+label+'</small>'+(v?'<span class="thumb '+photo+'" aria-hidden="true"><em>'+asText(time)+'</em></span><div class="vn"><b>'+asText(title.replaceAll('\u2197','').replace(/^\[SUB\]\s*/,''))+'</b><span>'+asText(channel)+'</span></div>':'<b>'+asText(brand)+'</b><div class="bar"><i style="--val:'+d.pct[i]+'%"></i></div><strong>'+d.pct[i]+'%</strong>')+'</div>'
  }).join('')
 }
 function pane(k,v){
@@ -27,34 +27,39 @@ const move=(el,kf,d)=>{if(!reduce.matches&&!paused)Motion.animate(el,kf,{ease:[.
 let paused=reduce.matches,topic=0,mode=0,item=0;
 const char=[['./assets/flow/dit-aio.png','./assets/flow/dit-aio.webp'],['./assets/flow/dit-video.png','./assets/flow/dit-video.webp']];
 const logos=['./assets/flow/aioudit.svg','./assets/flow/videoudit.svg'];
-// Fixed observations, so the analysis never silently follows a different week's rankings.
-// Live market comparisons are refreshed in ranks.js. Example copy is editorial.
+// The rankings are dated observations. Page findings and proposed edits are separate.
 const reports=[
  {
-  city:'부산 맛집',shop:'수변최고돼지국밥 민락본점',engine:'ChatGPT',scope:'인도네시아',lang:'id',
-  proof:[["restoran Busan", ["해운대암소갈비집", "수변최고돼지국밥 민락본점", "합천국밥집"]], ["busan food", ["수변최고돼지국밥 민락본점", "해운대 가야밀면", "해목 해운대점"]]],
-  issue:'‘restoran Busan’만 확인하면 이 식당이 첫 번째로 소개된 검색어를 놓칩니다.',
-  why:'식당(restoran)과 음식(food)으로 나눠 물었을 때 두 답변에 공통으로 나온 식당은 이곳뿐입니다.',
-  action:'인도네시아어로 지역과 메뉴를 함께 소개해 보세요.',
-  copy:'Kuliner Busan di Millak — Dwaeji Gukbap, sup babi dengan nasi',
-  verify:'소개를 바꾼 뒤 두 검색어로 다시 비교하세요.',
-  detail:'인도네시아에서 ChatGPT에 부산 식당을 묻는 대표 검색어와 음식에 관한 보완 검색어를 비교했습니다.',
-  source:'https://subyeon.com/stores',reference:'수변최고돼지국밥 공식 매장 안내',
-  web:['부산 · 매장 소개 예시','부산의 깊은 맛을 한 그릇에','어떤 음식을 파는지 알기 어렵습니다.','돼지국밥을 처음 접하는 여행객에게는 재료와 조리법도 중요한 선택 기준입니다.','인도네시아어 소개에 음식명과 주재료를 적으세요.','Dwaeji Gukbap di Busan — Sup daging babi dengan nasi'],
-  video:['부산 · 자막 예시','이렇게 드시면 돼요.','자막에 메뉴 이름과 먹는 방법이 빠졌습니다.','화면을 보지 않고 자막만 읽으면 ‘이렇게’가 어떤 동작인지 알 수 없습니다.','첫 자막에서 메뉴 이름과 동작을 함께 알려주세요.','Cara menikmati dwaeji gukbap di Busan — Campurkan nasi ke dalam sup.']
+  city:'부산 맛집',shop:'수변최고돼지국밥 민락본점',scope:'인도네시아 · restoran Busan',lang:'en',
+  proof:[["ChatGPT", ["해운대암소갈비집", "수변최고돼지국밥 민락본점", "합천국밥집"]], ["Gemini", ["이재모피자 본점", "해운대소문난암소갈비집", "본전돼지국밥"]]],
+  issue:'영문 매장 페이지에서 메뉴 버튼은 영어로, 검색용 메뉴 주소는 한국어로 연결됩니다.',
+  why:'‘영어 메뉴가 있는 부산 식당’을 물으면 등록된 주소만으로는 영문 메뉴가 있다는 사실을 확인하기 어렵습니다.',
+  action:'영문 매장 안내의 메뉴 주소(hasMenu) 교체',
+  before:'https://subyeon.com/menu',
+  copy:'https://subyeon.com/en/menu',
+  verify:'메뉴 버튼과 등록 주소가 같은 영문 메뉴를 여는지 확인하세요.',
+  detail:'인도네시아 시장에서 ‘restoran Busan’으로 식당 세 곳을 요청했습니다. 같은 주 ChatGPT에 ‘busan food’로 물었을 때는 민락본점이 첫 번째였습니다.',
+  audit:'영문 매장 안내의 메뉴 버튼은 /en/menu로 연결됩니다. 반면 검색 시스템에 매장 정보를 전달하는 코드(JSON-LD)에서 민락본점의 hasMenu 값은 한국어 페이지 /menu입니다. 영문 페이지의 해당 값만 바꾸고, 한국어 페이지와 매장 식별자는 유지합니다.',
+  check:'배포 후 영문 페이지의 소스에서 민락본점의 hasMenu를 확인하세요. 이후 인도네시아에서 같은 검색어로 두 AI의 응답을 다시 비교하세요.',
+  sources:[['영문 매장 안내 · 민락본점','https://subyeon.com/en/stores#minrak'],['현재 등록된 한국어 메뉴','https://subyeon.com/menu'],['연결할 영문 메뉴','https://subyeon.com/en/menu']],
+  web:['부산 · 영문 매장 안내','Millak Main Branch','지점명 아래에는 주소와 영업시간이 있고, 대표 음식 설명은 메뉴 페이지에 따로 있습니다.','‘Dwaeji Gukbap’을 모르는 여행객이 매장 안내만 읽으면 돼지고기를 넣은 음식인지 알기 어렵습니다.','민락본점 제목 아래에 인도네시아어 소개 한 줄 추가','Di Millak, Busan, kami menyajikan dwaeji gukbap, sup daging babi dengan nasi.'],
+  video:['부산 · 자막 예시','이렇게 드시면 돼요.','자막에 메뉴 이름과 먹는 방법이 빠졌습니다.','이 장면을 보지 않고 자막만 읽으면 무엇을 어떻게 먹는지 알 수 없습니다. 음식명으로 해당 구간을 찾기도 어렵습니다.','첫 자막에서 메뉴 이름과 동작을 함께 설명','Cara menikmati dwaeji gukbap di Busan — Campurkan nasi ke dalam sup.']
  },
  {
-  city:'강남 맛집',shop:'삼원가든 본점',engine:'Gemini',scope:'Gangnam restaurants',lang:'en',
+  city:'강남 맛집',shop:'삼원가든 본점',scope:'Gemini · Gangnam restaurants',lang:'en',
   proof:[["미국", ["정식당", "밍글스", "삼원가든 본점"]], ["필리핀", ["숙성도 강남점", "땀땀", "영천영화"]]],
-  issue:'미국에서는 세 번째로 소개됐지만, 필리핀에서는 추천 3곳에 들지 않았습니다.',
-  why:'같은 영어 질문에도 추천 식당이 한 곳도 겹치지 않았습니다. 영어권을 한 시장으로 보면 차이를 놓칩니다.',
-  action:'영문 제목에 강남과 양념갈비를 넣어 보세요.',
-  copy:'Samwon Garden in Gangnam, Seoul — Korean BBQ & Marinated Beef Ribs',
-  verify:'수정한 뒤 같은 영어 질문으로 미국과 필리핀을 따로 확인하세요.',
-  detail:'미국과 필리핀을 각각 검색 시장으로 설정하고 Gemini에 같은 영어 질문으로 식당 세 곳을 요청했습니다.',
-  source:'https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=352&vcontsId=100105',reference:'한국관광공사 삼원가든 소개',
-  web:['강남 · 페이지 제목 예시','Samwon Garden','제목에 위치와 메뉴가 빠졌습니다.','상호만 아는 사람과 달리 강남에서 갈비를 찾는 여행객은 이 식당이 조건에 맞는지 알기 어렵습니다.','영문 제목에 지역과 메뉴를 함께 넣으세요.','Samwon Garden | Marinated Beef Ribs in Gangnam, Seoul'],
-  video:['강남 · 영상 제목 예시','여기는 꼭 다시 올 거예요','방문한 지역과 음식이 제목에 보이지 않습니다.','영어로 강남 맛집을 찾는 여행객이 영상의 주제를 한눈에 알아보기 어렵습니다.','영상 제목 앞에 지역과 음식명을 배치하세요.','Gangnam Korean BBQ — Marinated Beef Ribs at Samwon Garden']
+  issue:'영문 첫 문단은 갈비를 소개하지만, 음식 소개란은 삼겹살을 먼저 내세웁니다.',
+  why:'AI가 음식 소개만 인용하면 ‘강남에서 양념갈비를 먹고 싶다’는 조건에 맞는 근거가 빠집니다.',
+  action:'영문 Our Cuisine 첫 문장을 지역과 대표 메뉴로 교체',
+  before:'We offer traditional Korean dishes made with fresh ingredients.',
+  copy:'Try yangnyeom galbi (marinated beef ribs) at Samwon Garden in Gangnam, Seoul.',
+  verify:'메뉴의 영문 표기도 맞춘 뒤 두 시장에서 다시 비교하세요.',
+  detail:'미국과 필리핀을 각각 검색 시장으로 설정하고 Gemini에 ‘Gangnam restaurants’로 식당 세 곳을 요청했습니다.',
+  audit:'영문 소개 첫 단락은 갈비 손질법을 설명합니다. 반면 Our Cuisine에서는 첫 문장에 한식을 포괄적으로 소개하고 다음 문장에서 삼겹살을 강조합니다. 한국관광공사는 양념갈비와 생갈비를 대표 메뉴로 소개합니다. 본점의 실제 메뉴를 확인한 뒤 영문 소개 첫 문장과 메뉴의 표기를 맞추세요.',
+  check:'웹페이지 탭에는 또 다른 문제가 있습니다. 영문 FAQ는 주차 불가로, 본사 안내는 건물 주차 2시간 무료로 표시합니다. 현재 정책을 매장에 확인한 뒤 두 페이지를 함께 수정하세요.',
+  sources:[['영문 소개 · Our Cuisine과 주차 FAQ','https://samwongarden.orwst.com/en'],['본사 매장 안내 · Parking','https://sgdinehill.co.kr/samwon-garden/overview/'],['한국관광공사 · 대표 메뉴','https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=352&vcontsId=100105']],
+  web:['강남 · 영문 주차 FAQ','There is no parking available.','영문 FAQ는 주차 불가, 본사 안내는 건물 주차 2시간 무료로 표시합니다.','주차할 수 있는 식당을 찾는 여행객에게 두 페이지가 정반대의 답을 줍니다. 어느 쪽이 현재 정책인지 확인이 필요합니다.','본사 조건이 맞다면 FAQ와 예약 안내를 같은 문구로 수정','On-site parking is free for two hours. Valet parking costs KRW 4,000.'],
+  video:['강남 · 영상 제목 예시','여기는 꼭 다시 올 거예요','방문한 지역과 음식이 제목에 보이지 않습니다.','강남에서 갈비를 찾는 여행객이 검색 결과의 제목만 보고는 방문 지역과 메뉴를 확인할 수 없습니다.','영상 제목 앞에 지역과 음식명을 배치','Gangnam Korean BBQ — Marinated Beef Ribs at Samwon Garden']
  }
 ];
 function select(group,index){all(group+' button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index))}
@@ -96,13 +101,13 @@ function rankRows(engineOnly=false){
   el.querySelector('i').style.setProperty('--val',pct)
  });
  $('.first .out').href='https://aioudit.com/rank/'+d.id;
- $('.first .out').firstChild.textContent=d.name+' 분석 전체 보기 ';
+ $('.first .out').textContent=d.name+' 분석 전체 보기';
  $('.tables article p').textContent=d.local?
   d.name+' 관련 '+(engine?names[engine-1]:'AI')+' 답변에서 이름이 나온 비율입니다. '+(d.regulated?'실력 평가는 포함하지 않습니다.':'지역별 질문을 합산한 결과입니다.'):engine?'종합 순위에 오른 세 브랜드를 '+names[engine-1]+' 답변에서 얼마나 자주 언급했는지 비교한 결과입니다.':'다섯 AI의 답변에서 브랜드가 언급된 비율과 등장 순서를 함께 반영한 순위입니다.';
  if(engineOnly)return;
  v.querySelector('.results').innerHTML=rows(topic,true);
  all('.tables .v .line').forEach((l,i)=>{
- let [id,title]=videos[i],a=document.createElement('a');a.className=l.className;a.innerHTML=l.innerHTML;a.target='_blank';a.rel='noopener';a.title=title;a.href='https://www.youtube.com/watch?v='+id;
+ let [id,title]=videos[i],a=document.createElement('a');a.className=l.className;a.innerHTML=l.innerHTML;a.target='_blank';a.rel='noopener';a.title=title.replaceAll('\u2197','');a.href='https://www.youtube.com/watch?v='+id;
 
  l.replaceWith(a)});
  $('.tables article+article p').textContent='‘'+q+'’ 검색 결과입니다. '+(d.regulated?'영상의 노출 순서만 보여줍니다.':'영상을 선택하면 유튜브에서 원본을 볼 수 있어요.');
@@ -143,7 +148,7 @@ function example(m,i){
  mode=m;item=i;
  const r=reports[i],live=m===0,video=m===2,kind=video?1:0;
  const [label,old,finding,why,action,copy]=live?
-  [r.engine+' · '+r.scope,r.shop,r.issue,r.why,r.action,r.copy]:video?r.video:r.web;
+  [r.scope,r.shop,r.issue,r.why,r.action,r.copy]:video?r.video:r.web;
  select('#modes',m);select('#items',i);
  $('.editor').classList.toggle('web',!video);
  $('.readout').classList.toggle('observed',live);
@@ -153,10 +158,12 @@ function example(m,i){
  $('.finding').textContent=finding;
  $('.explanation p').textContent=why;
  $('.fix small span').textContent=action;
- $('.fix b').textContent=copy;$('.fix b').lang=r.lang;
+ $('.prior span').textContent=live?r.before:'';
+ $('.fix b').textContent=copy;$('.fix b').lang=m===0?'en':i?'en':'id';
+ $('.readout').classList.toggle('record',!video);
  $('.fix .verify').textContent=live?r.verify:'';
  $('.dit').src=char[kind][+!reduce.matches];
- $('.reportLink').firstChild.textContent=live?'방한 관광 진단 ':'전체 보고서 예시 ';
+ $('.reportLink').textContent=live?'방한 관광 진단':'전체 보고서 예시';
  $('.reportLink').href=live?'https://aioudit.com/rank#inbound':video?'https://videoudit.com/report-samples':'https://aioudit.com/report-samples?lang=ko';
  if(live){
   $('.pair').innerHTML=r.proof.map(([term,names])=>{
@@ -179,7 +186,13 @@ $('.openProof').onclick=()=>{
  $('#proofTitle').textContent=r.shop;
  $('#proofSummary').textContent=r.detail;
  $('#proofLists').innerHTML=r.proof.map(([label,names])=>'<section><b>'+asText(label)+'</b><ol>'+names.map(n=>'<li'+(n===r.shop?' class="match"':'')+'>'+asText(n)+'</li>').join('')+'</ol></section>').join('');
- $('#proofSource').href=r.source;$('#proofSource').textContent=r.reference+' ↗';
+ $('#pageAudit').textContent=r.audit;
+ $('#checkAgain').textContent=r.check;
+ $('#auditSources').replaceChildren(...r.sources.map(([text,url])=>{
+  const a=document.createElement('a');
+  a.href=url;a.textContent=text;a.target='_blank';a.rel='noopener';return a
+ }));
+ proofDialog.scrollTop=0;
  proofDialog.showModal();
 };
 proofDialog.onwheel=e=>e.stopPropagation();
@@ -486,7 +499,8 @@ all('[data-go]').forEach(el=>el.onclick=e=>{
  if(el.matches('nav [data-go="4"]'))example(0,0);
  go(+el.dataset.go)
 });
-$('.prev').onclick=()=>go(index-1);$('.next').onclick=()=>go(index+1);function gangnamCase(){go(4,()=>example(0,1))}
+$('.prev').onclick=()=>go(index-1);$('.next').onclick=()=>go(index+1);
+function gangnamCase(){go(4,()=>example(0,1))}
 $('.nextStep').onclick=()=>index===6&&mode===0&&item===0?gangnamCase():go(index+1);
 $('.caseJump').onclick=()=>{example(0,market===1?1:0);go(4)};
 $('a[href="#brand"]').onclick=e=>{e.preventDefault();go(8)};
@@ -504,7 +518,7 @@ reduce.onchange=()=>{stopMotion();example(mode,item);readScroll()};
 // The film uses the same reversible timeline as manual scrolling.
 const player=$('.playback');
 let playing=false, timer=0, loopRanks=false, userPaused=false;
-const holds=[2950,3850,1950,2070,3250,3850,5600];
+const holds=[2950,3850,1950,2070,3650,4950,6700];
 const tour=[0,3,1,4,2,5];
 let rankStep=0;
 function nextTopic(){
