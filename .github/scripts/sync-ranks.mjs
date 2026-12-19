@@ -7,7 +7,7 @@ const topics = [['air-purifier','공기청정기'],['sunscreen','선크림'],['c
   ['lawyer','변호사',['수원','청주','울산']],
   ['english-kindergarten','영어유치원',['송도','울산','청주']]];
 const regulated=id=>['plastic-surgery','lawyer'].includes(id);
-const markets=[[2,'서울 명동','맛집'],[8,'서울 성수','맛집'],[50,'한국 전체','성형외과']];
+const markets=[[26,'부산','맛집'],[20,'서울 강남','맛집'],[2,'서울 명동','맛집'],[8,'서울 성수','맛집'],[50,'한국 전체','성형외과']];
 const engines = ['openai','gemini','claude','naver','google'];
 const prefix = 'window.chrometiRanks = ';
 const out = new URL('../../assets/flow/ranks.js', import.meta.url);

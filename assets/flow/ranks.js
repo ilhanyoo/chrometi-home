@@ -777,6 +777,72 @@ window.chrometiRanks = {
       }
     ]
   },
+  "market26": {
+    "id": 26,
+    "area": "부산",
+    "field": "맛집",
+    "end": "2026-11",
+    "total": 11,
+    "top": [
+      {
+        "country": "대만",
+        "term": "釜山美食",
+        "rank": 1,
+        "week": "2026-12-14",
+        "common": null,
+        "review": true
+      },
+      {
+        "country": "일본",
+        "term": "釜山 グルメ",
+        "rank": 2,
+        "week": "2026-12-14",
+        "common": 1,
+        "review": false
+      },
+      {
+        "country": "홍콩",
+        "term": "釜山美食",
+        "rank": 3,
+        "week": "2026-12-14",
+        "common": null,
+        "review": true
+      }
+    ]
+  },
+  "market20": {
+    "id": 20,
+    "area": "서울 강남",
+    "field": "맛집",
+    "end": "2026-11",
+    "total": 11,
+    "top": [
+      {
+        "country": "미국",
+        "term": "Gangnam restaurants",
+        "rank": 1,
+        "week": "2026-12-14",
+        "common": 2,
+        "review": false
+      },
+      {
+        "country": "필리핀",
+        "term": "Gangnam restaurants",
+        "rank": 2,
+        "week": "2026-12-14",
+        "common": 0,
+        "review": false
+      },
+      {
+        "country": "대만",
+        "term": "首爾江南美食",
+        "rank": 3,
+        "week": "2026-12-14",
+        "common": 2,
+        "review": false
+      }
+    ]
+  },
   "market2": {
     "id": 2,
     "area": "서울 명동",

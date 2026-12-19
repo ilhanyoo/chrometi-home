@@ -567,3 +567,115 @@ nav a[href="#inbound"]{color:#abcaff}
 .travel .ctaGuide{display:block;font-size:max(11px,1em);color:#bcc8e4;margin-top:.8em}
 @media(max-width:820px) and (min-height:556px),(max-aspect-ratio:1/1){.travel .ctaGuide{font-size:max(10px,1.4em)}}
 @media(max-height:650px){.travel .words .ctaGuide{display:none}}
+
+/* The case report uses a dated observation, separate from the live market board. */
+.travel .caseJump{display:block;color:#b7dbff;margin:.8em 0 0;font-size:max(13px,1.16em);padding:.45em 0;font-weight:600}
+.caseJump:hover,.openProof:hover{text-decoration:underline;text-underline-offset:.27em}
+#destinations button{padding-inline:.28em}
+.readout .original{display:flex;align-items:center;justify-content:space-between;gap:.5em;padding-block:.28em}
+.original small,.pair,.openProof,.verify:empty,.observed .timeline{display:none}
+.observed .openProof{display:inline-flex;color:#b9d6ff}
+.observed .original small{display:block;white-space:nowrap;font-size:max(11px,.44em);font-weight:460;color:#adc0e2;letter-spacing:-.02em}
+.observed .pair{display:grid;grid-template-columns:1fr 1fr;gap:.78em;margin:.34em 0 .7em}
+.pair div{display:flex;align-items:center;justify-content:space-between;border-radius:.85em;background:#809fea14;border:1px solid #91aeff32;padding:.82em 1.16em}
+.pair span{font-size:1.22em;color:#d9e4ff}
+.pair b{font-size:1.65em;color:#aacdff;letter-spacing:-.03em}
+.observed .original{font-size:1.95em}
+.readout .fix{padding:.95em 1.35em}
+.readout .fix b{font-size:1.53em;line-height:1.22;letter-spacing:-.023em;text-wrap:balance}
+.readout .fix small{font-size:max(13px,1.14em);font-weight:560;line-height:1.32}
+.verify{margin-top:.45em;font-size:max(12px,1.04em);line-height:1.4;color:#bfcae3}
+.readout .explanation{padding:.6em 0}
+.readout .explanation p{font-size:max(14px,1.29em)}
+.readout .finding{font-size:max(14px,1.24em)}
+#evidence{margin:auto;background:#131a29;color:#edf2ff;border:1px solid #859ecc68;border-radius:20px;width:min(92vw,680px);max-height:88svh;padding:clamp(19px,3vw,36px);box-shadow:0 20px 90px #0009;overscroll-behavior:contain}
+body:has(#evidence[open]){overflow:hidden}
+#evidence::backdrop{background:#030614d6;backdrop-filter:blur(8px)}
+#evidence h2{margin:.56em 0 .44em;font-size:clamp(21px,3.5vw,32px);letter-spacing:-.045em}
+#evidence p{font-size:clamp(13px,1.45vw,16px);line-height:1.55;color:#cbd4e6;margin-bottom:.7em}
+#evidence small,#evidence a{color:#abcaff;font-size:clamp(12px,1.4vw,15px)}
+#evidence a{display:block;width:fit-content;margin-top:.65em;text-decoration:underline;text-underline-offset:.24em}
+#proofClose{position:absolute;top:7px;right:7px;width:38px;height:38px;font-size:24px}
+#proofLists{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid #8daaff35;padding:1.1em 0;gap:1em;margin:1em 0;font-size:clamp(12px,1.44vw,16px)}
+#proofLists ol{padding-left:1.3em;color:#bcc4d9;margin-top:.4em;line-height:1.75}
+#proofLists .match{font-weight:650;color:#a1dbff}
+@media(max-width:820px) and (min-height:556px),(max-aspect-ratio:1/1){
+ .travel .caseJump{display:inline-block;margin-left:1.25em;font-size:max(12px,1.52em)}
+ .readout .detail{flex-direction:row;align-items:center;gap:.4em;margin:.8em 0 .5em}
+ .readout .tag{display:block;font-size:clamp(11px,1.53em,16px);max-width:none;line-height:1.32}
+ .readout #items{flex-shrink:0;gap:1px}
+ .readout #items button{font-size:max(12px,1.57em);padding:.48em .64em}
+ .readout #modes button{font-size:max(12px,1em)}
+ .readout .original{min-height:0;font-size:max(16px,2.21em);line-height:1.28}
+ .observed .original small{font-size:max(10px,.52em)}
+ .readout .pair div{padding:.88em .92em;gap:.3em}
+ .pair span{font-size:max(12px,1.57em)}
+ .pair b{font-size:max(15px,1.94em);white-space:nowrap}
+ .readout .finding{font-size:max(13px,1.72em)}
+ .readout .explanation{min-height:0;padding:1em 0}
+ .readout .explanation p{font-size:max(13px,1.68em);line-height:1.45}
+ .readout .fix{padding:1.2em 1.36em}
+ .readout .fix small{font-size:max(12px,1.52em)}
+ .readout .fix b{font-size:max(15px,1.95em)}
+ .verify{font-size:max(12px,1.47em)}
+ .links>*{font-size:max(12px,1.57em)}
+ .links .nextStep{padding:.6em .86em}
+}
+@media(max-width:370px){
+ .travel .caseJump{margin-left:.45em;font-size:11px}
+ .travel .inboundLink{font-size:12px}
+ .readout .service{max-width:30%;height:auto}
+ .readout #modes button{padding:.39em .46em}
+ .readout #items button{padding-inline:.38em}
+ .links>*{font-size:11.5px}
+ .links .nextStep{padding:.55em .65em}
+ #proofLists{grid-template-columns:1fr}
+}
+@media(max-height:720px) and (max-width:820px){
+ .readout .editor{padding:1.28em 1.45em}
+ .readout .explanation{padding:.7em 0}
+ .readout .explanation p,.readout .finding{font-size:12px}
+ .readout .fix{padding:.93em 1.2em}
+ .readout .fix b{font-size:14px}
+ .readout .verify{font-size:11px}
+ .readout .phases{margin-bottom:1em}
+ .readout .meta{padding-bottom:.75em}
+ .readout .detail{margin:.57em 0}
+ .readout .links{margin-top:.72em}
+}
+@media(max-height:555px) and (min-aspect-ratio:13/10){
+ .readout .explanation p,.readout .fix small,.readout .finding,.readout .verify,.readout .original small{font-size:1.34em}
+ .travel .caseJump{font-size:1.45em}
+}
+@media(max-width:820px) and (min-height:556px),(max-aspect-ratio:1/1){
+ .readout #items button,.readout .links>*{font-size:clamp(12px,3.24vw,16px);white-space:nowrap}
+ .readout .links{gap:0;margin-top:1em}
+ .readout #items{line-height:1.28}
+ .readout .detail{min-height:3.6em}
+ .readout .original small{font-size:clamp(10px,2.71vw,13px)}
+ .travel .words .caseJump{margin-left:.9em}
+}
+@media(max-height:760px) and (max-width:820px) and (min-height:556px){
+ .readout .phases small{display:none}
+ .readout .phases h2{margin-top:0}
+ .readout .phases{margin-bottom:1.05em}
+ .readout .links{margin-top:.6em}
+ .readout .original{padding:.12em 0}
+ .readout .pair{margin:.35em 0}
+ .readout .pair div{padding:.64em .77em}
+ .readout .fix b{font-size:14px}
+ .readout .verify{margin-top:.22em}
+ .readout .editor{padding:1em 1.32em}
+ .readout .explanation p,.readout .finding{line-height:1.4}
+ .travel .words .inboundLink{font-size:12px;padding:.65em 1em}
+ .travel .words .caseJump{font-size:11px;margin-left:.44em}
+ .travel .marketNote{margin-top:.54em}
+}
+@media(max-width:370px){
+ .readout .links>*{font-size:11.5px}
+ .readout #items button{font-size:11px}
+ .travel .words .inboundLink{padding-inline:.84em}
+ .travel .words .caseJump{font-size:11px}
+ .readout .pair span{font-size:11px}
+ .readout .pair b{font-size:14px}
+}

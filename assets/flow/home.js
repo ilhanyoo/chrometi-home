@@ -24,20 +24,42 @@ function pane(k,v){
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),reduce=matchMedia('(prefers-reduced-motion:reduce)');
 
 const move=(el,kf,d)=>{if(!reduce.matches&&!paused)Motion.animate(el,kf,{ease:[.19,.85,.24,1],duration:d})};
-let paused=reduce.matches,topic=0,mode=1,item=1;
+let paused=reduce.matches,topic=0,mode=0,item=0;
 const char=[['./assets/flow/dit-aio.png','./assets/flow/dit-aio.webp'],['./assets/flow/dit-video.png','./assets/flow/dit-video.webp']];
 const logos=['./assets/flow/aioudit.svg','./assets/flow/videoudit.svg'];
-const demos=[
-[['해외 검색','정성 가득한 한 끼','‘明洞美食’을 검색하는 대만 여행객이 위치와 메뉴를 알기 어렵습니다.','明洞美食｜明洞站步行 3 分鐘，韓式烤肉・中文菜單','현지어로 위치와 대표 메뉴를 안내하세요.'],
-['본문 정보','필터 교체 주기 · 6개월','AI가 페이지의 글만 읽으면 교체 시점을 놓칠 수 있습니다.','공기청정기 필터는 6개월마다 교체하세요.','중요한 사양은 이미지 옆에 텍스트로도 제공하세요.'],
-['자주 묻는 질문','궁금한 점은 고객센터로 문의하세요.','구매자가 궁금해하는 필터 구입 방법이 빠져 있습니다.','필터는 어디서 사나요? 공식몰의 ‘소모품’에서 모델명으로 검색하세요.','실제 고객의 질문을 소제목으로 쓰고 바로 아래에 답하세요.']],
-[['영상 제목','고민 끝에 드디어 샀습니다','검색어에 해당하는 제품명과 영상의 주제가 보이지 않습니다.','원룸 공기청정기 한 달 사용기 | 소음과 필터 비용','영상에서 다룬 제품과 비교 기준을 먼저 보여주세요.'],
-['자막','이건 반년에 한 번 갈아 주세요.','자막만 보면 무엇을 교체하는지 알기 어렵습니다.','공기청정기 필터는 6개월마다 교체하세요.','‘이건’ 대신 화면에 보이는 부품 이름을 넣으세요.'],
-['설명란','제품 정보는 영상에서 확인하세요.','시청자가 원하는 내용을 바로 찾아가기 어렵습니다.','00:00 제품 소개 · 01:24 필터 교체 · 03:10 수면 모드 소음','구간별 시작 시간과 주제를 함께 적어 보세요.']]
+// Fixed observations, so the analysis never silently follows a different week's rankings.
+// Live market comparisons are refreshed in ranks.js. Example copy is editorial.
+const reports=[
+ {
+  city:'부산 맛집',shop:'수변최고돼지국밥 민락본점',engine:'ChatGPT',scope:'인도네시아',lang:'id',
+  proof:[["restoran Busan", ["해운대암소갈비집", "수변최고돼지국밥 민락본점", "합천국밥집"]], ["busan food", ["수변최고돼지국밥 민락본점", "해운대 가야밀면", "해목 해운대점"]]],
+  issue:'‘restoran Busan’만 확인하면 이 식당이 첫 번째로 소개된 검색어를 놓칩니다.',
+  why:'식당(restoran)과 음식(food)으로 나눠 물었을 때 두 답변에 공통으로 나온 식당은 이곳뿐입니다.',
+  action:'인도네시아어로 지역과 메뉴를 함께 소개해 보세요.',
+  copy:'Kuliner Busan di Millak — Dwaeji Gukbap, sup babi dengan nasi',
+  verify:'소개를 바꾼 뒤 두 검색어로 다시 비교하세요.',
+  detail:'인도네시아에서 ChatGPT에 부산 식당을 묻는 대표 검색어와 음식에 관한 보완 검색어를 비교했습니다.',
+  source:'https://subyeon.com/stores',reference:'수변최고돼지국밥 공식 매장 안내',
+  web:['부산 · 매장 소개 예시','부산의 깊은 맛을 한 그릇에','어떤 음식을 파는지 알기 어렵습니다.','돼지국밥을 처음 접하는 여행객에게는 재료와 조리법도 중요한 선택 기준입니다.','인도네시아어 소개에 음식명과 주재료를 적으세요.','Dwaeji Gukbap di Busan — Sup daging babi dengan nasi'],
+  video:['부산 · 자막 예시','이렇게 드시면 돼요.','자막에 메뉴 이름과 먹는 방법이 빠졌습니다.','화면을 보지 않고 자막만 읽으면 ‘이렇게’가 어떤 동작인지 알 수 없습니다.','첫 자막에서 메뉴 이름과 동작을 함께 알려주세요.','Cara menikmati dwaeji gukbap di Busan — Campurkan nasi ke dalam sup.']
+ },
+ {
+  city:'강남 맛집',shop:'삼원가든 본점',engine:'Gemini',scope:'Gangnam restaurants',lang:'en',
+  proof:[["미국", ["정식당", "밍글스", "삼원가든 본점"]], ["필리핀", ["숙성도 강남점", "땀땀", "영천영화"]]],
+  issue:'미국에서는 세 번째로 소개됐지만, 필리핀에서는 추천 3곳에 들지 않았습니다.',
+  why:'같은 영어 질문에도 추천 식당이 한 곳도 겹치지 않았습니다. 영어권을 한 시장으로 보면 차이를 놓칩니다.',
+  action:'영문 제목에 강남과 양념갈비를 넣어 보세요.',
+  copy:'Samwon Garden in Gangnam, Seoul — Korean BBQ & Marinated Beef Ribs',
+  verify:'수정한 뒤 같은 영어 질문으로 미국과 필리핀을 따로 확인하세요.',
+  detail:'미국과 필리핀을 각각 검색 시장으로 설정하고 Gemini에 같은 영어 질문으로 식당 세 곳을 요청했습니다.',
+  source:'https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=352&vcontsId=100105',reference:'한국관광공사 삼원가든 소개',
+  web:['강남 · 페이지 제목 예시','Samwon Garden','제목에 위치와 메뉴가 빠졌습니다.','상호만 아는 사람과 달리 강남에서 갈비를 찾는 여행객은 이 식당이 조건에 맞는지 알기 어렵습니다.','영문 제목에 지역과 메뉴를 함께 넣으세요.','Samwon Garden | Marinated Beef Ribs in Gangnam, Seoul'],
+  video:['강남 · 영상 제목 예시','여기는 꼭 다시 올 거예요','방문한 지역과 음식이 제목에 보이지 않습니다.','영어로 강남 맛집을 찾는 여행객이 영상의 주제를 한눈에 알아보기 어렵습니다.','영상 제목 앞에 지역과 음식명을 배치하세요.','Gangnam Korean BBQ — Marinated Beef Ribs at Samwon Garden']
+ }
 ];
 function select(group,index){all(group+' button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index))}
 let engine=0,query=0;
-const journeys=[window.chrometiRanks.market2,window.chrometiRanks.market8,window.chrometiRanks.market50];
+const journeys=[window.chrometiRanks.market26,window.chrometiRanks.market20,window.chrometiRanks.market2,window.chrometiRanks.market8,window.chrometiRanks.market50];
 let market=0;
 $('.meridians').innerHTML=Array.from({length:12},(_,i)=>{
  const r=210*Math.sin((i+1)*Math.PI/26);
@@ -47,9 +69,11 @@ $('.meridians').innerHTML=Array.from({length:12},(_,i)=>{
  return '<path d="M'+(250-x)+' '+(250+y)+'q'+x+' '+(-y*.25)+' '+(x*2)+' 0"/>';
 }).join('');
 function showMarket(i){
- market=i;select('#destinations',i);
- const {total,top,end}=journeys[i];
- $('.originTitle b').textContent=total+'개 시장 비교';
+ market=i;
+ $('.caseJump').textContent=(i===1?'강남':'부산')+' 맛집 진단 사례 보기 →';
+ select('#destinations',i);
+ const {total,top,end,field}=journeys[i];
+ $('.originTitle b').textContent=field+' · '+total+'개 시장';
  $('.markets').innerHTML=top.map(r=>'<div class="countryGrid"><b><i>'+r.rank+'</i>'+asText(r.country)+'</b><span>'+asText(r.term)+'</span><strong>'+(r.common!=null?r.common+'곳':r.review?'확인 필요':'비교 대기')+'</strong></div>').join('');
  const weeks=[...new Set(top.map(r=>r.week).filter(Boolean))].sort().map(dateLabel);
  $('.travel .panel small').textContent='검색 수요 '+end.replace('-','.')+' 기준'+(weeks.length?'　·　AI '+weeks.join(' / ')+' 주간':'');
@@ -57,7 +81,7 @@ function showMarket(i){
  move('.markets',{opacity:[.35,1],transform:['translateY(6px)','translateY(0)']},.3);
 }
 all('#destinations button').forEach((el,i)=>el.onclick=()=>showMarket(i));
-showMarket(2);
+showMarket(0);
 
 $('.second .panel>small').textContent=dateLabel(videoFeed.measured)+' 한국 비개인화 검색　·　분야별 예시 사진';
 function rankRows(engineOnly=false){
@@ -116,31 +140,54 @@ ranks(0);
 const audio=$('.audio');
 audio.innerHTML=Array.from({length:104},(_,i)=>'<i style="height:'+Math.round(8+84*Math.abs(Math.sin(i*.93)*Math.cos(i*.15)*Math.sin(i*.33)))+'%"></i>').join('');
 function example(m,i){
- const changed=m!==mode;mode=m;item=i;
- const [name,old,why,fix,tip]=demos[m][i];
- const active=[['한 끼','6개월','문의하세요'],['드디어','이건','영상에서']][mode][i];
- select('#modes',mode);
- if(changed||!$('#items button')){
- $('#items').innerHTML=demos[m].map(([n])=>'<button>'+n+'</button>').join('');
- all('#items button').forEach((el,j)=>el.onclick=()=>example(mode,j))
- }
- select('#items',item);
- $('.editor').classList.toggle('web',!mode);
- $('.service').src=logos[mode];$('.service').alt=mode?'VIDEOudit':'AIOudit';
- $('.tag').textContent=(mode?'공기청정기 리뷰 예시':i===0?'명동 식당 · 대만 검색 예시':'공기청정기 페이지 예시')+'　·　'+(mode&&i===1?'01:24':name);
- $('.original span').innerHTML=old.replace(active,'<mark>'+active+'</mark>');
- $('.finding').textContent=[['매장 위치와 대표 메뉴가 빠져 있습니다.','필터 교체 주기가 이미지에만 있습니다.','자주 묻는 질문에 답이 없습니다.'],['제목에 리뷰 대상이 빠져 있습니다.','교체할 부품을 ‘이건’이라고만 표현했습니다.','영상 설명에 구간 안내가 없습니다.']][mode][item];
+ mode=m;item=i;
+ const r=reports[i],live=m===0,video=m===2,kind=video?1:0;
+ const [label,old,finding,why,action,copy]=live?
+  [r.engine+' · '+r.scope,r.shop,r.issue,r.why,r.action,r.copy]:video?r.video:r.web;
+ select('#modes',m);select('#items',i);
+ $('.editor').classList.toggle('web',!video);
+ $('.readout').classList.toggle('observed',live);
+ $('.service').src=logos[kind];$('.service').alt=video?'VIDEOudit':'AIOudit';
+ $('.tag').textContent=label;
+ $('.original span').textContent=old;
+ $('.finding').textContent=finding;
  $('.explanation p').textContent=why;
- $('.fix b').textContent=fix;
- $('.dit').src=char[mode][+!reduce.matches];
- const visit=!m&&i===0;
- $('.reportLink').firstChild.textContent=visit?'방한 관광 진단 보기 ':'전체 보고서 예시 ';
- $('.reportLink').href=visit?'https://aioudit.com/rank#inbound':m?'https://videoudit.com/report-samples':'https://aioudit.com/report-samples?lang=ko';
+ $('.fix small span').textContent=action;
+ $('.fix b').textContent=copy;$('.fix b').lang=r.lang;
+ $('.fix .verify').textContent=live?r.verify:'';
+ $('.dit').src=char[kind][+!reduce.matches];
+ $('.reportLink').firstChild.textContent=live?'방한 관광 진단 ':'전체 보고서 예시 ';
+ $('.reportLink').href=live?'https://aioudit.com/rank#inbound':video?'https://videoudit.com/report-samples':'https://aioudit.com/report-samples?lang=ko';
+ if(live){
+  $('.pair').innerHTML=r.proof.map(([term,names])=>{
+   const pos=names.indexOf(r.shop)+1;
+   return '<div><span>'+asText(term)+'</span><b>'+(pos?pos+'번째':'미포함')+'</b></div>';
+  }).join('');
+ }
+ stepLabel();
  move('.original span',{transform:['translateY(8px)','translateY(0)'],opacity:[.25,1]},.26)
 }
-example(1,1);all('#modes button').forEach((el,i)=>el.onclick=()=>example(i,1));
-
-
+function stepLabel(){
+ const b=$('.nextStep');
+ if(!b.firstChild)return;
+ const i=Number($('.screen').dataset.step);
+ b.firstChild.textContent=(i===4?'이유 보기':i===5?'수정안 보기':mode===0&&item===0?'강남 사례 보기':'내 콘텐츠 진단')+' ';
+}
+const proofDialog=$('#evidence');
+$('.openProof').onclick=()=>{
+ const r=reports[item];
+ $('#proofTitle').textContent=r.shop;
+ $('#proofSummary').textContent=r.detail;
+ $('#proofLists').innerHTML=r.proof.map(([label,names])=>'<section><b>'+asText(label)+'</b><ol>'+names.map(n=>'<li'+(n===r.shop?' class="match"':'')+'>'+asText(n)+'</li>').join('')+'</ol></section>').join('');
+ $('#proofSource').href=r.source;$('#proofSource').textContent=r.reference+' ↗';
+ proofDialog.showModal();
+};
+proofDialog.onwheel=e=>e.stopPropagation();
+proofDialog.onkeydown=e=>e.stopPropagation();
+$('#proofClose').onclick=()=>proofDialog.close();
+all('#modes button').forEach((el,i)=>el.onclick=()=>example(i,item));
+all('#items button').forEach((el,i)=>el.onclick=()=>example(mode,i));
+example(0,0);
 const stage=$('.screen'),track=$('.track'),canvas=$('canvas'),ctx=canvas.getContext('2d');
 const names=['검색','방한 관광','AI 순위','유튜브 순위','무엇이','왜','어떻게','진단 시작'],ids=['search','inbound','ai','yt','what','why','how','end'];
 const scenes=all('.shot'),phases=all('.phases>div'),meter=$('#meter');
@@ -224,6 +271,7 @@ function sceneAt(i){
  $('.next').setAttribute('aria-label',i===7?'브랜드 스토리':'다음 장면');
  all('[data-go]').forEach(el=>{if(+el.dataset.go===i)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current')});
  $('.nextStep').innerHTML=(i===4?'이유 보기':i===5?'수정안 보기':'내 콘텐츠 진단')+' <svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg>';
+ stepLabel();
 }
 // One reversible clock. All scene positions are in chapters, not seconds.
 const editor=$('.editor'),links=$('.links'),book=$('.readout'),why=$('.cause'),fix=$('.solution');
@@ -357,6 +405,7 @@ function menu(on){header.classList.toggle('open',on);$('#hamb').setAttribute('ar
 $('#hamb').onclick=()=>menu(!header.classList.contains('open'));
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape')menu(false);
+ if(proofDialog.open)return;
  if(['INPUT','BUTTON','SELECT','SUMMARY','TEXTAREA'].includes(e.target.tagName)||e.metaKey||e.altKey||e.ctrlKey)return;
  if(scrollY>limit+40)return;
  if(['ArrowDown','ArrowRight','PageDown','ArrowLeft','ArrowUp','PageUp'].includes(e.key)){
@@ -408,7 +457,7 @@ function readScroll(){
  clearTimeout(quiet);
  if(!down)quiet=setTimeout(settle,106)
 }
-function go(i){
+function go(i,swap){
  menu(false);stopMotion();
  const dest=i>7?7:Math.max(0,i);
  if(i>7)$('details').open=true;
@@ -421,19 +470,25 @@ function go(i){
   render(goal)
  };
  if(drawing)cancelAnimationFrame(drawing);drawing=0;velocity=0;
- if(reduce.matches){position(1);return}
+ if(reduce.matches){swap?.();position(1);return}
  anim=gsap.timeline({onComplete(){anim=null}});
  if(Math.abs(at-dest)>1.4){
   // Direct navigation skips the intervening chapters under a short light wipe.
   anim.fromTo(veil,{opacity:0},{opacity:1,ease:'power2.inOut',duration:.24})
-  .call(()=>position(1)).to(veil,{opacity:0,duration:.32,ease:'power2.out'})
+  .call(()=>{swap?.();position(1)}).to(veil,{opacity:0,duration:.32,ease:'power2.out'})
  }else{
   const curve={p:0};
   anim.to(curve,{p:1,duration:i>7 ? .67 : playing ? .68 : .9,ease:'sine.inOut',onUpdate(){position(curve.p)}})
  }
 }
-all('[data-go]').forEach(el=>el.onclick=e=>{e.preventDefault();go(+el.dataset.go)});
-$('.prev').onclick=()=>go(index-1);$('.next').onclick=()=>go(index+1);$('.nextStep').onclick=()=>go(index+1);
+all('[data-go]').forEach(el=>el.onclick=e=>{
+ e.preventDefault();
+ if(el.matches('nav [data-go="4"]'))example(0,0);
+ go(+el.dataset.go)
+});
+$('.prev').onclick=()=>go(index-1);$('.next').onclick=()=>go(index+1);function gangnamCase(){go(4,()=>example(0,1))}
+$('.nextStep').onclick=()=>index===6&&mode===0&&item===0?gangnamCase():go(index+1);
+$('.caseJump').onclick=()=>{example(0,market===1?1:0);go(4)};
 $('a[href="#brand"]').onclick=e=>{e.preventDefault();go(8)};
 function takeOver(){if(anim||settling){stopMotion();readScroll()}}
 addEventListener('wheel',takeOver,{passive:true});
@@ -448,8 +503,8 @@ reduce.onchange=()=>{stopMotion();example(mode,item);readScroll()};
 
 // The film uses the same reversible timeline as manual scrolling.
 const player=$('.playback');
-let playing=false, timer=0, autoWeb=false, loopRanks=false, userPaused=false;
-const holds=[2950,3850,1950,2070,1700,1950,3450];
+let playing=false, timer=0, loopRanks=false, userPaused=false;
+const holds=[2950,3850,1950,2070,3250,3850,5600];
 const tour=[0,3,1,4,2,5];
 let rankStep=0;
 function nextTopic(){
@@ -478,13 +533,13 @@ function playback(on,loop=false){
 function advance(){
  if(!playing||document.hidden)return;
  if(anim||down||settling){cue(90);return}
- if(index===1&&market===2){showMarket(0);cue(3100);return}
+ if(index===1&&market===0){showMarket(1);cue(3450);return}
  if(index===2||index===3){
   if(loopRanks||rankStep<tour.length-1){nextTopic();cue(holds[index]);return}
   rankStep=0;
  }
- if(index===6&&!autoWeb&&mode===1){
-  autoWeb=true;example(0,0);cue(3700);return;
+ if(index===6&&mode===0&&item===0){
+  gangnamCase();cue(holds[4]+600);return;
  }
  if(index===7){playback(false);return}
  const dest=index+1;
@@ -497,7 +552,7 @@ player.onclick=()=>{
  if(playing){userPaused=true;playback(false);return}
  userPaused=false;
  if(index===7){
-  engine=query=rankStep=0;autoWeb=false;showMarket(2);ranks(0);example(1,1);go(0);
+  engine=query=rankStep=0;showMarket(0);ranks(0);example(0,0);go(0);
   playback(true);cue(holds[0]+600);
  }else playback(true);
 };
@@ -512,7 +567,7 @@ document.addEventListener('click',e=>{if(!player.contains(e.target))manual()},tr
 document.addEventListener('visibilitychange',()=>cue(holds[index]));
 $('.query').addEventListener('click',()=>{
  if(!reduce.matches&&!userPaused){
-  engine=query=rankStep=0;autoWeb=false;showMarket(2);ranks(0);example(1,1);playback(true);cue(holds[1]+850)
+  engine=query=rankStep=0;showMarket(0);ranks(0);example(0,0);playback(true);cue(holds[1]+850)
  }
 });
 
@@ -525,7 +580,9 @@ document.fonts.ready.then(measure);
 // Support links from the service pages and direct links to individual chapters.
 function openSection(){
  const key=location.hash.slice(1);
- const chapter=key==='responses'?1:ids.indexOf(key);
+ const route=key.match(/^(busan|gangnam)(-why|-how)?$/);
+ if(route)example(0,route[1]==='gangnam'?1:0);
+ const chapter=route?(route[2]==='-how'?6:route[2]==='-why'?5:4):key==='responses'?1:ids.indexOf(key);
  if(chapter!==-1||key==='products'||key==='rank'||key==='audit'||key==='top'){
   const n=chapter!==-1?chapter:key==='audit'?4:key==='top'?0:2;
   stopMotion();
