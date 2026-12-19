@@ -10,3 +10,12 @@ sunscreen-3.jpg  https://unsplash.com/photos/a-tube-of-sunscreen-in-the-water-pc
 coffee-1.jpg  https://unsplash.com/photos/selective-photography-of-coffee-beans-2vkey8fk6m8
 coffee-2.jpg  https://unsplash.com/photos/a-scoop-filled-with-roasted-coffee-beans-qaS1padize0
 coffee-3.jpg  https://unsplash.com/photos/freshly-roasted-coffee-beans-in-a-roaster-Lk4UzBF6vss
+clinic-1.jpg  https://unsplash.com/photos/three-red-chairs-in-a-waiting-room-by-window-2d3cHa8RMSY
+clinic-2.jpg  https://unsplash.com/photos/an-empty-hospital-bed-sits-in-a-dimly-lit-room--xrpz_mZ6tc
+clinic-3.jpg  https://unsplash.com/photos/empty-chair-WlAhSNf5ofc
+legal-1.jpg  https://unsplash.com/photos/bronze-statue-of-lady-justice-YUPcPhJypCs
+legal-2.jpg  https://unsplash.com/photos/lady-justice-statue-with-scales-and-sword-yCdPU73kGSc
+legal-3.jpg  https://unsplash.com/photos/a-statue-of-a-lady-justice-holding-a-scale-KJgkqQcdynQ
+school-1.jpg  https://unsplash.com/photos/empty-playhouse-K8yhW1BWWpk
+school-2.jpg  https://unsplash.com/photos/empty-classroom-with-chairs-and-tables-zXmPL7WT150
+school-3.jpg  https://unsplash.com/photos/empty-classroom-with-desks-and-chalkboard-PDRFeeDniCk

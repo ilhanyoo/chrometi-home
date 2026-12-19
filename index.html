@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#04050a">
-<meta name="description" content="AIOudit과 VIDEOudit으로 AI 추천 순위와 유튜브 검색 순위를 확인하세요. 웹페이지와 영상에서 무엇이 문제인지, 왜 그런지, 어떻게 고칠지까지 알려드립니다.">
+<meta name="description" content="AIOudit과 VIDEOudit으로 AI 언급 순위와 유튜브 검색 순위를 확인하세요. 웹페이지와 영상에서 무엇이 문제인지, 왜 그런지, 어떻게 고칠지까지 알려드립니다.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="CHROMETI · 크로메티">
@@ -16,15 +16,15 @@
   <link rel="manifest" href="./site.webmanifest?v=chrometi-1">
   <link rel="canonical" href="https://chrometi.com/">
   <link rel="preload" href="./assets/flow/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/flow/home.css?v=980d8de35c">
+  <link rel="stylesheet" href="./assets/flow/home.css?v=e6688858ff">
   <script defer src="./assets/flow/gsap.min.js?v=a54d1eac09"></script>
   <script defer src="./assets/flow/motion.js?v=631dbfc698"></script>
-  <script defer src="./assets/flow/ranks.js"></script>
-  <script defer src="./assets/flow/home.js?v=d14daa4a81"></script>
+  <script defer src="./assets/flow/ranks.js?v=tour2"></script>
+  <script defer src="./assets/flow/home.js?v=4e4d43ac26"></script>
 </head><body>
 <a class="skip-link" href="#main">본문으로 이동</a>
 <header><a data-go="0" href="#search" aria-label="크로메티 첫 화면"><img class="logo" src="./assets/chrometi-logo-on-dark.svg" alt="CHROMETI"></a>
-<nav aria-label="주 메뉴"><a href="#ai" data-go="2">AI 추천 순위</a><a href="#yt" data-go="3">유튜브 순위</a><a href="#what" data-go="4">진단 체험</a><a href="#brand">브랜드 스토리</a></nav>
+<nav aria-label="주 메뉴"><a href="#inbound" data-go="1">방한 관광 진단</a><a href="#ai" data-go="2">AI 언급 순위</a><a href="#yt" data-go="3">유튜브 순위</a><a href="#what" data-go="4">진단 체험</a><a href="#brand">브랜드 스토리</a></nav>
 <a href="#end" data-go="7" class="pill white">진단 시작하기 <svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a><button id="hamb" aria-label="메뉴" aria-expanded="false"><svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></button></header>
 <main id="main" tabindex="-1">
 <div class="track">
@@ -34,9 +34,9 @@
 <section class="shot intro" aria-label="검색">
 <div class="front">
 <h1>우리 브랜드, <span>어디에 뜰까?</span></h1>
-<p>AI가 추천하는 브랜드와 유튜브 검색 상위 영상을<br class="phone"> 한눈에 비교하세요.</p>
+<p>AI 답변과 유튜브 검색에서 우리 브랜드가<br class="phone"> 얼마나 자주 보이는지 확인하세요.</p>
 </div>
-<button class="query" data-go="1" aria-label="공기청정기 추천 검색 결과로 이동"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="mag"><circle cx="10.4" cy="10.4" r="7.7"/><path d="M16 16l6 6"/></svg><b>공기청정기 추천</b><span class="submit"><svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span><svg viewBox="0 0 96 110" class="pointer" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<button class="query" data-go="1" aria-label="외국인 관광객 유치 진단 결과 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="mag"><circle cx="10.4" cy="10.4" r="7.7"/><path d="M16 16l6 6"/></svg><b>외국인 관광객 유치 진단</b><span class="submit"><svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span><svg viewBox="0 0 96 110" class="pointer" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
 <linearGradient id="pl" x2=".75" y2=".95"><stop stop-color="white"/><stop offset=".46" stop-color="#d7e2ff"/><stop offset=".72" stop-color="#8da6fe"/><stop offset="1" stop-color="#f8faff"/></linearGradient>
 <linearGradient id="pr" x1=".6" y1="0" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset=".49" stop-color="#a3baff"/><stop offset=".86" stop-color="#5771d1"/><stop offset="1" stop-color="#cedbff"/></linearGradient>
@@ -55,15 +55,35 @@
 <div class="direct"><a href="https://videoudit.com/" target="_blank" rel="noopener" aria-label="VIDEOudit 바로가기">바로가기 <svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a><a href="./services/videoudit.html" aria-label="VIDEOudit 서비스 소개">서비스 소개</a></div></div></article></div>
 <div class="scroll platforms" role="group" aria-label="순위 비교 플랫폼"><span><img src="./assets/flow/chatgpt.svg" alt="ChatGPT" width="24" height="24"><b aria-hidden="true">ChatGPT</b></span><span><img src="./assets/flow/gemini.svg" alt="Gemini" width="24" height="24"><b aria-hidden="true">Gemini</b></span><span><img src="./assets/flow/claude.svg" alt="Claude" width="24" height="24"><b aria-hidden="true">Claude</b></span><span><img src="./assets/flow/naver.svg" alt="NAVER" width="24" height="24"><b aria-hidden="true">NAVER</b></span><span><img src="./assets/flow/google.svg" alt="Google" width="24" height="24"><b aria-hidden="true">Google</b></span><span><img src="./assets/flow/youtube.svg" alt="YouTube" width="24" height="24"><b aria-hidden="true">YouTube</b></span></div>
 </section>
-<section class="shot tally" aria-label="측정 데이터">
-<div class="tiles" aria-hidden="true"></div>
-<div class="stat"><div class="suptitle">공기청정기 하나를 두고 모은 AI 답변</div><strong></strong><p class="platforms"><span><img src="./assets/flow/chatgpt.svg" alt="ChatGPT" width="24" height="24"><b aria-hidden="true">ChatGPT</b></span><span><img src="./assets/flow/gemini.svg" alt="Gemini" width="24" height="24"><b aria-hidden="true">Gemini</b></span><span><img src="./assets/flow/claude.svg" alt="Claude" width="24" height="24"><b aria-hidden="true">Claude</b></span><span><img src="./assets/flow/naver.svg" alt="NAVER" width="24" height="24"><b aria-hidden="true">NAVER</b></span><span><img src="./assets/flow/google.svg" alt="Google" width="24" height="24"><b aria-hidden="true">Google</b></span></p><small>AIOudit</small></div>
+<section class="shot tally" aria-label="외국인 관광객 유치 진단">
+<div class="world" aria-hidden="true"><svg viewBox="0 0 500 500" fill="none" stroke="#99c4ff" stroke-width=".8">
+<circle cx="250" cy="250" r="210"/><g class="meridians"></g>
+<g stroke-width="1.4" stroke="#95dfff"><path d="M56 300 Q152 -25 395 168 Q315 140 228 338"/><path d="M137 108 Q322 57 395 168"/></g>
+<g fill="#d2f4ff"><circle cx="395" cy="168" r="5"/><circle cx="56" cy="300" r="4"/><circle cx="137" cy="108" r="4"/><circle cx="228" cy="338" r="4"/></g>
+</svg></div>
+<div class="travel spread">
+<div class="words">
+<div class="travel-label">AIOudit　 /　 외국인 관광객 유치 진단</div>
+<h2>어느 나라에서<br><span>우릴 찾을까?</span></h2>
+<p>국가별 검색 수요와 AI 추천을 비교해 우리 매장을 알릴 시장과 현지어 검색어를 찾으세요.</p>
+<a class="pill white inboundLink" target="_blank" rel="noopener" href="https://aioudit.com/rank#inbound">방한 관광 진단 열기 ↗</a><small class="ctaGuide">‘우리 매장 무료 조회’에서 상호를 입력하세요.</small>
+</div>
+<div class="panel">
+<div class="pane international">
+<div class="originTitle"><b></b><span>Google 월평균 검색 수요 기준</span></div>
+<div class="choices" id="destinations" role="group" aria-label="방한 관광 지역과 업종"><button>명동 맛집</button><button>성수 맛집</button><button>한국 성형외과</button></div>
+<div class="countryGrid legends"><span>시장</span><span>현지 검색어</span><span>두 AI의 공통 추천</span></div>
+<div class="markets"></div>
+<div class="marketNote"></div>
+</div><small></small>
+</div>
+</div>
 </section>
 <div class="tables">
 <article class="shot first">
 <div class="spread">
-<div class="words"><small><a class="rank-name" href="https://aioudit.com/" target="_blank" rel="noopener"><picture><source media="(prefers-reduced-motion:reduce)" srcset="./assets/flow/dit-aio.png"><img class="found" src="./assets/flow/dit-aio-found.gif" alt=""></picture>AIOudit <svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>　 /　 AI 추천 순위</small>
-<h2>AI는 누구를<br><span>추천했을까?</span></h2><p></p><a class="out" target="_blank" rel="noopener" href="https://aioudit.com/rank">AI 추천 순위 전체 보기 <svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div>
+<div class="words"><small><a class="rank-name" href="https://aioudit.com/" target="_blank" rel="noopener"><picture><source media="(prefers-reduced-motion:reduce)" srcset="./assets/flow/dit-aio.png"><img class="found" src="./assets/flow/dit-aio-found.gif" alt=""></picture>AIOudit <svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>　 /　 AI 언급 순위</small>
+<h2>AI 답변에<br><span>누가 나올까?</span></h2><p></p><a class="out" target="_blank" rel="noopener" href="https://aioudit.com/rank">AI 언급 순위 전체 보기 <svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div>
 <div class="panel"><div class="pane a"></div><small>AIOudit</small></div>
 </div></article>
 <article class="shot second">
@@ -72,7 +92,7 @@
 <h2>어떤 영상이<br><span>먼저 보일까?</span></h2><p></p><a class="out" target="_blank" rel="noopener" href="https://videoudit.com/rank">유튜브 순위 전체 보기 <svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div>
 <div class="panel"><div class="pane v"></div><small>VIDEOudit</small></div>
 </div></article>
-<div class="choices" id="topics" role="group" aria-label="순위 비교 상품"><button>공기청정기</button><button>선크림</button><button>커피 원두</button></div>
+<div class="choices" id="topics" role="group" aria-label="제품과 업종 선택"><button>공기청정기</button><button>선크림</button><button>커피 원두</button><button>성형외과</button><button>변호사</button><button>영어유치원</button></div>
 </div>
 <section class="shot examine">
 <div class="readout">
@@ -108,7 +128,7 @@
 <div class="chapter">검색</div>
 <button class="next" aria-label="다음 장면"><svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg></button>
 </div>
-</div></div><div class="fallback"><a href="https://aioudit.com/rank">AI 추천 순위</a><a href="https://videoudit.com/rank">유튜브 순위</a><a href="https://aioudit.com/#aio-home-address">웹페이지 진단하기</a><a href="https://videoudit.com/?lang=ko#handoff-url">영상 진단하기</a></div></main>
+</div></div><div class="fallback"><a href="https://aioudit.com/rank#inbound">외국인 관광객 유치 진단</a><a href="https://aioudit.com/rank">AI 언급 순위</a><a href="https://videoudit.com/rank">유튜브 순위</a><a href="https://aioudit.com/#aio-home-address">웹페이지 진단하기</a><a href="https://videoudit.com/?lang=ko#handoff-url">영상 진단하기</a></div></main>
 <footer id="brand"><div class="endrow" id="contact"><img class="logo" src="./assets/chrometi-logo-on-dark.svg" alt="CHROMETI"><a href="mailto:help@chrometi.com">help@chrometi.com <svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div>
 <details><summary>Intelligence. <i>With imagination.</i> <span>브랜드 스토리 <svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></span></summary>
 <article><h3>CHROMA × METIS</h3><p>크로마(CHROMA)는 브랜드와 사람마다 지닌 고유한 색과 창의성을 뜻합니다. 메티스(METIS)는 생각을 실행으로 옮기는 지혜와 기술, 기지입니다.</p><p>크로메티 로고의 열린 C는 기술과 창의성이 만나는 공간입니다. 하나의 점은 아이디어의 시작을, 보라색은 차분한 분석과 자유로운 상상의 조화를 담고 있습니다.</p></article></details>
