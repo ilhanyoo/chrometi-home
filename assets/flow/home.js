@@ -30,38 +30,33 @@ let paused=reduce.matches,topic=0,mode=0,item=0;
 const char=[['./assets/flow/dit-aio.png','./assets/flow/dit-aio.webp'],['./assets/flow/dit-video.png','./assets/flow/dit-video.webp']];
 const logos=['./assets/flow/aioudit.svg','./assets/flow/videoudit.svg'];
 // The rankings are dated observations. Page findings and proposed edits are separate.
-const reports=[
+const pageAudits=[
  {
-  city:'부산 맛집',shop:'수변최고돼지국밥 민락본점',scope:'인도네시아 · restoran Busan',lang:'en',
-  proof:[["ChatGPT", ["해운대암소갈비집", "수변최고돼지국밥 민락본점", "합천국밥집"]], ["Gemini", ["이재모피자 본점", "해운대소문난암소갈비집", "본전돼지국밥"]]],
-  issue:'영문 매장 페이지에서 메뉴 버튼은 영어로, 검색용 메뉴 주소는 한국어로 연결됩니다.',
-  why:'‘영어 메뉴가 있는 부산 식당’을 물으면 등록된 주소만으로는 영문 메뉴가 있다는 사실을 확인하기 어렵습니다.',
+  city:'부산 맛집',lang:'en',
+  why:'버튼을 누르면 영어 메뉴가 열리지만 검색 시스템에 등록한 주소는 한국어 메뉴로 연결됩니다.',
   action:'영문 매장 안내의 메뉴 주소(hasMenu) 교체',
   before:'https://subyeon.com/menu',
   copy:'https://subyeon.com/en/menu',
-  verify:'메뉴 버튼과 등록 주소가 같은 영문 메뉴를 여는지 확인하세요.',
-  detail:'인도네시아 시장에서 ‘restoran Busan’으로 식당 세 곳을 요청했습니다. 같은 주 ChatGPT에 ‘busan food’로 물었을 때는 민락본점이 첫 번째였습니다.',
   audit:'영문 매장 안내의 메뉴 버튼은 /en/menu로 연결됩니다. 반면 검색 시스템에 매장 정보를 전달하는 코드(JSON-LD)에서 민락본점의 hasMenu 값은 한국어 페이지 /menu입니다. 영문 페이지의 해당 값만 바꾸고, 한국어 페이지와 매장 식별자는 유지합니다.',
-  check:'배포 후 영문 페이지의 소스에서 민락본점의 hasMenu를 확인하세요. 이후 인도네시아에서 같은 검색어로 두 AI의 응답을 다시 비교하세요.',
+  check:'영문 매장 페이지에서 지점별 메뉴 링크와 검색용 주소가 일치하는지도 확인하세요.',
   sources:[['영문 매장 안내 · 민락본점','https://subyeon.com/en/stores#minrak'],['현재 등록된 한국어 메뉴','https://subyeon.com/menu'],['연결할 영문 메뉴','https://subyeon.com/en/menu']],
   web:['부산 · 영문 매장 안내','Millak Main Branch','지점명 아래에는 주소와 영업시간이 있고, 대표 음식 설명은 메뉴 페이지에 따로 있습니다.','‘Dwaeji Gukbap’을 모르는 여행객이 매장 안내만 읽으면 돼지고기를 넣은 음식인지 알기 어렵습니다.','민락본점 제목 아래에 인도네시아어 소개 한 줄 추가','Di Millak, Busan, kami menyajikan dwaeji gukbap, sup daging babi dengan nasi.']
  },
  {
-  city:'강남 맛집',shop:'삼원가든 본점',scope:'Gemini · Gangnam restaurants',lang:'en',
-  proof:[["미국", ["정식당", "밍글스", "삼원가든 본점"]], ["필리핀", ["숙성도 강남점", "땀땀", "영천영화"]]],
-  issue:'영문 첫 문단은 갈비를 소개하지만, 음식 소개란은 삼겹살을 먼저 내세웁니다.',
+  city:'강남 맛집',lang:'en',
   why:'AI가 음식 소개만 인용하면 ‘강남에서 양념갈비를 먹고 싶다’는 조건에 맞는 근거가 빠집니다.',
   action:'영문 Our Cuisine 첫 문장을 지역과 대표 메뉴로 교체',
   before:'We offer traditional Korean dishes made with fresh ingredients.',
   copy:'Try yangnyeom galbi (marinated beef ribs) at Samwon Garden in Gangnam, Seoul.',
-  verify:'메뉴의 영문 표기도 맞춘 뒤 두 시장에서 다시 비교하세요.',
-  detail:'미국과 필리핀을 각각 검색 시장으로 설정하고 Gemini에 ‘Gangnam restaurants’로 식당 세 곳을 요청했습니다.',
   audit:'영문 소개 첫 단락은 갈비 손질법을 설명합니다. 반면 Our Cuisine에서는 첫 문장에 한식을 포괄적으로 소개하고 다음 문장에서 삼겹살을 강조합니다. 한국관광공사는 양념갈비와 생갈비를 대표 메뉴로 소개합니다. 본점의 실제 메뉴를 확인한 뒤 영문 소개 첫 문장과 메뉴의 표기를 맞추세요.',
   check:'웹페이지 탭에는 또 다른 문제가 있습니다. 영문 FAQ는 주차 불가로, 본사 안내는 건물 주차 2시간 무료로 표시합니다. 현재 정책을 매장에 확인한 뒤 두 페이지를 함께 수정하세요.',
   sources:[['영문 소개 · Our Cuisine과 주차 FAQ','https://samwongarden.orwst.com/en'],['본사 매장 안내 · Parking','https://sgdinehill.co.kr/samwon-garden/overview/'],['한국관광공사 · 대표 메뉴','https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=352&vcontsId=100105']],
   web:['강남 · 영문 주차 FAQ','There is no parking available.','영문 FAQ는 주차 불가, 본사 안내는 건물 주차 2시간 무료로 표시합니다.','주차할 수 있는 식당을 찾는 여행객에게 두 페이지가 정반대의 답을 줍니다. 어느 쪽이 현재 정책인지 확인이 필요합니다.','본사 조건이 맞다면 FAQ와 예약 안내를 같은 문구로 수정','On-site parking is free for two hours. Valet parking costs KRW 4,000.']
  }
 ];
+const diningAPI=window.chrometiDining;
+const diningData=diningAPI.locations.map(({id})=>window.chrometiRanks['dining'+id]);
+const reports=diningData.map((data,i)=>diningAPI.build(pageAudits[i],i,data));
 function select(group,index){all(group+' button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index))}
 let engine=0,query=0;
 const journeys=[window.chrometiRanks.market26,window.chrometiRanks.market20,window.chrometiRanks.market2,window.chrometiRanks.market8,window.chrometiRanks.market50];
@@ -219,7 +214,7 @@ function example(m,i){
  $('.tag').textContent=label;
  $('.original span').textContent=old;
  $('.finding').textContent=finding;
- $('.explanation strong').textContent=video?'검색 의도와 영상 내용':'추천에 미칠 수 있는 영향';
+ $('.explanation strong').textContent=video?'검색 의도와 영상 내용':r.keep?'다음 확인 항목':'여행객이 확인하기 어려운 정보';
  $('.explanation p').textContent=why;
  $('.fix small span').textContent=action;
  $('.fix').classList.toggle('keep',video&&film.data.current.positions.every(Boolean));
@@ -232,15 +227,18 @@ function example(m,i){
    const mark=document.createElement('mark');mark.textContent=word;return mark;
   }));
  }
- $('.fix b').lang=video?'ko':live||i?'en':'id';
+ $('.fix b').lang=video?'ko':live?r.lang:'en';
+ $('.proposed i').textContent=live&&r.keep?'확인':'제안';
  $('.fix .verify').textContent=live?r.verify:'';
  $('.dit').src=char[kind][+!reduce.matches];
  $('.reportLink').textContent=live?'방한 관광 진단':video?'영상 진단하기':'전체 보고서 예시';
  $('.reportLink').href=live?'https://aioudit.com/rank#inbound':video?'https://videoudit.com/?lang=ko#handoff-url':'https://aioudit.com/report-samples?lang=ko';
  if(live){
-  $('.pair').innerHTML=r.proof.map(([term,names])=>{
-   const pos=names.indexOf(r.shop)+1;
-   return '<div><span>'+asText(term)+'</span><b>'+(pos?pos+'번째':'미포함')+'</b></div>';
+  $('.original small').textContent=diningAPI.date(r.week)+(r.pending?' · 갱신 대기':' 주간 실측');
+  $('.pair').innerHTML=r.proof.map(([label],k)=>{
+   const pos=r.ranks[k];
+   const delta=r.moves[k]&&r.moves[k]!=='유지'?'<small>'+r.moves[k]+'</small>':'';
+   return '<div class="'+(pos?'listed':'absent')+'"><span>'+label+delta+'</span><b>'+diningAPI.position(pos)+'</b></div>';
   }).join('');
  }
  if(video)videoContent(i);
@@ -268,21 +266,33 @@ function showVideoProof(){
  $('#videoProof').scrollTop=0;
 }
 const proofDialog=$('#evidence');
-$('.openProof').onclick=()=>{
+function openEvidence(){
  if(mode===2){showVideoProof();return}
  const r=reports[item];
  $('#proofTitle').textContent=r.shop;
+ $('#proofPeriod').textContent='AIOudit 방한 관광 · '+diningAPI.date(r.week)+' 주간 실측';
+ $('#proofPeriodNote').textContent=(r.pending?'새 비교 결과가 완성되지 않아 직전 정상 자료를 표시합니다. ':'')+
+  (r.prior?'직전 측정 · '+diningAPI.date(r.previousWeek)+' 주간':'첫 연동 결과입니다. 다음 측정 주차부터 직전 결과와 비교합니다.');
+ $('#proofTrend').replaceChildren(...r.proof.map(([label],k)=>{
+  const el=document.createElement('div');
+  const now=diningAPI.position(r.ranks[k]);
+  el.textContent=label+'　'+(r.prior?diningAPI.position(r.prior[k])+' → '+now+' · '+r.moves[k]:now);
+  return el;
+ }));
+ $('#venueData').href=diningAPI.endpoint(diningAPI.locations[item].id);
  $('#proofSummary').textContent=r.detail;
- $('#proofLists').innerHTML=r.proof.map(([label,names])=>'<section><b>'+asText(label)+'</b><ol>'+names.map(n=>'<li'+(n===r.shop?' class="match"':'')+'>'+asText(n)+'</li>').join('')+'</ol></section>').join('');
+ $('#proofLists').innerHTML=r.proof.map(([label,names])=>'<section><b>'+asText(label)+'</b><ol>'+names.map(n=>'<li'+(diningAPI.key(n)===diningAPI.key(r.shop)?' class="match"':'')+'>'+asText(n)+'</li>').join('')+'</ol></section>').join('');
  $('#pageAudit').textContent=r.audit;
  $('#checkAgain').textContent=r.check;
  $('#auditSources').replaceChildren(...r.sources.map(([text,url])=>{
   const a=document.createElement('a');
   a.href=url;a.textContent=text;a.target='_blank';a.rel='noopener';return a
  }));
+ if(proofDialog.open)return;
  proofDialog.scrollTop=0;
  proofDialog.showModal();
 };
+$('.openProof').onclick=openEvidence;
 proofDialog.onwheel=e=>e.stopPropagation();
 proofDialog.onkeydown=e=>e.stopPropagation();
 $('#proofClose').onclick=()=>proofDialog.close();
@@ -790,4 +800,37 @@ if(location.hostname==='chrometi.com'){
  updateVideoExample();
  setInterval(updateVideoExample,10*60*1000);
  document.addEventListener('visibilitychange',updateVideoExample);
+}
+
+// AIOudit publishes weekly cohorts. Read the same validated file as the initial render,
+// including when a tab stays open across a scheduled Pages deployment.
+let readingDining=false;
+async function updateDining(){
+ if(readingDining||document.hidden)return;
+ readingDining=true;
+ try{
+  const url=new URL('./assets/flow/ranks.js',document.baseURI);
+  const response=await fetch(url,{cache:'no-cache',credentials:'omit',signal:AbortSignal.timeout(9000)});
+  const prefix='window.chrometiRanks = ';
+  if(!response.ok)return;
+  const text=await response.text();
+  if(!text.startsWith(prefix)||text.length>1000000)return;
+  const data=JSON.parse(text.slice(prefix.length));
+  diningAPI.locations.forEach(({id},i)=>{
+   const sample=data['dining'+id],old=diningData[i];
+   if(!diningAPI.valid(sample,id)||sample.current.week<old.current.week||JSON.stringify(sample)===JSON.stringify(old))return;
+   diningData[i]=sample;
+   reports[i]=diningAPI.build(pageAudits[i],i,sample);
+   if(mode!==2&&item===i){
+    example(mode,i);measure();
+    if(proofDialog.open)openEvidence();
+   }
+  });
+ }catch{/* Keep the last validated comparison and its measurement week. */}
+ finally{readingDining=false}
+}
+if(location.hostname==='chrometi.com'){
+ updateDining();
+ setInterval(updateDining,10*60*1000);
+ document.addEventListener('visibilitychange',updateDining);
 }

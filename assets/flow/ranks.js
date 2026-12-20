@@ -961,5 +961,55 @@ window.chrometiRanks = {
         "review": false
       }
     ]
+  },
+  "dining26": {
+    "id": 26,
+    "current": {
+      "week": "2026-12-14",
+      "term": "restoran Busan",
+      "lists": [
+        [
+          "해운대암소갈비집",
+          "수변최고돼지국밥 민락본점",
+          "합천국밥집"
+        ],
+        [
+          "이재모피자 본점",
+          "해운대소문난암소갈비집",
+          "본전돼지국밥"
+        ]
+      ],
+      "extra": {
+        "term": "busan food",
+        "names": [
+          "수변최고돼지국밥 민락본점",
+          "해운대 가야밀면",
+          "해목 해운대점"
+        ]
+      }
+    },
+    "previous": null,
+    "pending": false
+  },
+  "dining20": {
+    "id": 20,
+    "current": {
+      "week": "2026-12-14",
+      "term": "Gangnam restaurants",
+      "lists": [
+        [
+          "정식당",
+          "밍글스",
+          "삼원가든 본점"
+        ],
+        [
+          "숙성도 강남점",
+          "땀땀",
+          "영천영화"
+        ]
+      ]
+    },
+    "previous": null,
+    "pending": false
   }
 }

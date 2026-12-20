@@ -16,12 +16,13 @@
   <link rel="manifest" href="./site.webmanifest?v=chrometi-1">
   <link rel="canonical" href="https://chrometi.com/">
   <link rel="preload" href="./assets/flow/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/flow/home.css?v=532fa059a5">
+  <link rel="stylesheet" href="./assets/flow/home.css?v=9a672e7c70">
   <script defer src="./assets/flow/gsap.min.js?v=a54d1eac09"></script>
   <script defer src="./assets/flow/motion.js?v=631dbfc698"></script>
-  <script defer src="./assets/flow/ranks.js?v=search1"></script>
+  <script defer src="./assets/flow/ranks.js?v=inbound1"></script>
   <script defer src="./assets/flow/video-case.js?v=48c8a95617"></script>
-  <script defer src="./assets/flow/home.js?v=0fee4fdb15"></script>
+  <script defer src="./assets/flow/inbound-case.js?v=f5b598189d"></script>
+  <script defer src="./assets/flow/home.js?v=f87e26e8f7"></script>
 </head><body>
 <a class="skip-link" href="#main">본문으로 이동</a>
 <header><a data-go="0" href="#search" aria-label="크로메티 첫 화면"><img class="logo" src="./assets/chrometi-logo-on-dark.svg" alt="CHROMETI"></a>
@@ -105,7 +106,7 @@
 <div class="editor">
 <div class="row meta"><img class="service" alt=""><div class="choices" id="modes" role="group" aria-label="보고서 선택"><button>방한 관광</button><button>웹페이지</button><button>영상</button></div></div>
 <div class="row detail"><small class="tag"></small><div class="choices" id="items" role="group" aria-label="진단 지역"><button>부산 맛집</button><button>강남 맛집</button><button hidden></button></div></div>
-<div class="original"><span></span><small>2026.12.14 주간 실측</small></div>
+<div class="original"><span></span><small></small></div>
 <div class="pair"></div><div class="timeline" aria-hidden="true"><div class="audio"></div><div class="playhead"><i></i></div></div>
 <div class="clip">
 <a class="clipSource" target="_blank" rel="noopener noreferrer">
@@ -143,14 +144,16 @@
 <div class="endrow"><small>© CHROMETI</small><a href="#search" data-go="0">맨 위로 <svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></svg></a></div></footer>
 <dialog id="evidence" aria-labelledby="proofTitle">
 <button id="proofClose" aria-label="닫기" autofocus>×</button>
-<small>AIOudit 방한 관광　·　2026.12.14 주간 실측</small>
+<small id="proofPeriod"></small>
 <h2 id="proofTitle"></h2><p id="proofSummary"></p>
+<p id="proofPeriodNote"></p><div id="proofTrend"></div>
 <div id="proofLists"></div>
-<p>측정 당시 AI가 답변에 표시한 순서입니다. ‘미포함’은 해당 답변의 세 곳에 이름이 없었다는 뜻입니다.</p>
-<h3>공개 페이지에서 확인한 문제</h3>
+<p>AI가 답변에 표시한 순서입니다. ‘미포함’은 세 곳 중 같은 지점명이 없었다는 뜻입니다. 띄어쓰기 차이는 허용하고, 지점이 다른 매장은 합산하지 않습니다.</p>
+<h3>매장 페이지 점검 · 2026.12.20</h3>
 <p id="pageAudit"></p><p id="checkAgain"></p>
-<p>AI가 어떤 자료를 근거로 매장을 제외했는지는 공개되지 않았습니다. 아래 페이지를 대조해 개선안을 제안했으며, 수정 효과는 아직 측정하지 않았습니다.</p>
+<p>추천 순서는 AIOudit에서 자동으로 갱신합니다. 매장 페이지는 위 날짜에 확인한 내용입니다. 순위 변화의 원인과 수정 효과는 확인되지 않았습니다.</p>
 <div id="auditSources"></div>
+<a id="venueData" target="_blank" rel="noopener">AIOudit 매장별 원자료 보기</a>
 <a href="https://aioudit.com/rank#inbound" target="_blank" rel="noopener">AIOudit 최신 방한 관광 자료</a>
 </dialog>
 <dialog id="videoProof" aria-labelledby="videoHeading">

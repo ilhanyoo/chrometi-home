@@ -1,3 +1,4 @@
+import dining from '../../assets/flow/inbound-case.js';
 import videoCase from '../../assets/flow/video-case.js';
 // Pull only the public fields used on chrometi.com. Never query a search provider.
 import {readFile, writeFile} from 'node:fs/promises';
@@ -114,24 +115,29 @@ export async function refresh(load=get,destination=out){
     const id=market[0];
     sources['market'+id]=async()=>marketRank(JSON.parse(await load('https://aioudit.com/api/rank/inbound-markets?topic='+id)),market);
   }
+  for(const {id} of dining.locations){
+    const key='dining'+id;
+    sources[key]=async()=>dining.collect(id,JSON.parse(await load(dining.endpoint(id))),old[key]);
+  }
   const failed=[];
   await Promise.all(Object.entries(sources).map(async ([key,read])=>{
     try{
       const data=await read();
-      if(old[key]){
+      if(old[key]&&!key.startsWith('dining')){
         if(key==='ai')assert(data.dates.every((x,i)=>x>=old.ai.dates[i]),'Older AI result');
         else if(key.startsWith('market'))assert(data.end>=old[key].end,'Older tourism result');
         else if(key==='videoExample')assert(data.current.at>=old.videoExample.current.at,'Older video example');
         else assert(data.measured>=old.video.measured,'Older video result');
       }
       next[key]=data;
-      console.log(key, data.current?.at||data.end||data.measured||data.dates.join(', '));
+      console.log(key, data.current?.week||data.current?.at||data.end||data.measured||data.dates.join(', '));
     }catch(error){
       console.warn(key+' refresh failed, keeping previous snapshot:',error.message.slice(0,140));
+      if(key.startsWith('dining')&&old[key])next[key]={...old[key],pending:true};
       failed.push(key);
     }
   }));
-  assert(videoCase.valid(next.videoExample) && next.ai?.categories.length===topics.length && next.video?.categories.length===topics.length && markets.every(([id])=>next['market'+id]),'No complete rank snapshot available');
+  assert(dining.locations.every(({id})=>dining.valid(next['dining'+id],id)) && videoCase.valid(next.videoExample) && next.ai?.categories.length===topics.length && next.video?.categories.length===topics.length && markets.every(([id])=>next['market'+id]),'No complete rank snapshot available');
   const content=JSON.stringify(Object.fromEntries(Object.keys(sources).map(k=>[k,next[k]])),null,2).replaceAll('<','\\u003c');
   await writeFile(destination,prefix+content+'\n');
   return failed;
