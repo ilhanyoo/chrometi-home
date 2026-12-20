@@ -1014,7 +1014,7 @@ window.chrometiRanks = {
   },
   "pages26": {
     "id": 26,
-    "at": 1797761155748,
+    "at": 1797790822763,
     "issues": [
       {
         "code": "menu-language",
@@ -1051,7 +1051,7 @@ window.chrometiRanks = {
   },
   "pages20": {
     "id": 20,
-    "at": 1797761155749,
+    "at": 1797790822764,
     "issues": [
       {
         "code": "parking",
