@@ -26,3 +26,24 @@
 .latest-list.is-video li{grid-template-columns:23px minmax(0,1fr)}
 .latest-list.is-video small{grid-column:2;text-align:left;max-width:none}
 @media(max-width:760px){.latest-story{grid-template-columns:minmax(0,1fr);gap:24px;scroll-margin-top:30px}.latest-visual{padding:12px}.latest-mascot{width:126px}.service-identity .hero-dit{flex-basis:70px}.latest-data{padding:14px}.latest-copy h2{font-size:30px}.latest-list li{font-size:12px}}
+
+/* Actual/current mobile UI captures (2026-12-20). Never enlarge beyond source size. */
+.current-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;width:100%;max-width:980px;margin:20px auto 0}
+.current-shots.one{grid-template-columns:minmax(0,1fr);max-width:370px}
+.current-shot{margin:0;min-width:0;width:100%;overflow:hidden;border:1px solid #505664;border-radius:12px;background:#141820}
+.current-shot a{display:block;color:var(--ink)}
+.current-shot a:hover{color:var(--product-accent)}
+.current-shot-top{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:9px 11px;font-size:11px;line-height:1.5}
+.current-shot-top b{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.current-shot-top span{flex:none;color:var(--muted)}
+.current-shot img{display:block;width:100%;height:auto;object-fit:contain;margin:0 auto;max-width:485px}
+.current-shot figcaption{margin:0;padding:9px 11px;color:var(--muted);font-size:11px;line-height:1.65;overflow-wrap:anywhere}
+.current-hero .current-shots{margin-top:8px}
+.latest-visual .current-shots{margin-top:14px}
+.current-report .current-shots{max-width:900px}
+.current-report .current-shot{max-width:485px;justify-self:center}
+.report-action{justify-content:center;margin-top:16px}
+.current-login{align-self:center;border:1px solid var(--line);border-radius:12px;background:#161a22;padding:26px;min-width:0}
+.current-login h3{margin:0 0 12px;font-size:18px}
+.current-login p{margin:0 0 20px;line-height:1.8;color:var(--muted);font-size:14px}
+@media(max-width:760px){.current-shots{grid-template-columns:minmax(0,1fr);max-width:390px}.current-login{padding:20px}.current-report .current-shots{max-width:390px}}
