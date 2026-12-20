@@ -58,7 +58,31 @@
   if(!now)return '추천 제외';
   return Math.abs(before-now)+'단계 '+(before>now?'상승':'하락');
  }
- function build(base,i,data){
+ // The website check and the AI ranking have independent observation times.
+ const references=[
+  [['영문 매장 안내 · 민락본점','https://subyeon.com/en/stores#minrak'],['한국어 메뉴','https://subyeon.com/menu'],['영문 메뉴','https://subyeon.com/en/menu']],
+  [['영문 매장 안내와 FAQ','https://samwongarden.orwst.com/en'],['본사 매장 안내','https://sgdinehill.co.kr/samwon-garden/overview/'],['한국관광공사 · 대표 메뉴','https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=352&vcontsId=100105']]
+ ];
+ function validAudit(a,id){
+  return a?.id===id&&Number.isSafeInteger(a.at)&&a.at>0&&a.at<8640000000000000-32400000&&Array.isArray(a.pending)&&a.pending.every(text)&&
+   Array.isArray(a.issues)&&a.issues.length<=12&&a.issues.every(x=>['en','ko','id'].includes(x?.lang)&&
+    ['code','label','problem','why','action','before','copy'].every(k=>text(x[k])));
+ }
+ function auditFor(i,raw,now=Date.now()){
+  const id=locations[i].id;
+  const known=validAudit(raw,id);
+  const usable=known&&now-raw.at<36*3600000&&raw.at<now+600000;
+  const issues=usable?raw.issues:[];
+  const pending=usable?raw.pending:['새 점검 결과'];
+  const stamp=known?new Date(raw.at+9*3600000).toISOString().slice(0,16).replace('T',' ').replaceAll('-','.')+' KST':'';
+  const empty=pending.length?
+   {label:'확인 대기',problem:'확인이 끝나지 않은 항목은 진단에서 제외했습니다.',why:'페이지를 읽지 못했거나 비교할 자료가 부족해 수정 여부를 판단할 수 없습니다.',
+    action:'다음 자동 점검에서 재확인',before:'확인 대기',copy:'확인할 수 없는 항목의 수정안을 보류합니다.',lang:'ko'}:
+   {label:'점검 완료',problem:'이번 점검 범위에서 수정할 항목을 찾지 못했습니다.',why:'매장 안내와 AI 추천 결과는 별도로 점검합니다.',
+    action:'현재 내용 유지',before:'추가 지적 없음',copy:'이번 점검에서는 수정할 내용이 없습니다.',lang:'ko'};
+  return {issues,pending,stamp,usable,main:issues[0]||empty,web:issues[1]||issues[0]||empty};
+ }
+ function build(raw,i,data){
   const {id,shop,labels}=locations[i],busan=id===26;
   required(valid(data,id));
   const {current,previous,pending}=data,{week,term,lists,extra}=current;
@@ -71,7 +95,7 @@
   const gained=prior?ranks.findIndex((n,k)=>n&&!prior[k]):-1;
   const focus=lost>=0?lost:missing?ranks.indexOf(0):down>=0?down:gained>=0?gained:ranks[1]>ranks[0]?1:0;
   const metric=labels[focus],both=busan?'두 AI':'두 시장';
-  const r={...base,shop,ranks,prior,moves,week,previousWeek:previous?.week,pending,focus,
+  const r={shop,ranks,prior,moves,week,previousWeek:previous?.week,pending,focus,
    scope:(busan?'인도네시아':'Gemini')+' · '+term,
    proof:labels.map((label,k)=>[label,lists[k]]),
    detail:busan?'인도네시아 시장에서 “'+term+'”으로 ChatGPT와 Gemini에 식당 세 곳을 요청했습니다.':
@@ -80,44 +104,29 @@
    const p=place(extra.names,shop);
    r.detail+=' 같은 주 ChatGPT의 “'+extra.term+'” 답변'+(p?'에서는 '+p+'번째였습니다.':'에는 해당 지점이 없었습니다.');
   }
-  if(missing===2){
-   r.issue='두 답변에서 모두 본점 이름이 빠졌습니다. 지점명과 대표 메뉴를 한 문장에 묶어 보세요.';
-   r.why=busan?'지점명만 읽으면 여행자가 돼지고기와 밥이 들어간 음식인지 알기 어렵습니다.':'한식이라는 소개만으로는 지역과 양념갈비를 함께 찾는 여행자가 본점을 고르기 어렵습니다.';
-   r.action=busan?'영문 지점명 아래에 인도네시아어 설명 추가':'영문 첫 문장에 본점명과 지역·대표 메뉴 표시';
-   r.before=busan?base.web[1]:base.before;
-   r.copy=busan?base.web[5]:'Samwon Garden in Gangnam, Seoul, serves yangnyeom galbi (marinated beef ribs).';
-   r.lang=busan?'id':'en';
-   r.verify='다음 주 같은 질문으로 '+both+'의 본점 표기를 다시 확인하세요.';
-  }else if(missing===1){
-   r.issue=metric+(busan?' 답변':' 대상 답변')+(lost>=0?'에서 이번에 본점이 빠졌습니다. ':'에 본점이 없습니다. ')+(busan?'영문 메뉴 버튼과 등록 주소가 다릅니다.':'영문 음식 소개는 갈비보다 삼겹살을 강조합니다.');
-   r.verify=(busan?'영문 메뉴 연결을 확인하고 ':'영문 메뉴 표기도 맞춘 뒤 ')+metric+(busan?' 응답을':' 시장을')+' 다시 비교하세요.';
-  }else if(down>=0){
-   r.issue=metric+' 답변에서 '+prior[focus]+'번째였던 본점이 '+ranks[focus]+'번째로 내려갔습니다. '+(busan?'메뉴 연결을 점검하세요.':'대표 메뉴 표기를 점검하세요.');
-   r.verify=metric+'의 다음 응답과 같은 기간 예약 유입을 비교하세요.';
-  }else{
-   r.keep=true;
-   r.issue=gained>=0?metric+' 답변에 본점이 새로 포함됐습니다.':both+'에서 본점이 추천됐습니다. 현재 표기를 유지하세요.';
-   r.why='추천 목록에 올라도 여행자가 메뉴를 읽고 예약했는지는 알 수 없습니다. 같은 기간의 방문과 예약 기록을 함께 보세요.';
-   r.action='현재 표기 유지 · 다음 측정에서 재확인';
-   r.before=shop;
-   r.copy=busan?'인도네시아 방문자의 메뉴 열람률과 예약률':'미국과 필리핀 방문자의 예약 완료율';
-   r.lang='ko';
-   r.verify='다음 측정에도 '+both+'에서 같은 지점이 나오는지 확인하세요.';
-  }
-  // If only the already-visible result moves, reflect that change in the next action too.
-  if(missing===1&&prior){
-   const other=1-focus;
-   if(prior[other]>ranks[other]||!prior[other]){
-    r.verify=labels[other]+'의 추천은 유지되는지, '+metric+'에 새로 나오는지 확인하세요.';
-   }else if(prior[other]<ranks[other]){
-    r.verify=labels[other]+'에서도 순서가 낮아졌습니다. '+both+' 모두 다시 비교하세요.';
-   }
-  }
-  if(missing===2&&prior?.some(Boolean))r.verify='직전 추천에 쓰인 지점명과 현재 매장 표기를 먼저 대조하세요.';
-  r.check=r.verify+' '+base.check;
+  const audit=auditFor(i,raw);
+  const {main,web,issues}=audit;
+  const keep=!missing&&down<0;
+  const city=busan?'부산':'강남';
+  const stamp=audit.stamp.slice(5,10);
+  const summary=issues.length?issues.length+'건 확인':audit.pending.length?'확인 대기':'추가 지적 없음';
+  const rankNote=missing===2?'두 답변에 본점이 없습니다.':
+    missing===1?metric+(busan?' 답변':' 대상 답변')+(lost>=0?'에서 본점이 빠졌습니다.':'에 본점이 없습니다.'):
+    down>=0?metric+' 추천 순서가 '+prior[focus]+'번째에서 '+ranks[focus]+'번째로 내려갔습니다.':
+    gained>=0?metric+' 답변에 새로 포함됐습니다.':both+'에 본점이 나옵니다.';
+  const verify=missing===2?'다음 주 두 답변에서 본점 표기를 다시 확인하세요.':
+   missing===1?metric+(busan?' 응답':' 대상 응답')+'을 다음 측정과 비교하세요.':
+   down>=0?metric+'의 다음 추천 순서와 예약 유입을 비교하세요.':
+   '추천 유지 여부와 실제 예약 유입을 함께 확인하세요.';
+  Object.assign(r,{
+   keep,city:city+' 맛집',audit,summary,sources:references[i],
+   issue:rankNote+' '+main.problem,why:main.why,action:main.action,before:main.before,
+   copy:main.copy,lang:main.lang,verify,
+   web:[city+' · '+(stamp?stamp+' · ':'')+summary,web.before,web.problem,web.why,web.action,web.copy]
+  });
   return r;
  }
- const api={locations,endpoint,collect,valid,build,position,date,key};
+ const api={auditFor,validAudit,locations,endpoint,collect,valid,build,position,date,key};
  if(typeof module==='object'&&module.exports)module.exports=api;
  else root.chrometiDining=api;
 })(globalThis);

@@ -373,7 +373,7 @@ window.chrometiRanks = {
     ]
   },
   "video": {
-    "measured": "2026-12-19 12:15",
+    "measured": "2026-12-20 12:15",
     "categories": [
       {
         "name": "공기청정기",
@@ -385,6 +385,12 @@ window.chrometiRanks = {
         "options": [
           [
             [
+              "zWRfvvvy5ug",
+              "2026 공기청정기 추천 TOP 3｜이거 모르면 88만 원 손해, 필터 비용 따져 보셨어요? 다이슨│LG│삼성",
+              "가전로그",
+              "6:49"
+            ],
+            [
               "HAW1BlwXtTY",
               "미세먼지 때문에 공기청정기 구매한다면 꼭 보세요! 가격대별 추천 제품 총정리",
               "가전만랩",
@@ -395,32 +401,26 @@ window.chrometiRanks = {
               "S급 공기청정기 골라내기. 고르는 법부터 추천 제품까지!",
               "노써치",
               "12:53"
-            ],
+            ]
+          ],
+          [
             [
               "lRhM_hkkHIw",
               "\"공기청정기 비싼거 안사도 되는 이유\" 2026 가성비 공기청정기 추천🔥 그냥 이거 사세요!｜공기청정기추천｜쿠쿠공기청정기｜미로공기청정기｜에어메",
               "리뷰머신",
               "14:26"
-            ]
-          ],
-          [
+            ],
             [
-              "Ww39nfcX7fQ",
-              "“구매 전 필수 시청!“ 2026년 공기청정기 제발 이렇게 사세요🔥｜공청기｜가성비공기청정기｜공기청정기추천｜샤오미｜삼성｜LG｜다이슨｜위닉스｜위니",
+              "IfrowlcVys8",
+              "[내돈리뷰] 1년동안 사용한 극강의 가성비 8만원짜리 공기청정기 | 30평형대 삼성 AX100N4020WD 사용기",
+              "가전주부",
+              "10:05"
+            ],
+            [
+              "9p2eJUpeBEo",
+              "\"구매전 필수시청!\" 공기청정기 아무거나 사지 마세요🔥 공기청정기 추천｜가성비공기청정기｜샤오미｜삼성｜LG｜쿠쿠｜공기청정기필터",
               "리뷰머신",
-              "10:50"
-            ],
-            [
-              "aqrno5B1UuM",
-              "K-공기청정기의 위엄? 마케팅팀 대신 연막탄 터트려봄. 공기청정기 8종 성능비교!",
-              "노써치",
-              "13:14"
-            ],
-            [
-              "PSDPlZu0GE8",
-              "공청기에 수백만원 쓴 인간을 정착하게 만든 5가지 이유! 다이슨 빅+콰이엇 포름알데히드 공기청정기 리뷰ㅣ니돈내맘",
-              "귀곰",
-              "11:41"
+              "11:52"
             ]
           ],
           [
@@ -437,10 +437,10 @@ window.chrometiRanks = {
               "7:11"
             ],
             [
-              "eVOvbL-s2Aw",
-              "26년 공기청정기 추천 구매가이드 | 가성비공기청정기｜공기청정기추천｜샤오미｜삼성｜LG｜다이슨｜위닉스",
-              "리뷰아재",
-              "11:54"
+              "lpqPvpfYLkY",
+              "2026 공기청정기 추천 BEST5, 가성비 공기청정기부터 LG 퓨리케어 360까지 이거 모르고 사면 후회합니다",
+              "가전픽",
+              "14:43"
             ]
           ]
         ]
@@ -1011,5 +1011,79 @@ window.chrometiRanks = {
     },
     "previous": null,
     "pending": false
+  },
+  "pages26": {
+    "id": 26,
+    "at": 1797737118175,
+    "issues": [
+      {
+        "code": "menu-language",
+        "label": "영문 메뉴 연결",
+        "problem": "버튼과 검색용 메뉴의 언어가 다릅니다.",
+        "why": "영문 메뉴 버튼은 영어 페이지를 열지만 민락본점의 검색용 주소는 한국어 페이지를 엽니다.",
+        "action": "영문 매장 정보의 hasMenu 교체",
+        "before": "https://subyeon.com/menu",
+        "copy": "https://subyeon.com/en/menu",
+        "lang": "en"
+      },
+      {
+        "code": "dish",
+        "label": "지점 소개",
+        "problem": "민락본점 소개에 돼지고기라는 설명이 없습니다.",
+        "why": "국밥이 낯선 여행객은 지점 안내만 보고 주재료를 알기 어렵습니다. 영문 메뉴에는 돼지고기와 밥이 명시돼 있습니다.",
+        "action": "지점명 아래에 주재료 안내 추가",
+        "before": "Millak Main Branch",
+        "copy": "Our dwaeji gukbap is a Busan pork soup served with rice.",
+        "lang": "en"
+      },
+      {
+        "code": "section-language",
+        "label": "국밥 메뉴 주소",
+        "problem": "영문 메뉴의 국밥 항목이 한국어 주소로 등록돼 있습니다.",
+        "why": "영문 메뉴의 검색용 국밥 링크를 따라가면 같은 음식의 한국어 설명이 나옵니다.",
+        "action": "영문 MenuSection의 국밥 주소 교체",
+        "before": "https://subyeon.com/menu#gukbap",
+        "copy": "https://subyeon.com/en/menu#gukbap",
+        "lang": "en"
+      }
+    ],
+    "pending": []
+  },
+  "pages20": {
+    "id": 20,
+    "at": 1797737118176,
+    "issues": [
+      {
+        "code": "parking",
+        "label": "영문 FAQ 주차 안내",
+        "problem": "영문 FAQ와 본사 주차 안내가 다릅니다.",
+        "why": "영문 FAQ는 주차 불가, 본사는 건물 주차 2시간 무료로 안내합니다. 여행자는 차를 가져가도 될지 판단하기 어렵습니다.",
+        "action": "본사 조건이 맞다면 주차 FAQ 수정",
+        "before": "There is no parking available.",
+        "copy": "On-site parking is free for 2 hours. Valet parking costs KRW 4,000.",
+        "lang": "en"
+      },
+      {
+        "code": "signature",
+        "label": "영문 음식 소개",
+        "problem": "음식 소개에 대표 메뉴인 갈비가 빠져 있습니다.",
+        "why": "한국관광공사는 양념갈비를 소개하지만 영문 Our Cuisine에서는 삼겹살을 강조해 갈비를 찾는 여행자가 놓치기 쉽습니다.",
+        "action": "Our Cuisine에 지역과 대표 메뉴 표시",
+        "before": "We offer traditional Korean dishes made with fresh ingredients.",
+        "copy": "Try yangnyeom galbi (marinated beef ribs) at Samwon Garden in Gangnam, Seoul.",
+        "lang": "en"
+      },
+      {
+        "code": "alt",
+        "label": "음식 사진 설명",
+        "problem": "영문 음식 사진의 대체 텍스트가 일본어로 끝납니다.",
+        "why": "화면 읽기 프로그램으로 영문 페이지를 듣는 여행객은 사진 설명 중간에 다른 언어를 만나게 됩니다.",
+        "action": "사진 내용을 확인해 영어로 설명",
+        "before": "Samwon Garden Main Storeのお料理",
+        "copy": "Dishes served at Samwon Garden in Gangnam, Seoul.",
+        "lang": "en"
+      }
+    ],
+    "pending": []
   }
 }

@@ -1,3 +1,4 @@
+import {inspect} from './venue-pages.mjs';
 import dining from '../../assets/flow/inbound-case.js';
 import videoCase from '../../assets/flow/video-case.js';
 // Pull only the public fields used on chrometi.com. Never query a search provider.
@@ -119,10 +120,23 @@ export async function refresh(load=get,destination=out){
     const key='dining'+id;
     sources[key]=async()=>dining.collect(id,JSON.parse(await load(dining.endpoint(id))),old[key]);
   }
+  for(const {id} of dining.locations){
+    sources['pages'+id]=async()=>{
+      const audit=await inspect(id,load);
+      assert(dining.validAudit(audit,id),'Invalid venue inspection');
+      return audit;
+    };
+  }
   const failed=[];
   await Promise.all(Object.entries(sources).map(async ([key,read])=>{
     try{
       const data=await read();
+      if(key.startsWith('pages')){
+        console.log(key,'findings',data.issues.map(x=>x.code),'pending',data.pending);
+        next[key]=data;
+        if(data.pending.includes('민락본점 영문 안내')||data.pending.includes('삼원가든 본점 영문 안내'))failed.push(key);
+        return;
+      }
       if(old[key]&&!key.startsWith('dining')){
         if(key==='ai')assert(data.dates.every((x,i)=>x>=old.ai.dates[i]),'Older AI result');
         else if(key.startsWith('market'))assert(data.end>=old[key].end,'Older tourism result');
@@ -134,10 +148,11 @@ export async function refresh(load=get,destination=out){
     }catch(error){
       console.warn(key+' refresh failed, keeping previous snapshot:',error.message.slice(0,140));
       if(key.startsWith('dining')&&old[key])next[key]={...old[key],pending:true};
+      if(key.startsWith('pages'))next[key]={id:Number(key.slice(5)),at:Date.now(),issues:[],pending:['매장 페이지 분석']};
       failed.push(key);
     }
   }));
-  assert(dining.locations.every(({id})=>dining.valid(next['dining'+id],id)) && videoCase.valid(next.videoExample) && next.ai?.categories.length===topics.length && next.video?.categories.length===topics.length && markets.every(([id])=>next['market'+id]),'No complete rank snapshot available');
+  assert(dining.locations.every(({id})=>dining.valid(next['dining'+id],id)&&dining.validAudit(next['pages'+id],id)) && videoCase.valid(next.videoExample) && next.ai?.categories.length===topics.length && next.video?.categories.length===topics.length && markets.every(([id])=>next['market'+id]),'No complete rank snapshot available');
   const content=JSON.stringify(Object.fromEntries(Object.keys(sources).map(k=>[k,next[k]])),null,2).replaceAll('<','\\u003c');
   await writeFile(destination,prefix+content+'\n');
   return failed;

@@ -910,3 +910,19 @@ header .pill.white,.dest .pill.white,.travel .inboundLink{padding-inline:1.36em}
  .readout.observed .pair div{padding-block:.42em}
  .readout.observed .phases{margin-bottom:.84em}
 }
+
+/* Public page checks use a different clock from the weekly AI sample. */
+#siteIssues section{padding:1em 1.1em;border:1px solid #a4baf02b;border-radius:14px;background:#90adfc09;margin:.8em 0}
+#siteIssues h4{color:#f7f9ff;font-size:1em;margin-bottom:.42em}
+#siteIssues .siteBefore{color:#ffd0b7}
+#siteIssues .siteAfter{color:#a5ead7;margin-bottom:0}
+#siteIssues p{line-height:1.5;overflow-wrap:anywhere}
+#evidence #pageAudit{color:#b4c7ed;font-size:13px}
+.readout.record:not(.observed) .original{font-size:min(1.72em,30px);letter-spacing:-.025em;overflow-wrap:anywhere;line-height:1.25}
+.readout.record:not(.observed) .fix b{font-size:1.4em;overflow-wrap:anywhere}
+.readout.observed .fix b,.readout.observed .prior span{overflow-wrap:anywhere}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+ .readout.record:not(.observed) .original{font-size:clamp(14px,1.96em,21px)}
+ .readout.record:not(.observed) .fix b{font-size:clamp(14px,1.83em,20px)}
+}
+#evidence #proofClose{position:sticky;float:right;top:0;right:0;margin:-7px -7px 0 0;z-index:2;background:#273451;border-radius:50%}
