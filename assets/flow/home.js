@@ -144,67 +144,50 @@ all('#topics button').forEach((b,i)=>b.onclick=()=>{if(topic!==i){query=0;ranks(
 ranks(0);
 const audio=$('.audio');
 audio.innerHTML=Array.from({length:104},(_,i)=>'<i style="height:'+Math.round(8+84*Math.abs(Math.sin(i*.93)*Math.cos(i*.15)*Math.sin(i*.33)))+'%"></i>').join('');
-// A dated, signed-out YouTube search sample, independent of the live rank feed.
-// Each observation is [position or null, number of standard video results examined].
-const film={
- url:'https://www.youtube.com/watch?v=HUIhVzjekfo',
- channel:'두끼맨',date:'2026.12.14',duration:'17:56',checked:'2026.12.20',
- searches:[
-  ['강남역 맛집',[1,10],[2,10]],
-  ['강남역 데이트 맛집',[null,10],[null,9]],
-  ['강남역 화덕피자',[null,10],[null,10]]
- ],
- parts:[
-  {
-   key:'title',name:'제목',source:'원제',time:0,
-   before:'강남역 맛집: 강남에서 약속 있으세요? 이곳들만 가시면됩니다.',
-   issue:'제목에는 ‘약속’만 있고 ‘데이트’와 ‘화덕피자’가 없습니다.',
-   why:'‘강남역 데이트 맛집’ 4번째 영상은 제목부터 데이트 코스를 제안합니다. 두끼맨은 06:30에야 데이트를 언급합니다.',
-   action:'기존 검색어에 방문 목적과 메뉴 추가',
-   copy:'강남역 맛집 10곳 | 데이트에 좋은 화덕피자부터 카페까지',
-   detail:'첫 검색과 재검색 모두 4번째 일반 영상 제목에 ‘강남 데이트코스’가 나옵니다. 두끼맨 영상은 총 10곳 중 나폴리회관을 데이트 장소로 추천하므로, 10곳 전부를 데이트 맛집으로 소개하지 않았습니다.'
-  },
-  {
-   key:'captions',name:'자막',source:'자동 자막 발췌',time:292,
-   before:'04:52  “강남역 근처 화덕 피자 맛집”\n06:30  “강남역 데이트나 …”',
-   issue:'화덕피자 소개와 데이트 추천이 1분 38초 떨어져 있습니다.',
-   why:'데이트 메뉴를 찾는 시청자는 04:52에 가게를 보고도 둘이 뭘 시켰는지 05:20까지 기다려야 합니다.',
-   action:'04:52 내레이션과 자막을 함께 수정',
-   copy:'강남역 데이트 맛집을 찾으세요? 나폴리회관에서 둘이 화덕피자와 까르보나라를 먹어봤어요.',
-   detail:'04:52에는 지역과 메뉴가 이미 나옵니다. 05:20에 소개한 두 사람의 주문과 06:30의 데이트 추천을 장면 첫 문장에 모았습니다. 재편집할 때 내레이션과 자막을 함께 바꾸는 예시입니다. 기존 음성을 유지한다면 자막은 발화에 맞게 두고 설명란과 챕터부터 수정하세요.'
-  },
-  {
-   key:'description',name:'설명란',source:'첫 줄과 챕터 발췌',time:292,
-   before:'구독자님의 권면으로 만든 영상입니다!\n04:52 나폴리회관',
-   issue:'설명란에 ‘데이트’와 ‘화덕피자’가 없고 챕터에는 상호만 있습니다.',
-   why:'‘강남역 화덕피자’를 찾는 사람은 가게 이름을 모르면 10개 챕터 중 어디를 눌러야 할지 알기 어렵습니다.',
-   action:'첫 줄에 방문 목적, 챕터에 메뉴 추가',
-   copy:'강남역 데이트 맛집을 찾는다면 이 구간부터 보세요.\n04:52 나폴리회관 · 화덕피자와 까르보나라',
-   detail:'첫 검색에서 ‘강남역 화덕피자’의 9번째 일반 영상은 같은 식당인 나폴리회관을 제목에 표시했습니다. 두끼맨 영상에서는 00:00 인트로 등 기존 챕터와 시각을 유지하고, 04:52 옆에 실제 주문한 메뉴를 추가합니다.'
-  }
- ]
-};
+// The same three observations drive the table, suggested edits and evidence.
+const sampleAPI=window.chrometiVideoCase;
+let film=sampleAPI.build(window.chrometiRanks.videoExample),offlineSample=false;
+function sampleLabel(){
+ const {current,pending}=film.data;
+ const stale=offlineSample||pending||Date.now()-current.at>27*3600e3;
+ return (stale?'최근 ':'')+sampleAPI.time(current.at).slice(5)+' KST';
+}
 function showSearchSample(){
- const result=([pos,size])=>pos?pos+'번째':size+'개 중 없음';
+ const {terms,current,previous,pending}=film.data;
  const row=$('.searchSample'),table=$('#queryData');
- for(const [query,first,second] of film.searches){
+ row.replaceChildren();table.replaceChildren();
+ const stamp=sampleAPI.time(current.at);
+ $('.searchProof caption').textContent='최근 측정 · '+stamp+' KST';
+ $('#videoProof .measurement').textContent=(offlineSample||pending||Date.now()-current.at>27*3600e3?'새 측정값을 확인하지 못해 마지막 정상 결과를 표시합니다. ':'')+
+  (previous?'직전 측정 · '+sampleAPI.time(previous.at)+' KST':'첫 측정입니다. 다음 측정부터 직전 순위와 비교합니다.');
+ terms.forEach((query,i)=>{
+  const position=current.positions[i],change=sampleAPI.trend(film.data,i);
   const cell=document.createElement('div');
   const name=document.createElement('span'),value=document.createElement('b');
-  name.textContent=query;value.textContent=first[0]?result(first):'상위 '+first[1]+'개 미포함';
+  name.textContent=query;value.textContent=sampleAPI.rank(position);
+  cell.classList.toggle('inRank',position!==null);
   cell.append(name,value);row.append(cell);
   const tr=table.insertRow(),a=document.createElement('a');
   a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(query)+'&hl=ko&gl=KR';
   a.target='_blank';a.rel='noopener noreferrer';a.textContent=query;
   a.setAttribute('aria-label',query+' 유튜브에서 다시 검색하기');
   tr.insertCell().append(a);
-  tr.insertCell().textContent=result(first);tr.insertCell().textContent=result(second);
- }
+  const short=n=>n===null?'10위 밖':n+'위';
+  tr.insertCell().textContent=previous?short(previous.positions[i]):'—';
+  const result=tr.insertCell();result.textContent=short(position);
+  if(change){
+   const delta=document.createElement('small');delta.textContent=change;
+   result.append(delta);
+  }
+ });
 }
 showSearchSample();
 let restaurant=0;
 const sourceURL=t=>film.url+(t?'&t='+t+'s':'');
 function videoContent(i){
  const part=film.parts[i];
+ all('.searchSample div').forEach((cell,k)=>cell.classList.toggle('focusTerm',k===part.focus));
+
  $('.clipSource').href=sourceURL(part.time);
  $('.clipSource').setAttribute('aria-label',i?'두끼맨 영상 4분 52초부터 보기':'두끼맨 강남역 맛집 원본 영상 보기');
  $('.clipSource .sourcePoint').textContent=i?'04:52부터 보기':'원본 영상 보기';
@@ -219,7 +202,7 @@ function example(m,i){
  if(!video)restaurant=i;
  const r=video?film.parts[i]:reports[i];
  const [label,old,finding,why,action,copy]=video?
-  [film.checked+' 검색','',r.issue,r.why,r.action,r.copy]:
+  [sampleLabel(),'',r.issue,r.why,r.action,r.copy]:
   live?[r.scope,r.shop,r.issue,r.why,r.action,r.copy]:r.web;
  const options=video?film.parts.map(x=>x.name):reports.map(x=>x.city);
  $('#items').setAttribute('aria-label',video?'영상 진단 항목':'진단 지역');
@@ -236,9 +219,10 @@ function example(m,i){
  $('.tag').textContent=label;
  $('.original span').textContent=old;
  $('.finding').textContent=finding;
- $('.explanation strong').textContent=video?'검색한 사람의 입장에서':'추천에 미칠 수 있는 영향';
+ $('.explanation strong').textContent=video?'검색 의도와 영상 내용':'추천에 미칠 수 있는 영향';
  $('.explanation p').textContent=why;
  $('.fix small span').textContent=action;
+ $('.fix').classList.toggle('keep',video&&film.data.current.positions.every(Boolean));
  $('.prior span').textContent=live?r.before:'';
  $('.fix b').textContent=copy;
  if(video){
@@ -279,6 +263,7 @@ function showVideoProof(){
  $('#videoProof .evidenceText').textContent=part.detail;
  $('#videoProof .sourceLink').href=sourceURL(part.time);
  $('#videoProof .sourceLink').textContent=part.time?'유튜브에서 04:52 확인하기':'유튜브에서 원본 확인하기';
+ if($('#videoProof').open)return;
  $('#videoProof').showModal();
  $('#videoProof').scrollTop=0;
 }
@@ -778,3 +763,31 @@ openSection();
 addEventListener('hashchange',()=>{manual();openSection()});
 
 if(!playing)playback(!location.hash&&!reduce.matches&&scrollY<2);
+
+// Refresh an open tab as well as new visits. A stalled request never clears a known good sample.
+let checking=false;
+async function updateVideoExample(){
+ if(checking||document.hidden)return;
+ checking=true;
+ const old=film.data,wasOffline=offlineSample;
+ try{
+  const res=await fetch(sampleAPI.endpoint,{credentials:'omit',signal:AbortSignal.timeout(9000)});
+  if(!res.ok)throw Error('Search unavailable');
+  const next=await res.json();
+  if(!sampleAPI.valid(next)||next.current.at<old.current.at)throw Error('Invalid or older sample');
+  if(next.current.at>old.current.at||next.pending!==old.pending)film=sampleAPI.build(next);
+  offlineSample=false;
+ }catch{offlineSample=true}
+ finally{checking=false}
+ if(old===film.data&&wasOffline===offlineSample)return;
+ showSearchSample();
+ if(mode===2){
+  example(2,item);measure();
+  if($('#videoProof').open)showVideoProof();
+ }
+}
+if(location.hostname==='chrometi.com'){
+ updateVideoExample();
+ setInterval(updateVideoExample,10*60*1000);
+ document.addEventListener('visibilitychange',updateVideoExample);
+}

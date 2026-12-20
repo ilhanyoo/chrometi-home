@@ -1,4 +1,24 @@
 window.chrometiRanks = {
+  "videoExample": {
+    "videoId": "HUIhVzjekfo",
+    "terms": [
+      "강남역 맛집",
+      "강남역 데이트 맛집",
+      "강남역 화덕피자"
+    ],
+    "current": {
+      "at": 1797733877370,
+      "positions": [
+        1,
+        null,
+        null
+      ],
+      "title": "강남역 맛집: 강남에서 약속 있으세요? 이곳들만 가시면됩니다.",
+      "excerpt": "구독자님의 권면으로 만든 영상입니다!\n04:52 나폴리회관"
+    },
+    "previous": null,
+    "pending": false
+  },
   "ai": {
     "dates": [
       "2026-12-14",

@@ -1,3 +1,4 @@
+import videoCase from '../../assets/flow/video-case.js';
 // Pull only the public fields used on chrometi.com. Never query a search provider.
 import {readFile, writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
@@ -101,6 +102,11 @@ export async function refresh(load=get,destination=out){
   }catch(e){if(e.code!=='ENOENT')throw e}
   const next={...old};
   const sources={
+    videoExample:async()=>{
+      const data=JSON.parse(await load(videoCase.endpoint));
+      assert(videoCase.valid(data),'Incomplete video example');
+      return data;
+    },
     ai:async()=>aiRank(JSON.parse(await load('https://aioudit.com/api/rank/overview'))),
     video:async()=>videoRank(await load('https://videoudit.com/rank'))
   };
@@ -115,16 +121,17 @@ export async function refresh(load=get,destination=out){
       if(old[key]){
         if(key==='ai')assert(data.dates.every((x,i)=>x>=old.ai.dates[i]),'Older AI result');
         else if(key.startsWith('market'))assert(data.end>=old[key].end,'Older tourism result');
+        else if(key==='videoExample')assert(data.current.at>=old.videoExample.current.at,'Older video example');
         else assert(data.measured>=old.video.measured,'Older video result');
       }
       next[key]=data;
-      console.log(key, data.end||data.measured||data.dates.join(', '));
+      console.log(key, data.current?.at||data.end||data.measured||data.dates.join(', '));
     }catch(error){
       console.warn(key+' refresh failed, keeping previous snapshot:',error.message.slice(0,140));
       failed.push(key);
     }
   }));
-  assert(next.ai?.categories.length===topics.length && next.video?.categories.length===topics.length && markets.every(([id])=>next['market'+id]),'No complete rank snapshot available');
+  assert(videoCase.valid(next.videoExample) && next.ai?.categories.length===topics.length && next.video?.categories.length===topics.length && markets.every(([id])=>next['market'+id]),'No complete rank snapshot available');
   const content=JSON.stringify(Object.fromEntries(Object.keys(sources).map(k=>[k,next[k]])),null,2).replaceAll('<','\\u003c');
   await writeFile(destination,prefix+content+'\n');
   return failed;

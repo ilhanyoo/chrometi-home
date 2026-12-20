@@ -16,11 +16,12 @@
   <link rel="manifest" href="./site.webmanifest?v=chrometi-1">
   <link rel="canonical" href="https://chrometi.com/">
   <link rel="preload" href="./assets/flow/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/flow/home.css?v=4c9749e338">
+  <link rel="stylesheet" href="./assets/flow/home.css?v=532fa059a5">
   <script defer src="./assets/flow/gsap.min.js?v=a54d1eac09"></script>
   <script defer src="./assets/flow/motion.js?v=631dbfc698"></script>
-  <script defer src="./assets/flow/ranks.js?v=dining1"></script>
-  <script defer src="./assets/flow/home.js?v=8b7cd5d33e"></script>
+  <script defer src="./assets/flow/ranks.js?v=search1"></script>
+  <script defer src="./assets/flow/video-case.js?v=48c8a95617"></script>
+  <script defer src="./assets/flow/home.js?v=0fee4fdb15"></script>
 </head><body>
 <a class="skip-link" href="#main">본문으로 이동</a>
 <header><a data-go="0" href="#search" aria-label="크로메티 첫 화면"><img class="logo" src="./assets/chrometi-logo-on-dark.svg" alt="CHROMETI"></a>
@@ -110,7 +111,7 @@
 <a class="clipSource" target="_blank" rel="noopener noreferrer">
 <span class="cover"><img src="./assets/flow/youtube.svg" alt=""></span>
 <span class="sourceName"></span><span class="sourcePoint"></span></a>
-<div class="searchSample" role="group" aria-label="유튜브 첫 검색 결과"></div>
+<div class="searchSample" role="group" aria-label="유튜브 검색어별 노출 순위"></div>
 <div class="clipBefore"><small></small><b></b></div>
 </div>
 <div class="finding"></div>
@@ -158,11 +159,12 @@
 <h2 id="videoHeading"></h2>
 <p class="sourceTitle"></p><small class="sourceDate"></small>
 <table class="searchProof">
-<caption>유튜브 공개 검색 · 2026.12.20 한국 시간</caption>
-<thead><tr><th>검색어</th><th>첫 검색</th><th>재검색</th></tr></thead>
+<caption></caption>
+<thead><tr><th>검색어</th><th>직전</th><th>최근</th></tr></thead>
 <tbody id="queryData"></tbody>
 </table>
-<p>한국 설정의 로그아웃 상태에서 일반 영상만 순서대로 비교했습니다. 첫 검색은 각 10개, 재검색은 ‘강남역 데이트 맛집’ 9개와 나머지 각 10개를 확인했습니다. 검색어를 누르면 현재 결과가 열립니다.</p>
+<p class="measurement"></p>
+<p>매일 낮 12시 15분에 한국 기준으로 YouTube Data API를 조회합니다. 한국어 관련도순 동영상 결과에서 중복을 제외한 첫 10개를 영상 ID로 대조합니다. 쇼츠가 포함될 수 있습니다. 검색어를 누르면 유튜브에서 다시 검색할 수 있으며 개인별 결과는 다를 수 있습니다.</p>
 <p class="evidenceText"></p>
 <a class="sourceLink" target="_blank" rel="noopener noreferrer"></a>
 <a href="https://www.youtube.com/watch?v=HUIhVzjekfo&amp;t=390s" target="_blank" rel="noopener noreferrer">06:30 데이트 추천 확인하기</a>
