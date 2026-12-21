@@ -7,16 +7,23 @@ window.chrometiRanks = {
       "강남역 화덕피자"
     ],
     "current": {
-      "at": 1797733877370,
+      "at": 1797822930581,
       "positions": [
-        1,
+        4,
         null,
         null
       ],
       "title": "강남역 맛집: 강남에서 약속 있으세요? 이곳들만 가시면됩니다.",
       "excerpt": "구독자님의 권면으로 만든 영상입니다!\n04:52 나폴리회관"
     },
-    "previous": null,
+    "previous": {
+      "at": 1797733877370,
+      "positions": [
+        1,
+        null,
+        null
+      ]
+    },
     "pending": false
   },
   "ai": {
@@ -373,7 +380,7 @@ window.chrometiRanks = {
     ]
   },
   "video": {
-    "measured": "2026-12-20 12:15",
+    "measured": "2026-12-21 12:15",
     "categories": [
       {
         "name": "공기청정기",
@@ -677,13 +684,19 @@ window.chrometiRanks = {
               "14:48"
             ],
             [
-              "ZgKnZgFnj74",
-              "이혼소송비용? 이혼전문변호사가 솔직하게 말씀드립니다.",
-              "최영은 변호사의 \"이혼은 처음이라\"",
-              "11:29"
+              "ZcnkhlITRjs",
+              "[수원변호사] 소송으로 억울함을 풀고, 상대방을 혼내주고싶다면?",
+              "고운변호사TV",
+              "5:03"
             ]
           ],
           [
+            [
+              "MiQuu5CRyPU",
+              "좋은 변호사 고르는 법?｜변호사 선임 주의사항｜청주 김혜진 변호사",
+              "청주 김변의 톡톡톡",
+              "5:01"
+            ],
             [
               "9BjZooWsZvI",
               "청주 변호사/ 민경철 변호사/ 변호사가 말하는 좋은 변호사란?",
@@ -691,24 +704,18 @@ window.chrometiRanks = {
               "7:00"
             ],
             [
-              "HcyWRZoHXXE",
-              "민사조정, 가사조정, 형사조정... 조정이 도대체 뭐야｜청주변호사",
-              "청주 김변의 톡톡톡",
-              "6:52"
-            ],
-            [
-              "bV9pTM2xg4M",
-              "변호사는 변호사가 잘 압니다｜변호사 선임방법｜청주 이혼형사전문 김혜진 변호사",
-              "청주 김변의 톡톡톡",
-              "4:21"
+              "MOSwztJgFT4",
+              "청주변호사/변호사와 상담할 때 준비할 것",
+              "청주 변호사/ 민경철 변호사/043-241-1111",
+              "6:39"
             ]
           ],
           [
             [
-              "OcisHWxvRL4",
-              "법무법인 PK인 이유_부산울산경남 특화 법률전문가",
-              "법무법인 PK - 변준석 박지연 변호사",
-              "5:11"
+              "GSiKQZTw96w",
+              "이재명 재판받아라, 울산 시장서 개망신?!",
+              "배승희 변호사",
+              "1:09"
             ],
             [
               "DdhsRWTZKKk",
@@ -717,10 +724,10 @@ window.chrometiRanks = {
               "13:58"
             ],
             [
-              "U9ABJubbPbI",
-              "다 갚았는데 경매가 들어왔습니다 | 울산변호사 강성수",
-              "울산형사전문변호사",
-              "1:05"
+              "OcisHWxvRL4",
+              "법무법인 PK인 이유_부산울산경남 특화 법률전문가",
+              "법무법인 PK - 변준석 박지연 변호사",
+              "5:11"
             ]
           ]
         ]
@@ -841,23 +848,23 @@ window.chrometiRanks = {
         "country": "미국",
         "term": "Gangnam restaurants",
         "rank": 1,
-        "week": "2026-12-14",
-        "common": 2,
-        "review": false
+        "week": "2026-12-21",
+        "common": null,
+        "review": true
       },
       {
         "country": "필리핀",
         "term": "Gangnam restaurants",
         "rank": 2,
-        "week": "2026-12-14",
-        "common": 0,
+        "week": "2026-12-21",
+        "common": 1,
         "review": false
       },
       {
         "country": "대만",
         "term": "首爾江南美食",
         "rank": 3,
-        "week": "2026-12-14",
+        "week": "2026-12-21",
         "common": 2,
         "review": false
       }
@@ -874,7 +881,7 @@ window.chrometiRanks = {
         "country": "대만",
         "term": "明洞美食",
         "rank": 1,
-        "week": "2026-12-14",
+        "week": "2026-12-21",
         "common": 2,
         "review": false
       },
@@ -882,17 +889,17 @@ window.chrometiRanks = {
         "country": "홍콩",
         "term": "明洞美食",
         "rank": 2,
-        "week": "2026-12-14",
-        "common": null,
-        "review": true
+        "week": "2026-12-21",
+        "common": 2,
+        "review": false
       },
       {
         "country": "일본",
         "term": "明洞 グルメ",
         "rank": 3,
-        "week": "2026-12-14",
+        "week": null,
         "common": null,
-        "review": true
+        "review": false
       }
     ]
   },
@@ -923,8 +930,8 @@ window.chrometiRanks = {
         "country": "일본",
         "term": "聖水 グルメ",
         "rank": 3,
-        "week": "2026-12-14",
-        "common": 1,
+        "week": "2026-12-21",
+        "common": 2,
         "review": false
       }
     ]
@@ -940,24 +947,24 @@ window.chrometiRanks = {
         "country": "미국",
         "term": "plastic surgery korea",
         "rank": 1,
-        "week": "2026-12-14",
-        "common": 2,
+        "week": null,
+        "common": null,
         "review": false
       },
       {
         "country": "싱가포르",
         "term": "plastic surgery korea",
         "rank": 2,
-        "week": "2026-12-14",
-        "common": 2,
+        "week": null,
+        "common": null,
         "review": false
       },
       {
         "country": "태국",
         "term": "ศัลยกรรมเกาหลี",
         "rank": 3,
-        "week": "2026-12-14",
-        "common": 3,
+        "week": "2026-12-21",
+        "common": 2,
         "review": false
       }
     ]
@@ -965,6 +972,30 @@ window.chrometiRanks = {
   "dining26": {
     "id": 26,
     "current": {
+      "week": "2026-12-21",
+      "term": "restoran Busan",
+      "lists": [
+        [
+          "해운대암소갈비집",
+          "미포집 해운대본점",
+          "합천국밥집"
+        ],
+        [
+          "해운대암소갈비집",
+          "본전돼지국밥",
+          "초량밀면"
+        ]
+      ],
+      "extra": {
+        "term": "busan food",
+        "names": [
+          "해운대암소갈비집",
+          "동래할매파전",
+          "합천국밥집"
+        ]
+      }
+    },
+    "previous": {
       "week": "2026-12-14",
       "term": "restoran Busan",
       "lists": [
@@ -988,12 +1019,27 @@ window.chrometiRanks = {
         ]
       }
     },
-    "previous": null,
     "pending": false
   },
   "dining20": {
     "id": 20,
     "current": {
+      "week": "2026-12-21",
+      "term": "Gangnam restaurants",
+      "lists": [
+        [
+          "정식당",
+          "삼원가든 본점",
+          "진미평양냉면"
+        ],
+        [
+          "삼원가든",
+          "새벽집",
+          "농민백암순대 본점"
+        ]
+      ]
+    },
+    "previous": {
       "week": "2026-12-14",
       "term": "Gangnam restaurants",
       "lists": [
@@ -1009,12 +1055,11 @@ window.chrometiRanks = {
         ]
       ]
     },
-    "previous": null,
     "pending": false
   },
   "pages26": {
     "id": 26,
-    "at": 1797790822763,
+    "at": 1797853502358,
     "issues": [
       {
         "code": "menu-language",
@@ -1051,7 +1096,7 @@ window.chrometiRanks = {
   },
   "pages20": {
     "id": 20,
-    "at": 1797790822764,
+    "at": 1797853502360,
     "issues": [
       {
         "code": "parking",
