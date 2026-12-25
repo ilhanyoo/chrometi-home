@@ -522,7 +522,8 @@ function create(){
  .set('.ending',{autoAlpha:1},7.4);
  inView('.closing .duo',7.415,7.76,{scale:.93,yPercent:39});
  t.fromTo('.closing h2>*:not(br)',{yPercent:45,opacity:0,scale:.95,rotationX:-23,clipPath:'inset(0 0 96% 0)'},{yPercent:0,scale:1,rotationX:0,opacity:1,clipPath:'inset(0 0 0% 0)',stagger:.073,duration:.347,ease:'power2.out'},7.45)
- .fromTo('.dest',{yPercent:32,opacity:0},{yPercent:0,opacity:1,duration:.205,ease:'power1.out'},7.785);
+ .fromTo('.dest',{yPercent:32,opacity:0},{yPercent:0,opacity:1,duration:.205,ease:'power1.out'},7.785)
+ .fromTo('.family',{yPercent:30,opacity:0},{yPercent:0,opacity:1,duration:.18,ease:'power1.out'},7.81);
  sweep(.23,.78,.45);sweep(1.235,1.776,.5);sweep(3.22,3.797,.42);sweep(4.205,4.8,.54);sweep(7.18,7.73,.4);
  t.set('.ending',{visibility:'visible'},8);
  return t
