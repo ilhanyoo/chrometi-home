@@ -960,3 +960,28 @@ header .pill.white,.dest .pill.white,.travel .inboundLink{padding-inline:1.36em}
 }
 @media(max-height:700px) and (max-width:820px) and (min-height:556px){.phone{width:10.4em}.dataFlow{display:none}}
 @media(max-height:555px) and (min-aspect-ratio:13/10){.phone{width:9.5em}.dataFlow,.site small{display:none}.site .brand{font-size:13px}.siteLinks{margin-top:1em}.siteLinks .pill{font-size:12px;padding:.6em 1.1em}}
+/* Family of services: closing chapter and footer */
+.family{margin-top:2.6em;display:flex;flex-direction:column;align-items:center;gap:1em}
+.family>small{color:#93a0bf;font-size:max(12px,.95em)}
+.familyRow{display:flex;gap:.8em;flex-wrap:wrap;justify-content:center}
+.familyRow a{display:flex;align-items:center;gap:.6em;padding:.6em 1.1em;border-radius:1em;border:1px solid #cbdcff2b;background:#ffffff07;color:#eef2ff;text-decoration:none;text-align:left;transition:background .2s,border-color .2s}
+.familyRow a:hover{background:#ffffff12;border-color:#cbdcff55}
+.familyRow img{height:max(22px,1.9em);width:max(25px,2.15em);object-fit:contain}
+.familyRow span{display:flex;flex-direction:column}
+.familyRow b{font-weight:650;font-size:max(13px,1.02em)}
+.familyRow em{font-style:normal;color:#93a0bf;font-size:max(11px,.84em)}
+.familyFoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;padding:22px 0;border-top:1px solid var(--edge);margin-top:22px}
+.familyFoot small{color:#8790a8;font-size:13px}
+.familyFoot a{display:inline-flex;align-items:center;gap:8px;color:#d9e0f3;text-decoration:none;font-size:15px}
+.familyFoot a:hover{color:white}
+.familyFoot img{height:22px;width:25px;object-fit:contain}
+@media(max-width:820px) and (min-height:556px),(max-aspect-ratio:1/1){
+ .family{margin-top:2em}
+ .familyRow{display:grid;grid-template-columns:1fr 1fr;gap:.6em;width:min(92vw,30em)}
+ .familyRow a{padding:.6em .8em}
+ .familyRow b{font-size:max(12px,1.3em)}
+ .familyRow em{font-size:max(10px,1.05em)}
+ .familyFoot{gap:10px 18px}
+}
+@media(max-height:700px) and (max-width:820px) and (min-height:556px){.family>small,.familyRow em{display:none}.family{margin-top:1.4em}}
+@media(max-height:555px) and (min-aspect-ratio:13/10){.family{display:none}}
