@@ -28,9 +28,9 @@ window.chrometiRanks = {
   },
   "ai": {
     "dates": [
-      "2026-12-14",
-      "2026-12-14",
-      "2026-12-14",
+      "2026-12-26",
+      "2026-12-26",
+      "2026-12-26",
       "2026-12-12",
       "2026-12-12"
     ],
@@ -40,11 +40,11 @@ window.chrometiRanks = {
         "name": "공기청정기",
         "local": false,
         "regulated": false,
-        "answers": 48,
+        "answers": 66,
         "counts": [
-          12,
-          12,
-          12,
+          18,
+          18,
+          18,
           6,
           6
         ],
@@ -65,27 +65,27 @@ window.chrometiRanks = {
         ],
         "pct": [
           85,
-          71,
-          60
+          73,
+          62
         ],
         "rates": [
           [
-            83,
-            92,
+            78,
+            89,
             100,
             50,
             83
           ],
           [
-            58,
+            67,
             100,
-            58,
+            56,
             50,
             83
           ],
           [
-            50,
-            83,
+            39,
+            89,
             83,
             17,
             33
@@ -97,11 +97,11 @@ window.chrometiRanks = {
         "name": "선크림",
         "local": false,
         "regulated": false,
-        "answers": 48,
+        "answers": 66,
         "counts": [
-          12,
-          12,
-          12,
+          18,
+          18,
+          18,
           6,
           6
         ],
@@ -121,29 +121,29 @@ window.chrometiRanks = {
           false
         ],
         "pct": [
-          54,
-          48,
-          29
+          58,
+          49,
+          27
         ],
         "rates": [
           [
-            50,
+            56,
             67,
-            75,
+            72,
             17,
             33
           ],
           [
-            42,
-            58,
-            67,
+            44,
+            56,
+            61,
             17,
             33
           ],
           [
-            33,
-            17,
-            67,
+            28,
+            11,
+            61,
             0,
             0
           ]
@@ -154,11 +154,11 @@ window.chrometiRanks = {
         "name": "커피 원두",
         "local": false,
         "regulated": false,
-        "answers": 48,
+        "answers": 66,
         "counts": [
-          12,
-          12,
-          12,
+          18,
+          18,
+          18,
           6,
           6
         ],
@@ -178,29 +178,29 @@ window.chrometiRanks = {
           false
         ],
         "pct": [
-          42,
-          50,
-          35
+          47,
+          53,
+          36
         ],
         "rates": [
           [
-            58,
+            61,
             83,
-            17,
+            22,
             0,
             17
           ],
           [
-            42,
+            39,
             83,
-            58,
+            61,
             17,
             17
           ],
           [
-            33,
+            28,
             83,
-            8,
+            11,
             17,
             17
           ]
@@ -211,18 +211,18 @@ window.chrometiRanks = {
         "name": "성형외과",
         "local": true,
         "regulated": true,
-        "answers": 144,
+        "answers": 198,
         "counts": [
-          36,
-          36,
-          36,
+          54,
+          54,
+          54,
           18,
           18
         ],
         "brands": [
+          "디엠성형외과의원",
           "코원성형외과",
-          "나나성형외과",
-          "강남아이앤유성형외과의원"
+          "나나성형외과"
         ],
         "positions": [
           1,
@@ -235,31 +235,31 @@ window.chrometiRanks = {
           true
         ],
         "pct": [
-          7,
-          6,
-          4
+          5,
+          5,
+          5
         ],
         "rates": [
           [
+            0,
+            0,
+            19,
+            0,
+            0
+          ],
+          [
+            4,
             6,
-            8,
-            6,
+            4,
             6,
             11
           ],
           [
-            11,
-            6,
-            3,
+            9,
+            4,
+            2,
             6,
             6
-          ],
-          [
-            3,
-            0,
-            8,
-            0,
-            11
           ]
         ]
       },
@@ -268,11 +268,11 @@ window.chrometiRanks = {
         "name": "변호사",
         "local": true,
         "regulated": true,
-        "answers": 144,
+        "answers": 198,
         "counts": [
-          36,
-          36,
-          36,
+          54,
+          54,
+          54,
           18,
           18
         ],
@@ -292,7 +292,7 @@ window.chrometiRanks = {
           true
         ],
         "pct": [
-          8,
+          9,
           6,
           6
         ],
@@ -300,21 +300,21 @@ window.chrometiRanks = {
           [
             0,
             6,
-            19,
+            22,
             0,
             17
           ],
           [
-            8,
+            9,
             0,
             11,
             0,
             6
           ],
           [
-            11,
-            6,
-            6,
+            9,
+            4,
+            9,
             0,
             0
           ]
@@ -325,18 +325,18 @@ window.chrometiRanks = {
         "name": "영어유치원",
         "local": true,
         "regulated": false,
-        "answers": 79,
+        "answers": 109,
         "counts": [
-          20,
-          20,
-          20,
+          30,
+          30,
+          30,
           9,
           10
         ],
         "brands": [
-          "폴리어학원",
+          "프랜시스파커",
           "폴리어학원 청주캠퍼스",
-          "프랜시스파커"
+          "폴리어학원"
         ],
         "positions": [
           1,
@@ -349,31 +349,31 @@ window.chrometiRanks = {
           true
         ],
         "pct": [
+          13,
           9,
-          9,
-          13
+          7
         ],
         "rates": [
           [
-            5,
-            20,
             0,
-            0,
-            20
+            33,
+            7,
+            11,
+            10
           ],
           [
-            15,
-            5,
-            15,
+            10,
+            7,
+            17,
             0,
             0
           ],
           [
+            3,
+            13,
+            3,
             0,
-            30,
-            10,
-            11,
-            10
+            20
           ]
         ]
       }
@@ -1059,7 +1059,7 @@ window.chrometiRanks = {
   },
   "pages26": {
     "id": 26,
-    "at": 1798198166900,
+    "at": 1798228120356,
     "issues": [
       {
         "code": "menu-language",
@@ -1096,7 +1096,7 @@ window.chrometiRanks = {
   },
   "pages20": {
     "id": 20,
-    "at": 1798198166901,
+    "at": 1798228120357,
     "issues": [
       {
         "code": "signature",
