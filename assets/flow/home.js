@@ -306,11 +306,13 @@ all('#modes button').forEach((el,i)=>el.onclick=()=>{
 });
 all('#items button').forEach((el,i)=>el.onclick=()=>{
  example(mode,i);
- if(mode===2&&index<6)go(6);
+ if(mode===2&&index<HOW)go(HOW);
 });
 example(0,0);
 const stage=$('.screen'),track=$('.track'),canvas=$('canvas'),ctx=canvas.getContext('2d');
-const names=['검색','방한 관광','AI 순위','유튜브 순위','무엇이','왜','어떻게','진단 시작'],ids=['search','inbound','ai','yt','what','why','how','end'];
+const names=['검색','방한 관광','외국인 사이트','AI 순위','유튜브 순위','무엇이','왜','어떻게','진단 시작'],ids=['search','inbound','sites','ai','yt','what','why','how','end'];
+// Chapter numbers. The two operated sites sit between the inbound check and the rankings.
+const LAST=8,AI=3,YT=4,WHAT=5,WHY=6,HOW=7;
 const scenes=all('.shot'),phases=all('.phases>div'),meter=$('#meter');
 meter.innerHTML=names.map((s,i)=>'<button data-go="'+i+'" aria-label="'+s+'" title="'+s+'"><i></i></button>').join('');
 const bars=all('#meter i');
@@ -377,21 +379,21 @@ function sceneAt(i){
  // Direct entry into a ranking cycles only that panel. Never scroll the visitor away.
  if(loopRanks||loopCases)playback(false);
  if(!playing){
-  if((i===2||i===3)&&!userPaused&&!reduce.matches)playback(true,true);
+  if((i===AI||i===YT)&&!userPaused&&!reduce.matches)playback(true,true);
   else playback(false);
  }
- if(playing&&!loopRanks&&(i===2||i===3)){
+ if(playing&&!loopRanks&&(i===AI||i===YT)){
   rankStep=0;engine=query=0;ranks(tour[0]);
  }
- const active=i<4?i:i===7?5:4;
+ const active=i<WHAT?i:i===LAST?6:5;
  scenes.forEach((el,j)=>el.inert=j!==active);
- phases.forEach((el,j)=>el.setAttribute('aria-hidden',i!==j+4));
- $('#topics').inert=i!==2&&i!==3;
+ phases.forEach((el,j)=>el.setAttribute('aria-hidden',i!==j+WHAT));
+ $('#topics').inert=i!==AI&&i!==YT;
  $('.counter b').textContent='0'+(i+1);$('.chapter').textContent=names[i];
  $('.prev').disabled=i===0;
- $('.next').setAttribute('aria-label',i===7?'브랜드 스토리':'다음 장면');
+ $('.next').setAttribute('aria-label',i===LAST?'브랜드 스토리':'다음 장면');
  all('[data-go]').forEach(el=>{if(+el.dataset.go===i)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current')});
- $('.nextStep').innerHTML=(i===4?'이유 보기':i===5?'수정안 보기':'내 콘텐츠 진단')+' <svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg>';
+ $('.nextStep').innerHTML=(i===WHAT?'이유 보기':i===WHY?'수정안 보기':'내 콘텐츠 진단')+' <svg aria-hidden="true" class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg>';
  stepLabel();
 }
 // One reversible clock. All scene positions are in chapters, not seconds.
@@ -403,7 +405,7 @@ function measure(){
  lastCrop=-1; crop(at)
 }
 function crop(n){
- const h=hWhy*(1-ramp(clamp((n-4.12)/.62)))+hFix*(1-ramp(clamp((n-5.13)/.65)));
+ const h=hWhy*(1-ramp(clamp((n-5.12)/.62)))+hFix*(1-ramp(clamp((n-6.13)/.65)));
  if(Math.abs(h-lastCrop)<.01&&h!==0||h===lastCrop)return;
  lastCrop=h;
  // The layout stays fixed. Only the visible window and its bounding controls move.
@@ -443,77 +445,91 @@ function create(){
  t.set('.tally',{autoAlpha:0},1.69)
  .to('.waves',{scale:1.21,yPercent:25,xPercent:-5,rotation:-4,opacity:.26,duration:.83},1.1)
  .to('.aura',{xPercent:25,yPercent:-5,scale:1,opacity:.62,duration:.83},1.09);
- inView('.first',1.36,1.71);
- inView('.first .panel',1.33,1.94,{rotationY:-29,rotation:3,xPercent:54,yPercent:9,scale:.69});
- t.fromTo('.first .words>*',{opacity:0,yPercent:58},{opacity:1,yPercent:0,stagger:.047,duration:.31,ease:'power2.out'},1.49);
- inView('#topics',1.62,1.97,{yPercent:52});
+
+ // The operated sites: same camera language as the ranking leaves.
+ inView('.sites',1.36,1.71);
+ inView('.sites .panel',1.33,1.94,{rotationY:-26,rotation:2,xPercent:44,yPercent:8,scale:.72});
+ t.fromTo('.sites .words>*',{opacity:0,yPercent:58},{opacity:1,yPercent:0,stagger:.047,duration:.31,ease:'power2.out'},1.49)
+ .fromTo('.sites .site',{yPercent:18,opacity:0},{yPercent:0,opacity:1,stagger:.08,duration:.34,ease:'power2.out'},1.56)
+ .fromTo('.sites .dataFlow',{opacity:0,yPercent:40},{opacity:1,yPercent:0,duration:.26},1.74)
+ .to('.sites .words>*',{yPercent:-65,xPercent:-9,opacity:0,stagger:.032,duration:.33,ease:'power1.inOut'},2.065)
+ .to('.sites .panel',{rotationY:40,scale:.76,xPercent:-50,yPercent:4,rotation:-2,duration:.58,ease:'power2.inOut'},2.045)
+ .to('.sites .panel',{autoAlpha:0,duration:.3},2.3)
+ .set('.sites',{autoAlpha:0},2.66)
+ .to('.waves',{rotation:-2,xPercent:2,scale:1.26,yPercent:22,duration:.9},2.04)
+ .to('.aura',{xPercent:10,yPercent:2,opacity:.7,duration:.6},2.04);
+ sweep(2.22,2.79,.38);
+ inView('.first',2.36,2.71);
+ inView('.first .panel',2.33,2.94,{rotationY:-29,rotation:3,xPercent:54,yPercent:9,scale:.69});
+ t.fromTo('.first .words>*',{opacity:0,yPercent:58},{opacity:1,yPercent:0,stagger:.047,duration:.31,ease:'power2.out'},2.49);
+ inView('#topics',2.62,2.97,{yPercent:52});
  // Two leaves turn past each other in a single camera move. The selector stays put.
- t.to('.first .words>*',{yPercent:-65,xPercent:-9,opacity:0,stagger:.032,duration:.33,ease:'power1.inOut'},2.065)
- .to('.first .panel',{rotationY:44,scale:.74,xPercent:-54,yPercent:5,rotation:-3,duration:.58,ease:'power2.inOut'},2.045)
- .to('.first .panel',{autoAlpha:0,duration:.3},2.3)
- .set('.first',{autoAlpha:0},2.66)
- .to('.grid',{xPercent:-7,scale:1.46,opacity:.83,duration:.41},2.05)
- .to('.grid',{xPercent:-14,scale:1.3,opacity:.55,duration:.47},2.46)
- .to('.waves',{rotation:5,xPercent:5,scale:1.32,yPercent:25,duration:.91},2.04)
- .to('.aura',{xPercent:3,yPercent:4,opacity:.91,duration:.42},2.04)
- .to('.aura',{xPercent:26,yPercent:-3,opacity:.53,duration:.48},2.46)
- .set('.second',{autoAlpha:1},2.29);
- inView('.second .panel',2.32,2.95,{rotationY:-40,rotation:3,xPercent:74,yPercent:-5,scale:.78},'power2.inOut');
- t.fromTo('.second .words>*',{opacity:0,yPercent:78,xPercent:7},{opacity:1,yPercent:0,xPercent:0,stagger:.05,duration:.32,ease:'power2.out'},2.46);
- for(const [sel,n] of [['.first',2],['.second',3]]){
+ t.to('.first .words>*',{yPercent:-65,xPercent:-9,opacity:0,stagger:.032,duration:.33,ease:'power1.inOut'},3.065)
+ .to('.first .panel',{rotationY:44,scale:.74,xPercent:-54,yPercent:5,rotation:-3,duration:.58,ease:'power2.inOut'},3.045)
+ .to('.first .panel',{autoAlpha:0,duration:.3},3.3)
+ .set('.first',{autoAlpha:0},3.66)
+ .to('.grid',{xPercent:-7,scale:1.46,opacity:.83,duration:.41},3.05)
+ .to('.grid',{xPercent:-14,scale:1.3,opacity:.55,duration:.47},3.46)
+ .to('.waves',{rotation:5,xPercent:5,scale:1.32,yPercent:25,duration:.91},3.04)
+ .to('.aura',{xPercent:3,yPercent:4,opacity:.91,duration:.42},3.04)
+ .to('.aura',{xPercent:26,yPercent:-3,opacity:.53,duration:.48},3.46)
+ .set('.second',{autoAlpha:1},3.29);
+ inView('.second .panel',3.32,3.95,{rotationY:-40,rotation:3,xPercent:74,yPercent:-5,scale:.78},'power2.inOut');
+ t.fromTo('.second .words>*',{opacity:0,yPercent:78,xPercent:7},{opacity:1,yPercent:0,xPercent:0,stagger:.05,duration:.32,ease:'power2.out'},3.46);
+ for(const [sel,n] of [['.first',AI],['.second',YT]]){
  t.fromTo(sel+' .panel .shine',{xPercent:-105,x:0},{xPercent:111,duration:.53,ease:'power1.inOut'},n-.54);
  }
- out('#topics',3.04,3.4,{yPercent:51});
- out('.second .words',3.04,3.43,{yPercent:-17,xPercent:-18,scale:.85});
- t.to('.second .panel',{xPercent:-42,rotationY:12,rotationX:7,scale:1.53,yPercent:-6,duration:.57,ease:'power2.inOut'},3.05)
- .to('.second .panel',{autoAlpha:0,duration:.31},3.3)
- .set('.second',{autoAlpha:0},3.66)
- .to('.waves',{xPercent:0,yPercent:-8,rotation:0,scale:1.54,opacity:.14,duration:.88},3.04)
- .to('.aura',{xPercent:0,scale:.95,yPercent:0,opacity:.42,duration:.86},3.08);
- inView('.examine',3.42,3.85,{yPercent:9,scale:.89});
- t.fromTo('.editor',{rotationX:-17,rotationY:-12,xPercent:15},{rotationX:0,rotationY:0,xPercent:0,duration:.52,ease:'power2.out'},3.44)
- .fromTo('.playhead',{xPercent:0},{xPercent:24,duration:.52},3.47)
- .fromTo('.finding',{autoAlpha:0,yPercent:29},{autoAlpha:1,yPercent:0,duration:.34},3.62)
- .fromTo('.editor',{'--mark':0},{'--mark':1,duration:.3},3.64)
- .fromTo('.sheen',{x:0,xPercent:-110},{xPercent:108,duration:.54},3.45);
+ out('#topics',4.04,4.4,{yPercent:51});
+ out('.second .words',4.04,4.43,{yPercent:-17,xPercent:-18,scale:.85});
+ t.to('.second .panel',{xPercent:-42,rotationY:12,rotationX:7,scale:1.53,yPercent:-6,duration:.57,ease:'power2.inOut'},4.05)
+ .to('.second .panel',{autoAlpha:0,duration:.31},4.3)
+ .set('.second',{autoAlpha:0},4.66)
+ .to('.waves',{xPercent:0,yPercent:-8,rotation:0,scale:1.54,opacity:.14,duration:.88},4.04)
+ .to('.aura',{xPercent:0,scale:.95,yPercent:0,opacity:.42,duration:.86},4.08);
+ inView('.examine',4.42,4.85,{yPercent:9,scale:.89});
+ t.fromTo('.editor',{rotationX:-17,rotationY:-12,xPercent:15},{rotationX:0,rotationY:0,xPercent:0,duration:.52,ease:'power2.out'},4.44)
+ .fromTo('.playhead',{xPercent:0},{xPercent:24,duration:.52},4.47)
+ .fromTo('.finding',{autoAlpha:0,yPercent:29},{autoAlpha:1,yPercent:0,duration:.34},4.62)
+ .fromTo('.editor',{'--mark':0},{'--mark':1,duration:.3},4.64)
+ .fromTo('.sheen',{x:0,xPercent:-110},{xPercent:108,duration:.54},4.45);
  // The same sentence stays anchored as the explanation and the rewrite unfold.
  for(let k=0;k<3;k++){
- const p=phases[k],n=4+k;
+ const p=phases[k],n=WHAT+k;
  inView(p,n-.54,n-.13,{yPercent:53,scale:.94,rotationX:-12});
  if(k<2)out(p,n+.1,n+.49,{yPercent:-57,scale:1.035,rotationX:12});
  }
- t.fromTo('.explanation',{autoAlpha:0,yPercent:36},{autoAlpha:1,yPercent:0,duration:.41},4.33)
- .fromTo('.dit',{scale:.84,rotation:-11},{scale:1,rotation:0,duration:.44,ease:'back.out(1.12)'},4.36)
- .to('.editor',{rotationY:-3.7,rotationX:1,scale:1.023,duration:.56},4.12)
- .to('.editor',{rotationY:-1,rotationX:0,scale:1.005,duration:.3},4.68)
- .to('.playhead',{xPercent:41,duration:.69},4.12)
- .to('.aura',{xPercent:-9,yPercent:2,opacity:.73,duration:.73},4.08)
- .to('.original',{opacity:.63,duration:.49},5.12)
- .to('.editor',{rotationY:3.5,rotationX:-1,scale:1.019,duration:.42},5.08)
- .to('.editor',{scale:1,rotationY:0,rotationX:0,duration:.44},5.5)
- .to('.playhead',{xPercent:86,duration:.69},5.13)
- .fromTo('.fix',{yPercent:22,autoAlpha:0},{yPercent:0,autoAlpha:1,duration:.36},5.31)
- .fromTo('.fix b',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.46,ease:'power1.inOut'},5.46)
- .to('.aura',{xPercent:7,yPercent:10,opacity:.58,duration:.81},5.08);
+ t.fromTo('.explanation',{autoAlpha:0,yPercent:36},{autoAlpha:1,yPercent:0,duration:.41},5.33)
+ .fromTo('.dit',{scale:.84,rotation:-11},{scale:1,rotation:0,duration:.44,ease:'back.out(1.12)'},5.36)
+ .to('.editor',{rotationY:-3.7,rotationX:1,scale:1.023,duration:.56},5.12)
+ .to('.editor',{rotationY:-1,rotationX:0,scale:1.005,duration:.3},5.68)
+ .to('.playhead',{xPercent:41,duration:.69},5.12)
+ .to('.aura',{xPercent:-9,yPercent:2,opacity:.73,duration:.73},5.08)
+ .to('.original',{opacity:.63,duration:.49},6.12)
+ .to('.editor',{rotationY:3.5,rotationX:-1,scale:1.019,duration:.42},6.08)
+ .to('.editor',{scale:1,rotationY:0,rotationX:0,duration:.44},6.5)
+ .to('.playhead',{xPercent:86,duration:.69},6.13)
+ .fromTo('.fix',{yPercent:22,autoAlpha:0},{yPercent:0,autoAlpha:1,duration:.36},6.31)
+ .fromTo('.fix b',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.46,ease:'power1.inOut'},6.46)
+ .to('.aura',{xPercent:7,yPercent:10,opacity:.58,duration:.81},6.08);
  // Clear the entire example before the final message comes into focus.
- out('.phases,.links',6.025,6.37,{yPercent:-45});
- out('.editor',6.085,6.51,{scale:.74,rotationX:22,yPercent:-29});
- t.set('.examine',{autoAlpha:0},6.52)
- .to('.waves',{scale:1.08,opacity:.55,yPercent:32,rotation:0,duration:.9},6.04)
- .to('.grid',{scale:1.36,opacity:.32,duration:.84},6.05)
- .to('.aura',{scale:1.55,opacity:.84,yPercent:1,xPercent:0,duration:.42},6.01)
- .to('.aura',{scale:1.12,opacity:.32,yPercent:6,duration:.53},6.43)
- .set('.ending',{autoAlpha:1},6.4);
- inView('.closing .duo',6.415,6.76,{scale:.93,yPercent:39});
- t.fromTo('.closing h2>*:not(br)',{yPercent:45,opacity:0,scale:.95,rotationX:-23,clipPath:'inset(0 0 96% 0)'},{yPercent:0,scale:1,rotationX:0,opacity:1,clipPath:'inset(0 0 0% 0)',stagger:.073,duration:.347,ease:'power2.out'},6.45)
- .fromTo('.dest',{yPercent:32,opacity:0},{yPercent:0,opacity:1,duration:.205,ease:'power1.out'},6.785);
- sweep(.23,.78,.45);sweep(1.235,1.776,.5);sweep(2.22,2.797,.42);sweep(3.205,3.8,.54);sweep(6.18,6.73,.4);
- t.set('.ending',{visibility:'visible'},7);
+ out('.phases,.links',7.025,7.37,{yPercent:-45});
+ out('.editor',7.085,7.51,{scale:.74,rotationX:22,yPercent:-29});
+ t.set('.examine',{autoAlpha:0},7.52)
+ .to('.waves',{scale:1.08,opacity:.55,yPercent:32,rotation:0,duration:.9},7.04)
+ .to('.grid',{scale:1.36,opacity:.32,duration:.84},7.05)
+ .to('.aura',{scale:1.55,opacity:.84,yPercent:1,xPercent:0,duration:.42},7.01)
+ .to('.aura',{scale:1.12,opacity:.32,yPercent:6,duration:.53},7.43)
+ .set('.ending',{autoAlpha:1},7.4);
+ inView('.closing .duo',7.415,7.76,{scale:.93,yPercent:39});
+ t.fromTo('.closing h2>*:not(br)',{yPercent:45,opacity:0,scale:.95,rotationX:-23,clipPath:'inset(0 0 96% 0)'},{yPercent:0,scale:1,rotationX:0,opacity:1,clipPath:'inset(0 0 0% 0)',stagger:.073,duration:.347,ease:'power2.out'},7.45)
+ .fromTo('.dest',{yPercent:32,opacity:0},{yPercent:0,opacity:1,duration:.205,ease:'power1.out'},7.785);
+ sweep(.23,.78,.45);sweep(1.235,1.776,.5);sweep(3.22,3.797,.42);sweep(4.205,4.8,.54);sweep(7.18,7.73,.4);
+ t.set('.ending',{visibility:'visible'},8);
  return t
 }
 sequence=create();
 function render(n){
- n=Math.min(7,Math.max(0,n));at=n;
+ n=Math.min(LAST,Math.max(0,n));at=n;
  const i=Math.round(n),base=Math.floor(n);
  // A short reading hold at each chapter edge also absorbs tiny wheel movements.
  const u=clamp((n-base-.105)/.79);
@@ -555,7 +571,7 @@ function smooth(time){
  }
  render(x);
  if(settling){
-  const y=Math.round(x*limit/7);
+  const y=Math.round(x*limit/LAST);
   if(y!==scrollY)window.scrollTo(0,y);
   if(x===goal)settling=false;
  }
@@ -574,20 +590,20 @@ function readScroll(){
  header.classList.toggle('dark',scrollY>limit+10);
  if(anim||settling){lastY=scrollY;return}
  if(Math.abs(scrollY-lastY)>=1)direction=Math.sign(scrollY-lastY);
- lastY=scrollY;goal=7*clamp(scrollY/limit);wake();
+ lastY=scrollY;goal=LAST*clamp(scrollY/limit);wake();
  clearTimeout(quiet);
  if(!down)quiet=setTimeout(settle,106)
 }
 function go(i,swap){
  menu(false);stopMotion();
- const dest=i>7?7:Math.max(0,i);
- if(i>7)$('details').open=true;
- const target=i>7?Math.max(limit,document.documentElement.scrollHeight-innerHeight):Math.round(dest*limit/7);
+ const dest=i>LAST?LAST:Math.max(0,i);
+ if(i>LAST)$('details').open=true;
+ const target=i>LAST?Math.max(limit,document.documentElement.scrollHeight-innerHeight):Math.round(dest*limit/LAST);
  const start=scrollY;
  const position=p=>{
   scrollTo(0,Math.round(start+(target-start)*p));
   lastY=scrollY;header.classList.toggle('dark',scrollY>limit+10);
-  goal=7*clamp((start+(target-start)*p)/limit);
+  goal=LAST*clamp((start+(target-start)*p)/limit);
   render(goal)
  };
  if(drawing)cancelAnimationFrame(drawing);drawing=0;velocity=0;
@@ -599,31 +615,31 @@ function go(i,swap){
   .call(()=>{swap?.();position(1)}).to(veil,{opacity:0,duration:.32,ease:'power2.out'})
  }else{
   const curve={p:0};
-  anim.to(curve,{p:1,duration:i>7 ? .67 : playing ? .68 : .9,ease:'sine.inOut',onUpdate(){position(curve.p)}})
+  anim.to(curve,{p:1,duration:i>LAST ? .67 : playing ? .68 : .9,ease:'sine.inOut',onUpdate(){position(curve.p)}})
  }
 }
 all('[data-go]').forEach(el=>el.onclick=e=>{
  e.preventDefault();
- if(el.matches('nav [data-go="4"]')){
+ if(el.matches('nav [data-go="'+WHAT+'"]')){
   example(0,0);
-  if(!reduce.matches&&!userPaused){playback(true);cue(holds[4]+850)}
+  if(!reduce.matches&&!userPaused){playback(true);cue(holds[WHAT]+850)}
  }
  go(+el.dataset.go)
 });
 $('.prev').onclick=()=>go(index-1);$('.next').onclick=()=>go(index+1);
 function nextReport(){
  if(mode===0&&item===0){
-  go(4,()=>example(0,1));return;
+  go(WHAT,()=>example(0,1));return;
  }
  if(mode!==2){
-  go(4,()=>example(2,0));return;
+  go(WHAT,()=>example(2,0));return;
  }
  if(item<2)example(2,item+1);
- else go(7);
+ else go(LAST);
 }
-$('.nextStep').onclick=()=>index===6?nextReport():go(index+1);
-$('.caseJump').onclick=()=>{example(0,market===1?1:0);go(4)};
-$('a[href="#brand"]').onclick=e=>{e.preventDefault();go(8)};
+$('.nextStep').onclick=()=>index===HOW?nextReport():go(index+1);
+$('.caseJump').onclick=()=>{example(0,market===1?1:0);go(WHAT)};
+$('a[href="#brand"]').onclick=e=>{e.preventDefault();go(LAST+1)};
 function takeOver(){if(anim||settling){stopMotion();readScroll()}}
 addEventListener('wheel',takeOver,{passive:true});
 for(const name of ['pointerdown','touchstart'])addEventListener(name,()=>{down=true;clearTimeout(quiet);takeOver()},{passive:true});
@@ -638,9 +654,9 @@ reduce.onchange=()=>{stopMotion();example(mode,item);readScroll()};
 // The film uses the same reversible timeline as manual scrolling.
 const player=$('.playback');
 let playing=false, timer=0, loopRanks=false, loopCases=false, userPaused=false, scrollIdle=0;
-const holds=[2950,3850,1950,2070,3100,3600,5950];
+const holds=[2950,3850,4200,1950,2070,3100,3600,5950];
 function readingTime(){
- return loopCases||mode===2&&item>0?7700:holds[6];
+ return loopCases||mode===2&&item>0?7700:holds[HOW];
 }
 const tour=[0,3,1,4,2,5];
 let rankStep=0;
@@ -655,24 +671,24 @@ function cue(delay){
  timer=setTimeout(advance,delay);
 }
 function playback(on,loop=false){
- loopRanks=on&&loop&&index!==6;
- loopCases=on&&loop&&index===6;
+ loopRanks=on&&loop&&index!==HOW;
+ loopCases=on&&loop&&index===HOW;
  playing=on;
- const label=playing?'자동 재생 일시정지':index===7?'처음부터 다시 재생':'자동 재생';
+ const label=playing?'자동 재생 일시정지':index===LAST?'처음부터 다시 재생':'자동 재생';
  player.title=label;
  player.setAttribute('aria-label',label);
  player.classList.toggle('running',on);
  clearTimeout(timer);
  if(on){
-  if(index===2||index===3)rankStep=tour.indexOf(topic);
-  cue(index===6?readingTime():holds[index]||300);
+  if(index===AI||index===YT)rankStep=tour.indexOf(topic);
+  cue(index===HOW?readingTime():holds[index]||300);
  }
 }
 function advance(){
  if(!playing||document.hidden)return;
  if(anim||down||settling){cue(90);return}
  if(index===1&&market===0){showMarket(1);cue(3450);return}
- if(index===2||index===3){
+ if(index===AI||index===YT){
   if(loopRanks||rankStep<tour.length-1){nextTopic();cue(holds[index]);return}
   rankStep=0;
  }
@@ -683,23 +699,23 @@ function advance(){
   else example(2,0);
   cue(7700);return;
  }
- if(index===6){
+ if(index===HOW){
   // Additional examples stay expanded, so all edits can be compared at once.
   if(mode===0&&item===0){example(0,1);cue(7400);return}
-  if(mode!==2){nextReport();cue(holds[4]+600);return}
+  if(mode!==2){nextReport();cue(holds[WHAT]+600);return}
   if(item<2){nextReport();cue(readingTime());return}
  }
- if(index===7){playback(false);return}
+ if(index===LAST){playback(false);return}
  const dest=index+1;
  go(dest);
- if(dest===7)playback(false);
+ if(dest===LAST)playback(false);
  else cue(holds[dest]+(reduce.matches?0:690));
 }
 function manual(){clearTimeout(scrollIdle);if(playing)playback(false)}
 function onGesture(){
  manual();
  scrollIdle=setTimeout(()=>{
-  if(!playing&&!anim&&!down&&!userPaused&&!reduce.matches&&index===6&&Math.abs(at-6)<.12&&!document.querySelector('dialog[open]')){
+  if(!playing&&!anim&&!down&&!userPaused&&!reduce.matches&&index===HOW&&Math.abs(at-HOW)<.12&&!document.querySelector('dialog[open]')){
    playback(true,true);cue(7700);
   }
  },1100);
@@ -707,7 +723,7 @@ function onGesture(){
 player.onclick=()=>{
  if(playing){userPaused=true;playback(false);return}
  userPaused=false;
- if(index===7){
+ if(index===LAST){
   engine=query=rankStep=0;showMarket(0);ranks(0);example(0,0);go(0);
   playback(true);cue(holds[0]+600);
  }else playback(true);
@@ -720,7 +736,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape')manual();
 },true);
 document.addEventListener('click',e=>{if(!player.contains(e.target))manual()},true);
-document.addEventListener('visibilitychange',()=>cue(index===6?readingTime():holds[index]));
+document.addEventListener('visibilitychange',()=>cue(index===HOW?readingTime():holds[index]));
 $('.query').addEventListener('click',()=>{
  if(!reduce.matches&&!userPaused){
   engine=query=rankStep=0;showMarket(0);ranks(0);example(0,0);playback(true);cue(holds[1]+850)
@@ -729,7 +745,7 @@ $('.query').addEventListener('click',()=>{
 
 addEventListener('pagehide',manual);
 reduce.addEventListener('change',manual);
-dimensions();measure();lastY=scrollY;goal=7*clamp(scrollY/limit);render(goal);
+dimensions();measure();lastY=scrollY;goal=LAST*clamp(scrollY/limit);render(goal);
 document.fonts.ready.then(measure);
 
 
@@ -742,20 +758,20 @@ function openSection(){
   stopMotion();
   if(drawing)cancelAnimationFrame(drawing);
   drawing=0;velocity=0;
-  const target=videoIndex>=0?6:4;
+  const target=videoIndex>=0?HOW:WHAT;
   example(key==='diagnosis'?0:2,Math.max(0,videoIndex));
-  scrollTo(0,Math.round(limit*target/7));
+  scrollTo(0,Math.round(limit*target/LAST));
   goal=target;render(target);measure();
   if(autoDemo&&!reduce.matches&&!userPaused)playback(true);
   return;
  }
  const route=key.match(/^(busan|gangnam)(-why|-how)?$/);
  if(route)example(0,route[1]==='gangnam'?1:0);
- const chapter=route?(route[2]==='-how'?6:route[2]==='-why'?5:4):key==='responses'?1:ids.indexOf(key);
+ const chapter=route?(route[2]==='-how'?HOW:route[2]==='-why'?WHY:WHAT):key==='responses'?1:ids.indexOf(key);
  if(chapter!==-1||key==='products'||key==='rank'||key==='audit'||key==='top'){
-  const n=chapter!==-1?chapter:key==='audit'?4:key==='top'?0:2;
+  const n=chapter!==-1?chapter:key==='audit'?WHAT:key==='top'?0:AI;
   stopMotion();
-  scrollTo(0,Math.round(limit*n/7));
+  scrollTo(0,Math.round(limit*n/LAST));
   goal=n;
   render(n);
  }else if(['brand','brand-story','studio','contact'].includes(key)){
