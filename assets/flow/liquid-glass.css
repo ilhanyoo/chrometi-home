@@ -1,0 +1,102 @@
+/* Liquid glass study for chrometi.com (proposal only) */
+:root{
+ --g-fill:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 46%,rgba(255,255,255,.08));
+ --g-fill-strong:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.08) 50%,rgba(255,255,255,.12));
+ --g-edge:rgba(255,255,255,.22);
+ --g-blur:blur(24px) saturate(185%) brightness(1.06);
+ --g-spec:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.08),inset 1px 0 0 rgba(255,255,255,.12),inset 0 0 22px rgba(255,255,255,.05);
+ --g-drop:0 18px 50px rgba(1,3,14,.55),0 2px 6px rgba(1,3,14,.35);
+ /* Type scale: one ratio per device class */
+ --t-display:clamp(64px,min(6.6vw,11svh),104px);
+ --t-h2:clamp(48px,min(5vw,8.4svh),76px);
+ --t-lead:clamp(17px,min(1.4vw,2.35svh),21px);
+ --t-body:clamp(14px,min(1.1vw,1.9svh),17px);
+ --t-label:clamp(13px,min(1vw,1.7svh),15px);
+}
+@media(max-width:820px) and (min-height:556px),(max-aspect-ratio:1/1){
+ :root{--t-display:clamp(38px,11.4vw,46px);--t-h2:clamp(30px,8.9vw,36px);--t-lead:clamp(15px,4.1vw,16.5px);--t-body:clamp(13.5px,3.6vw,15px);--t-label:13px}
+}
+@media(max-height:555px) and (min-aspect-ratio:13/10){
+ :root{--t-display:40px;--t-h2:30px;--t-lead:14px;--t-body:13px;--t-label:12px}
+}
+
+/* Colour that the glass can bend: two slow light pools behind every chapter */
+.light:before,.light:after{content:"";position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
+.light:before{width:46vmax;height:34vmax;left:-8vmax;top:24%;background:radial-gradient(closest-side,rgba(61,107,255,.55),transparent)}
+.light:after{width:40vmax;height:30vmax;right:-6vmax;top:4%;background:radial-gradient(closest-side,rgba(139,104,255,.42),rgba(247,165,28,.10) 70%,transparent)}
+
+/* Shared glass recipe */
+header,.query,.pane,.editor,.choices,.transport,.familyRow a,.phone,.pill:not(.white),.service-brief .direct a:first-child,.dataFlow b,.intro .platforms,dialog{
+ background:var(--g-fill) padding-box;
+ -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+ border:1px solid var(--g-edge);
+ box-shadow:var(--g-spec),var(--g-drop);
+}
+.pane,.editor{position:relative}
+.pane:after,.editor:after,.query:after,header:after,.transport:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(120% 70% at 18% -10%,rgba(255,255,255,.26),transparent 46%),radial-gradient(90% 60% at 100% 110%,rgba(160,190,255,.14),transparent 50%);mix-blend-mode:screen}
+
+/* Floating capsule navigation */
+header{top:14px;left:50%;transform:translateX(-50%);width:min(1180px,calc(100% - 32px));height:62px;padding:0 9px 0 26px;border-radius:999px;background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.04)) padding-box}
+header.dark{background:linear-gradient(150deg,rgba(30,36,56,.82),rgba(14,18,30,.86)) padding-box}
+header nav a{font-size:var(--t-label);color:rgba(240,244,255,.86)}
+header .pill.white{font-size:var(--t-label);padding:.72em 1.3em}
+.pill.white{background:linear-gradient(180deg,#fff,#e6ecff);color:#0a1020;border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 -2px 6px rgba(80,110,200,.18),inset 0 1px 0 #fff,0 10px 30px rgba(90,130,255,.28)}
+.pill:not(.white){color:#f4f7ff}
+
+/* Search capsule in the first chapter */
+.query{border-radius:999px;background:var(--g-fill-strong) padding-box}
+.query .submit{background:linear-gradient(180deg,#8fb0ff,#4d6dff);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 18px rgba(77,109,255,.45)}
+
+/* Panels and editor */
+.pane{border-radius:28px}
+.editor{border-radius:30px}
+.panel:before,.editor:before{opacity:.55}
+.choices{background:rgba(255,255,255,.07) padding-box;border-radius:999px}
+.choices button[aria-pressed=true]{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(225,233,255,.9));box-shadow:inset 0 1px 0 #fff,0 4px 14px rgba(0,0,20,.35)}
+
+/* Bottom transport as a matching capsule */
+.transport{left:50%;right:auto;transform:translateX(-50%);width:min(1180px,calc(100% - 32px));bottom:18px;height:58px;padding:0 9px;border-radius:999px}
+.transport>button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+#hamb{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22)}
+
+/* Phones, family cards, footer */
+.phone{background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.06)) padding-box;border-radius:2.3em}
+.familyRow a{border-radius:20px}
+footer .familyFoot{border-top-color:rgba(255,255,255,.12)}
+
+/* Type: same scale in every chapter */
+.front h1{font-size:var(--t-display);letter-spacing:-.045em;line-height:1.06}
+.front p{font-size:var(--t-lead);line-height:1.5}
+.words h2,.phases h2{font-size:var(--t-h2);letter-spacing:-.045em;line-height:1.1}
+.closing h2{font-size:calc(var(--t-h2)*1.15);letter-spacing:-.045em;line-height:1.14}
+.words p{font-size:var(--t-lead);line-height:1.55}
+.service-brief p{font-size:var(--t-body)}
+.site-name{font-size:calc(var(--t-lead)*1.3)}
+.travel-label,.sites-label,.words small,.phases small{font-size:var(--t-label)}
+.dest a,.siteLinks .pill,.travel .inboundLink{font-size:var(--t-body)}
+.dataFlow,.site small,.family>small,.familyRow em{font-size:var(--t-label)}
+.familyRow b{font-size:var(--t-body)}
+@media(max-width:820px) and (min-height:556px),(max-aspect-ratio:1/1){
+ header{top:10px;height:54px;width:calc(100% - 20px);padding:0 6px 0 18px}
+ header nav{border-radius:22px;margin-top:8px;background:linear-gradient(150deg,rgba(30,36,56,.92),rgba(14,18,30,.94));border:1px solid var(--g-edge)}
+ .transport{width:calc(100% - 20px);bottom:10px;height:52px;padding:0 6px}
+ .pane{border-radius:22px}.editor{border-radius:22px}
+ .words p{max-width:30em}
+}
+@media(prefers-reduced-transparency:reduce){
+ header,.query,.pane,.editor,.choices,.transport,.familyRow a,.phone,.pill:not(.white),dialog{-webkit-backdrop-filter:none;backdrop-filter:none;background:#161b2b}
+}
+
+.intro .platforms{border-radius:999px;padding:.55em 1.3em}
+@media(max-width:820px) and (min-height:556px),(max-aspect-ratio:1/1){
+ .intro .platforms{border-radius:22px;padding:.6em .9em}
+ .familyRow b{font-size:13px}.familyRow em{font-size:11.5px;white-space:nowrap}
+ .familyRow a{padding:.55em .7em;gap:.5em}
+}
+/* Win over chapter-specific sizes so every chapter uses the same scale */
+body .shot .front h1{font-size:var(--t-display)}
+body .shot .front p{font-size:var(--t-lead)}
+body .shot .words h2,body .shot .phases h2{font-size:var(--t-h2)}
+body .shot .words p,body .tables article p{font-size:var(--t-lead)}
+body .shot .closing h2{font-size:calc(var(--t-h2)*1.15)}
