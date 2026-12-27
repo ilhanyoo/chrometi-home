@@ -1059,7 +1059,7 @@ window.chrometiRanks = {
   },
   "pages26": {
     "id": 26,
-    "at": 1798369673781,
+    "at": 1798397471493,
     "issues": [
       {
         "code": "menu-language",
@@ -1096,7 +1096,7 @@ window.chrometiRanks = {
   },
   "pages20": {
     "id": 20,
-    "at": 1798369673783,
+    "at": 1798397471494,
     "issues": [
       {
         "code": "signature",
