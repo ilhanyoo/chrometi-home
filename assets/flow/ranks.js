@@ -7,9 +7,9 @@ window.chrometiRanks = {
       "강남역 화덕피자"
     ],
     "current": {
-      "at": 1798341331205,
+      "at": 1798427731342,
       "positions": [
-        7,
+        null,
         null,
         null
       ],
@@ -17,9 +17,9 @@ window.chrometiRanks = {
       "excerpt": "구독자님의 권면으로 만든 영상입니다!\n04:52 나폴리회관"
     },
     "previous": {
-      "at": 1798254931548,
+      "at": 1798341331205,
       "positions": [
-        6,
+        7,
         null,
         null
       ]
@@ -28,9 +28,9 @@ window.chrometiRanks = {
   },
   "ai": {
     "dates": [
-      "2026-12-26",
-      "2026-12-26",
-      "2026-12-26",
+      "2026-12-28",
+      "2026-12-28",
+      "2026-12-28",
       "2026-12-12",
       "2026-12-12"
     ],
@@ -40,11 +40,11 @@ window.chrometiRanks = {
         "name": "공기청정기",
         "local": false,
         "regulated": false,
-        "answers": 66,
+        "answers": 84,
         "counts": [
-          18,
-          18,
-          18,
+          24,
+          24,
+          24,
           6,
           6
         ],
@@ -64,14 +64,14 @@ window.chrometiRanks = {
           false
         ],
         "pct": [
-          85,
-          73,
-          62
+          86,
+          74,
+          63
         ],
         "rates": [
           [
-            78,
-            89,
+            79,
+            88,
             100,
             50,
             83
@@ -79,14 +79,14 @@ window.chrometiRanks = {
           [
             67,
             100,
-            56,
+            58,
             50,
             83
           ],
           [
-            39,
-            89,
-            83,
+            33,
+            88,
+            88,
             17,
             33
           ]
@@ -97,18 +97,18 @@ window.chrometiRanks = {
         "name": "선크림",
         "local": false,
         "regulated": false,
-        "answers": 66,
+        "answers": 84,
         "counts": [
-          18,
-          18,
-          18,
+          24,
+          24,
+          24,
           6,
           6
         ],
         "brands": [
           "라운드랩",
           "닥터지",
-          "에스트라"
+          "구달"
         ],
         "positions": [
           1,
@@ -121,31 +121,31 @@ window.chrometiRanks = {
           false
         ],
         "pct": [
-          58,
-          49,
-          27
+          61,
+          45,
+          25
         ],
         "rates": [
           [
-            56,
+            63,
             67,
-            72,
+            71,
             17,
             33
           ],
           [
-            44,
-            56,
-            61,
+            42,
+            54,
+            50,
             17,
             33
           ],
           [
-            28,
-            11,
-            61,
+            21,
             0,
-            0
+            58,
+            17,
+            17
           ]
         ]
       },
@@ -154,11 +154,11 @@ window.chrometiRanks = {
         "name": "커피 원두",
         "local": false,
         "regulated": false,
-        "answers": 66,
+        "answers": 84,
         "counts": [
-          18,
-          18,
-          18,
+          24,
+          24,
+          24,
           6,
           6
         ],
@@ -178,29 +178,29 @@ window.chrometiRanks = {
           false
         ],
         "pct": [
-          47,
-          53,
-          36
+          50,
+          57,
+          37
         ],
         "rates": [
           [
-            61,
+            63,
             83,
-            22,
+            25,
             0,
             17
           ],
           [
-            39,
+            46,
             83,
-            61,
+            63,
             17,
             17
           ],
           [
-            28,
+            25,
             83,
-            11,
+            13,
             17,
             17
           ]
@@ -211,18 +211,18 @@ window.chrometiRanks = {
         "name": "성형외과",
         "local": true,
         "regulated": true,
-        "answers": 198,
+        "answers": 252,
         "counts": [
-          54,
-          54,
-          54,
+          72,
+          72,
+          72,
           18,
           18
         ],
         "brands": [
           "디엠성형외과의원",
           "코원성형외과",
-          "나나성형외과"
+          "압구정서울성형외과"
         ],
         "positions": [
           1,
@@ -235,7 +235,7 @@ window.chrometiRanks = {
           true
         ],
         "pct": [
-          5,
+          6,
           5,
           5
         ],
@@ -255,11 +255,11 @@ window.chrometiRanks = {
             11
           ],
           [
-            9,
-            4,
-            2,
-            6,
-            6
+            8,
+            0,
+            10,
+            0,
+            0
           ]
         ]
       },
@@ -268,18 +268,18 @@ window.chrometiRanks = {
         "name": "변호사",
         "local": true,
         "regulated": true,
-        "answers": 198,
+        "answers": 252,
         "counts": [
-          54,
-          54,
-          54,
+          72,
+          72,
+          72,
           18,
           18
         ],
         "brands": [
           "법무법인 대륜",
           "나우리 법률사무소",
-          "대한법률구조공단"
+          "법무법인 신세계로"
         ],
         "positions": [
           1,
@@ -292,29 +292,29 @@ window.chrometiRanks = {
           true
         ],
         "pct": [
-          9,
+          10,
           6,
           6
         ],
         "rates": [
           [
             0,
-            6,
-            22,
+            7,
+            25,
             0,
             17
           ],
           [
-            9,
+            10,
             0,
             11,
             0,
             6
           ],
           [
-            9,
-            4,
-            9,
+            3,
+            15,
+            3,
             0,
             0
           ]
@@ -325,18 +325,18 @@ window.chrometiRanks = {
         "name": "영어유치원",
         "local": true,
         "regulated": false,
-        "answers": 109,
+        "answers": 139,
         "counts": [
-          30,
-          30,
-          30,
+          40,
+          40,
+          40,
           9,
           10
         ],
         "brands": [
-          "프랜시스파커",
           "폴리어학원 청주캠퍼스",
-          "폴리어학원"
+          "폴리어학원",
+          "폴리어학원 송도캠퍼스"
         ],
         "positions": [
           1,
@@ -349,38 +349,38 @@ window.chrometiRanks = {
           true
         ],
         "pct": [
-          13,
+          11,
           9,
           7
         ],
         "rates": [
           [
-            0,
-            33,
-            7,
-            11,
-            10
-          ],
-          [
+            13,
             10,
-            7,
-            17,
+            15,
             0,
             0
           ],
           [
             3,
-            13,
-            3,
+            18,
+            5,
             0,
             20
+          ],
+          [
+            5,
+            13,
+            5,
+            0,
+            10
           ]
         ]
       }
     ]
   },
   "video": {
-    "measured": "2026-12-27 12:15",
+    "measured": "2026-12-28 12:15",
     "categories": [
       {
         "name": "공기청정기",
@@ -462,31 +462,25 @@ window.chrometiRanks = {
         "options": [
           [
             [
-              "ceS3gQ6IqjM",
-              "2026 선크림 판도변화 총정리, 20년차 BM이 성분부터 제형까지 비교분석 후 고른 선크림 추천 Top 9종",
-              "수리얼 SUREAL",
-              "14:56"
+              "TLtey5yHCM8",
+              "(광고❌) 의사가 직접 써보고 고른 피부 좋아지는 선크림 5가지❗ │ 선크림추천, 자외선차단제, 광노화, 피부관리, 스킨케어",
+              "숏닥터 Short Doctor",
+              "9:10"
             ],
             [
-              "BtHmub08FZY",
-              "[SUB]요청폭주🔥2026 톤업 선크림 왕중왕전🥇21개 장단점비교 정리 (광고X) Highly Requested 🔥 2026 Tone-Up",
-              "소살 Sora Salon",
-              "19:21"
+              "0B18b5qx1ac",
+              "선크림 100개 넘게 써보고 만든 선크림 티어리스트",
+              "스완SWAN_현실남자관리",
+              "17:34"
             ],
             [
-              "bDX4hpxXlYc",
-              "[SUB] 2026 선크림 왕중왕전🔥 결국 1등은 이겁니다! (22개 비교) 2026 Sunscreen Showdown🔥 The Ultima",
-              "소살 Sora Salon",
-              "17:16"
+              "zn4Bi85u1l4",
+              "트러블/여드름 피부도 안심하고 쓰는 '선크림' 그냥 이걸로 바르세요",
+              "피부결",
+              "8:20"
             ]
           ],
           [
-            [
-              "MoLjUnnhI6M",
-              "\"선크림 100개 직접 써보고 골랐습니다\" | 2026 남자 선크림 총정리 ✅",
-              "스완SWAN_현실남자관리",
-              "8:26"
-            ],
             [
               "obj7xGT6GvM",
               "[SUB] 만원대부터 48만원까지.. ☀️선크림 200만원치☀️ 내돈내산 리뷰⎪2026 선크림 종결판",
@@ -494,10 +488,16 @@ window.chrometiRanks = {
               "19:43"
             ],
             [
-              "0B18b5qx1ac",
-              "선크림 100개 넘게 써보고 만든 선크림 티어리스트",
-              "스완SWAN_현실남자관리",
-              "17:34"
+              "bDX4hpxXlYc",
+              "[SUB] 2026 선크림 왕중왕전🔥 결국 1등은 이겁니다! (22개 비교) 2026 Sunscreen Showdown🔥 The Ultima",
+              "소살 Sora Salon",
+              "17:16"
+            ],
+            [
+              "9eKeRX-gmO8",
+              "(광고 ❌) 의사가 직접 써보고 고른 피부 좋아지는 선크림 5가지! \"올리브영에서 보이면 무조건 사세요\" | 내돈내산 선크림 리뷰",
+              "닥터블랑 김현준",
+              "20:17"
             ]
           ],
           [
@@ -508,16 +508,16 @@ window.chrometiRanks = {
               "8:26"
             ],
             [
-              "BtHmub08FZY",
-              "[SUB]요청폭주🔥2026 톤업 선크림 왕중왕전🥇21개 장단점비교 정리 (광고X) Highly Requested 🔥 2026 Tone-Up",
-              "소살 Sora Salon",
-              "19:21"
+              "0B18b5qx1ac",
+              "선크림 100개 넘게 써보고 만든 선크림 티어리스트",
+              "스완SWAN_현실남자관리",
+              "17:34"
             ],
             [
-              "rhQrmiA_t-Q",
-              "브랜드 관계자 시청금지🚫 올영 선크림 13종 UV 테스트🔥 자차 안 되는 유명 제품 걸러드림;; (지성, 여드름, 민감성,유기자차,무기자차,",
-              "조말랭Jomalraeng",
-              "25:39"
+              "bDX4hpxXlYc",
+              "[SUB] 2026 선크림 왕중왕전🔥 결국 1등은 이겁니다! (22개 비교) 2026 Sunscreen Showdown🔥 The Ultima",
+              "소살 Sora Salon",
+              "17:16"
             ]
           ]
         ]
@@ -538,15 +538,15 @@ window.chrometiRanks = {
               "16:54"
             ],
             [
-              "L-aLFzSdq0o",
-              "커피원두에 1억넘게 쓴 바리스타가 30개 원두 싹 다 마셔보고 분석했습니다. 실패없는 TOP3 홈카페 원두 추천은?(마켓컬리)",
-              "커피는 오로지 맛 | 핸드드립 도하커피",
-              "26:02"
+              "rGZ9t56xM5M",
+              "'커피 초보자들' 을 위한 '원두추천' 5가지",
+              "그냥 원두 커피",
+              "13:23"
             ],
             [
               "yz1v8dcQT8A",
               "마켓컬리 산미 없는 고소한 원두 TOP 5 (1위는 무조건 사세요!)",
-              "람쥐의 홈카페 및 커피하는 람쥐",
+              "람쥐의 커피 이야기",
               "20:48"
             ]
           ],
@@ -848,24 +848,24 @@ window.chrometiRanks = {
         "country": "미국",
         "term": "Gangnam restaurants",
         "rank": 1,
-        "week": "2026-12-21",
-        "common": null,
-        "review": true
+        "week": "2026-12-28",
+        "common": 2,
+        "review": false
       },
       {
         "country": "필리핀",
         "term": "Gangnam restaurants",
         "rank": 2,
-        "week": "2026-12-21",
-        "common": 1,
+        "week": null,
+        "common": null,
         "review": false
       },
       {
         "country": "대만",
         "term": "首爾江南美食",
         "rank": 3,
-        "week": "2026-12-21",
-        "common": 2,
+        "week": null,
+        "common": null,
         "review": false
       }
     ]
@@ -881,7 +881,7 @@ window.chrometiRanks = {
         "country": "대만",
         "term": "明洞美食",
         "rank": 1,
-        "week": "2026-12-21",
+        "week": "2026-12-28",
         "common": 2,
         "review": false
       },
@@ -889,16 +889,16 @@ window.chrometiRanks = {
         "country": "홍콩",
         "term": "明洞美食",
         "rank": 2,
-        "week": "2026-12-21",
-        "common": 2,
-        "review": false
+        "week": "2026-12-28",
+        "common": null,
+        "review": true
       },
       {
         "country": "일본",
         "term": "明洞 グルメ",
         "rank": 3,
-        "week": null,
-        "common": null,
+        "week": "2026-12-28",
+        "common": 2,
         "review": false
       }
     ]
@@ -930,8 +930,8 @@ window.chrometiRanks = {
         "country": "일본",
         "term": "聖水 グルメ",
         "rank": 3,
-        "week": "2026-12-21",
-        "common": 2,
+        "week": null,
+        "common": null,
         "review": false
       }
     ]
@@ -955,16 +955,16 @@ window.chrometiRanks = {
         "country": "싱가포르",
         "term": "plastic surgery korea",
         "rank": 2,
-        "week": null,
-        "common": null,
+        "week": "2026-12-28",
+        "common": 2,
         "review": false
       },
       {
         "country": "태국",
         "term": "ศัลยกรรมเกาหลี",
         "rank": 3,
-        "week": "2026-12-21",
-        "common": 2,
+        "week": "2026-12-28",
+        "common": 1,
         "review": false
       }
     ]
@@ -1019,11 +1019,27 @@ window.chrometiRanks = {
         ]
       }
     },
-    "pending": false
+    "pending": true
   },
   "dining20": {
     "id": 20,
     "current": {
+      "week": "2026-12-28",
+      "term": "Gangnam restaurants",
+      "lists": [
+        [
+          "정식당",
+          "삼원가든 본점",
+          "농민백암순대 본점"
+        ],
+        [
+          "삼원가든 본점",
+          "영천영화 청담점",
+          "땀땀 본점"
+        ]
+      ]
+    },
+    "previous": {
       "week": "2026-12-21",
       "term": "Gangnam restaurants",
       "lists": [
@@ -1039,27 +1055,11 @@ window.chrometiRanks = {
         ]
       ]
     },
-    "previous": {
-      "week": "2026-12-14",
-      "term": "Gangnam restaurants",
-      "lists": [
-        [
-          "정식당",
-          "밍글스",
-          "삼원가든 본점"
-        ],
-        [
-          "숙성도 강남점",
-          "땀땀",
-          "영천영화"
-        ]
-      ]
-    },
     "pending": false
   },
   "pages26": {
     "id": 26,
-    "at": 1798397471493,
+    "at": 1798462816865,
     "issues": [
       {
         "code": "menu-language",
@@ -1096,7 +1096,7 @@ window.chrometiRanks = {
   },
   "pages20": {
     "id": 20,
-    "at": 1798397471494,
+    "at": 1798462816867,
     "issues": [
       {
         "code": "signature",
