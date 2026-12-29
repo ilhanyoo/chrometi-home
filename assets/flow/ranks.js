@@ -1059,7 +1059,7 @@ window.chrometiRanks = {
   },
   "pages26": {
     "id": 26,
-    "at": 1798547242266,
+    "at": 1798578672308,
     "issues": [
       {
         "code": "menu-language",
@@ -1096,18 +1096,8 @@ window.chrometiRanks = {
   },
   "pages20": {
     "id": 20,
-    "at": 1798547242268,
+    "at": 1798578672309,
     "issues": [
-      {
-        "code": "signature",
-        "label": "영문 음식 소개",
-        "problem": "음식 소개에 대표 메뉴인 갈비가 빠져 있습니다.",
-        "why": "한국관광공사는 양념갈비를 소개하지만 영문 Our Cuisine에서는 삼겹살을 강조해 갈비를 찾는 여행자가 놓치기 쉽습니다.",
-        "action": "Our Cuisine에 지역과 대표 메뉴 표시",
-        "before": "We offer traditional Korean dishes made with fresh ingredients.",
-        "copy": "Try yangnyeom galbi (marinated beef ribs) at Samwon Garden in Gangnam, Seoul.",
-        "lang": "en"
-      },
       {
         "code": "alt",
         "label": "음식 사진 설명",
@@ -1120,7 +1110,8 @@ window.chrometiRanks = {
       }
     ],
     "pending": [
-      "본사 안내"
+      "본사 안내",
+      "한국관광공사 메뉴"
     ]
   }
 }
