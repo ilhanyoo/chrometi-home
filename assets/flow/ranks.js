@@ -7,7 +7,7 @@ window.chrometiRanks = {
       "강남역 화덕피자"
     ],
     "current": {
-      "at": 1798514132021,
+      "at": 1798600531639,
       "positions": [
         null,
         null,
@@ -17,7 +17,7 @@ window.chrometiRanks = {
       "excerpt": "구독자님의 권면으로 만든 영상입니다!\n04:52 나폴리회관"
     },
     "previous": {
-      "at": 1798427731342,
+      "at": 1798514132021,
       "positions": [
         null,
         null,
@@ -380,7 +380,7 @@ window.chrometiRanks = {
     ]
   },
   "video": {
-    "measured": "2026-12-29 12:15",
+    "measured": "2026-12-30 12:15",
     "categories": [
       {
         "name": "공기청정기",
@@ -704,30 +704,30 @@ window.chrometiRanks = {
               "7:00"
             ],
             [
-              "MOSwztJgFT4",
-              "청주변호사/변호사와 상담할 때 준비할 것",
-              "청주 변호사/ 민경철 변호사/043-241-1111",
-              "6:39"
+              "bV9pTM2xg4M",
+              "변호사는 변호사가 잘 압니다｜변호사 선임방법｜청주 이혼형사전문 김혜진 변호사",
+              "청주 김변의 톡톡톡",
+              "4:21"
             ]
           ],
           [
             [
-              "GSiKQZTw96w",
-              "이재명 재판받아라, 울산 시장서 개망신?!",
-              "배승희 변호사",
-              "1:09"
+              "jHpQhbR6uKk",
+              "민사소송절차 완벽정리! 소송 빠르게 처리하는 방법? 울산변호사 쉽게 설명",
+              "김성돈 변호사",
+              "11:05"
             ],
             [
-              "DdhsRWTZKKk",
-              "울산변호사는 어디에 살까? 현직 변호사 인터뷰",
-              "부동산 리뷰하는 맥스",
-              "13:58"
+              "7_TK-z6m7z4",
+              "변호사가 요약해 주는 주택법 개정안 핵심 4가지 (지역주택조합 편)",
+              "울산 부동산 전문 변호사 이강진",
+              "18:20"
             ],
             [
-              "OcisHWxvRL4",
-              "법무법인 PK인 이유_부산울산경남 특화 법률전문가",
-              "법무법인 PK - 변준석 박지연 변호사",
-              "5:11"
+              "I2NQ-2wkNy4",
+              "변호사 상담 잘 받는 법 ㅣ 변호사비용, 상담료, 수임료 아끼고 싶으면? 필수시청",
+              "김성돈 변호사",
+              "6:23"
             ]
           ]
         ]
@@ -1059,7 +1059,7 @@ window.chrometiRanks = {
   },
   "pages26": {
     "id": 26,
-    "at": 1798578672308,
+    "at": 1798631408754,
     "issues": [
       {
         "code": "menu-language",
@@ -1096,8 +1096,18 @@ window.chrometiRanks = {
   },
   "pages20": {
     "id": 20,
-    "at": 1798578672309,
+    "at": 1798631408755,
     "issues": [
+      {
+        "code": "signature",
+        "label": "영문 음식 소개",
+        "problem": "음식 소개에 대표 메뉴인 갈비가 빠져 있습니다.",
+        "why": "한국관광공사는 양념갈비를 소개하지만 영문 Our Cuisine에서는 삼겹살을 강조해 갈비를 찾는 여행자가 놓치기 쉽습니다.",
+        "action": "Our Cuisine에 지역과 대표 메뉴 표시",
+        "before": "We offer traditional Korean dishes made with fresh ingredients.",
+        "copy": "Try yangnyeom galbi (marinated beef ribs) at Samwon Garden in Gangnam, Seoul.",
+        "lang": "en"
+      },
       {
         "code": "alt",
         "label": "음식 사진 설명",
@@ -1110,8 +1120,7 @@ window.chrometiRanks = {
       }
     ],
     "pending": [
-      "본사 안내",
-      "한국관광공사 메뉴"
+      "본사 안내"
     ]
   }
 }
