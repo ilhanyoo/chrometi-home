@@ -85,7 +85,8 @@ dialog h3{margin-top:22px}dialog textarea{background:var(--soft);font-size:14px;
 #switch,#views{overflow-x:auto;gap:21px;scrollbar-width:thin;white-space:nowrap;min-width:0}
 #switch{padding-bottom:0;margin-bottom:16px}#switch i{margin-right:7px}
 #switch button{max-width:205px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
-#views button,#switch button{min-height:42px}
+#views button,#switch button{min-height:42px;flex:none}
+@media(max-width:680px){#views{gap:18px 14px;flex-wrap:wrap;row-gap:0;padding-top:4px}#views button{padding-block:7px;min-height:39px}}
 #switch button:focus-visible,#views button:focus-visible{outline-offset:-3px}
 #detail .block:first-of-type{padding-top:16px;margin-top:16px}
 #detail .block:first-of-type .stat:first-child strong{color:#106e61}
@@ -122,3 +123,6 @@ dialog h3{margin-top:22px}dialog textarea{background:var(--soft);font-size:14px;
 #matrix th[scope=row] button{min-width:118px}
 #matrix tr>:not(:first-child,:last-child){padding-inline:12px}
 @media(max-width:680px){#matrix th[scope=row] button{min-width:105px;font-size:13px}#matrix th:first-child{padding-right:8px}}
+#matrix.uniques td:nth-child(2){font-weight:740;font-size:17px;color:#086553;font-variant-numeric:tabular-nums}
+#share h3+small{display:block;margin:4px 0 8px;font-size:12px}
+#matrix.uniques th:first-child{min-width:132px}

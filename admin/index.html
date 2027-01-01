@@ -8,8 +8,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://chrometi-portfolio.ilhanyoo.workers.dev; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>사이트 통계 · CHROMETI</title>
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="./desk.css?v=270101d">
-<script type="module" src="./desk.js?v=270101d"></script>
+<link rel="stylesheet" href="./desk.css?v=270101u">
+<script type="module" src="./desk.js?v=270101u"></script>
 </head>
 <body>
 <noscript>관리자 로그인을 위해 자바스크립트를 켜 주세요.</noscript>
@@ -48,11 +48,11 @@
  <p id="alert" role="alert"></p>
  <section id="operations" hidden><p id="ops-status" role="status"></p><div id="resources"></div></section>
  <section id="report" hidden>
-  <div class="sheet overview"><div id="numbers" class="line"></div><div class="plot"><div class="trace"><div class="line"><h2>트래픽 추이</h2><select id="series" aria-label="차트 지표"><option value="pages">브라우저 열람</option><option value="entry">직접·외부 진입</option><option value="people">GA4 전체 사용자</option><option value="zone">Cloudflare 요청</option><option value="zoneViews">Cloudflare 페이지뷰</option><option value="active">GA4 활성 사용자</option><option value="web">Google 검색 노출</option><option value="clicks">Google 검색 클릭</option><option value="browser">브라우저 요청</option><option value="search">검색 봇 요청</option><option value="ai">AI 봇 요청</option></select></div><div id="chart"></div><div id="hover" aria-live="polite"></div></div>
+  <div class="sheet overview"><div id="numbers" class="line"></div><div class="plot"><div class="trace"><div class="line"><h2>트래픽 추이</h2><select id="series" aria-label="차트 지표"><option value="pages">브라우저 열람</option><option value="unique">추정 순방문자</option><option value="entry">직접·외부 진입</option><option value="people">GA4 전체 사용자</option><option value="zone">Cloudflare 요청</option><option value="zoneViews">Cloudflare 페이지뷰</option><option value="active">GA4 활성 사용자</option><option value="web">Google 검색 노출</option><option value="clicks">Google 검색 클릭</option><option value="browser">브라우저 요청</option><option value="search">검색 봇 요청</option><option value="ai">AI 봇 요청</option></select></div><div id="chart"></div><div id="hover" aria-live="polite"></div></div>
   <div id="share"></div></div></div>
   <section class="sheet comparison">
    <div class="line title"><h2>사이트 비교</h2><button id="export">CSV 저장</button></div>
-   <nav aria-label="비교 항목" id="views"><button data-view="traffic" aria-pressed="true">트래픽</button><button data-view="visitors">방문자 분석</button><button data-view="cloud">Cloudflare</button><button data-view="ga">GA4</button><button data-view="web">Google 검색</button><button data-view="search">검색과 인용</button><button data-view="goals">회원과 전환</button></nav>
+   <nav aria-label="비교 항목" id="views"><button data-view="unique" aria-pressed="true">순방문자</button><button data-view="traffic">트래픽</button><button data-view="visitors">방문자 분석</button><button data-view="cloud">Cloudflare</button><button data-view="ga">GA4</button><button data-view="web">Google 검색</button><button data-view="search">검색과 인용</button><button data-view="goals">회원과 전환</button></nav>
    <div class="scroll" tabindex="0" id="matrix"></div>
    <p id="legend"></p>
   </section>
@@ -60,6 +60,7 @@
   <details class="sheet manual"><summary>집계 기준과 자료 출처</summary>
   <p>오늘은 한국 시간 자정부터입니다. 7일과 28일은 오늘을 포함합니다. 집계 전 기간과 미연동 항목은 대시로 표시합니다. 사이트별 합계에는 중복 이용자가 포함될 수 있습니다.</p>
   <p>Cloudflare 영역 통계는 UTC 기준으로 하위 도메인, 정적 파일, 봇과 차단된 요청 등을 포함할 수 있습니다. 고유 IP 추정치는 일별로만 제공하며 합치지 않습니다. GA4 보고서는 공개 호스트를 기준으로 하고 최근 30분은 속성 전체입니다. 일반 검색은 미국 태평양 시간 이틀 전까지 확정 자료를 요청합니다. 데이터가 늦으면 마지막 반환일을 확인하세요.</p>
+  <p>추정 순방문자는 본사이트에서 2초간 페이지가 보이거나 그 전에 터치·클릭·키 입력·휠 동작을 확인한 방문을 셉니다. 서버가 IP와 운영체제·브라우저 종류를 잠시 사용하며 원본 IP·방문자별 식별값을 통계에 저장하지 않습니다. 추적 거부 신호, 통계 거부 설정, 확인된 봇, 자동화·테스트, 민감 경로를 제외합니다.</p>
   <p>기본 네 사이트는 서버에서 일반 브라우저로 분류한 정상 HTML 열람을 셉니다. 새로고침도 포함합니다. 검색 봇, AI 봇, 테스트와 배포 요청은 별도로 분류합니다. 봇 구분은 추정치입니다. 추가 사이트는 설치한 스크립트에서 전송된 열람만 셉니다.</p>
   <p>GA4 활성 사용자와 세션은 동의 기반 통계입니다. Google 검색 실적은 Search Console의 확정 보고서를 사용합니다. 일반 검색과 생성형 AI 노출은 집계 범위가 달라 합산하지 않습니다. Bing은 가져온 보고서 기준입니다.</p>
   <p>자사 인용은 주간 질문에 링크로 답변한 AI 중 자사 도메인을 인용한 답변입니다. AI 유입은 알려진 출처 또는 허용한 캠페인 표시가 있는 동의 방문입니다. 30분 안에 사이트별 목표를 달성한 방문은 한 번만 전환으로 셉니다. 지도와 구매처 클릭은 실제 예약이나 구매를 뜻하지 않습니다.</p>
