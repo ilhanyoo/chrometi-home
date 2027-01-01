@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://chrometi-portfolio.ilhanyoo.workers.dev; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>사이트 통계 · CHROMETI</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="./desk.css">
+<script type="module" src="./desk.js"></script>
+</head>
+<body>
+<noscript>관리자 로그인을 위해 자바스크립트를 켜 주세요.</noscript>
+<main id="auth" hidden>
+ <div class="welcome">
+  <img src="../assets/chrometi-logo-on-dark.svg" width="184" height="43" alt="CHROMETI">
+  <div class="intro"><h1>사이트 통계</h1><p>사이트별 트래픽과 검색 노출,<br>AI 인용부터 전환까지 한곳에서 확인하세요.</p></div>
+  <svg viewBox="0 0 560 245" aria-hidden="true" preserveAspectRatio="none" class="rivers">
+    <g fill="none" stroke-width="2.2">
+    <path stroke="#8da7ff" d="M-5 203C107 203 93 80 207 80S368 214 566 26"/>
+    <path stroke="#38c5bd" d="M-5 141C110 141 130 186 218 176S344 23 566 133"/>
+    <path stroke="#ffad71" d="M-5 174C92 170 145 124 228 124S362 203 566 91"/>
+    <path stroke="#cc99ff" d="M-5 78C109 78 127 204 222 204S396 104 566 186"/>
+    </g>
+    <g stroke="#131e37" stroke-width="3"><circle cx="207" cy="80" r="6" fill="#8da7ff"/><circle cx="218" cy="176" r="6" fill="#38c5bd"/><circle cx="228" cy="124" r="6" fill="#ffad71"/><circle cx="222" cy="204" r="6" fill="#cc99ff"/></g>
+  </svg>
+ </div>
+ <div class="entry">
+  <form id="login" method="post">
+   <h2>관리자 로그인</h2>
+   <label for="id">아이디</label><input id="id" name="username" autocomplete="username" spellcheck="false" autocapitalize="none" maxlength="60" required>
+   <label for="password">비밀번호</label><input id="password" type="password" name="password" autocomplete="current-password" maxlength="256" required>
+   <button class="solid" id="submit">로그인</button>
+   <p role="alert" id="notice"></p>
+   <small>보안을 위해 새로고침하거나 4시간이 지나면 다시 로그인해야 합니다.</small>
+  </form>
+ </div>
+</main>
+<div id="app" hidden>
+ <header><div class="frame line"><img src="../assets/chrometi-logo-on-dark.svg" width="145" height="34" alt="CHROMETI"><span>통합 관리자</span><button id="logout">로그아웃</button></div></header>
+ <main class="frame desk">
+ <div class="top line"><div><h1>사이트 통계</h1><p id="stamp" role="status">통계를 불러오고 있습니다.</p></div>
+ <div class="line filters"><div class="period" role="group" aria-label="조회 기간"><button data-days="1" aria-pressed="true">오늘</button><button data-days="7" aria-pressed="false">7일</button><button data-days="28" aria-pressed="false">28일</button></div>
+ <button id="refresh">새로고침</button><button id="manage" class="solid">사이트 관리</button></div></div>
+ <p id="alert" role="alert"></p>
+ <section id="report" hidden>
+  <div class="sheet overview"><div id="numbers" class="line"></div><div class="plot"><div class="trace"><div class="line"><h2>트래픽 추이</h2><select id="series" aria-label="차트 지표"><option value="pages">브라우저 열람</option><option value="browser">브라우저 요청</option><option value="search">검색 봇 요청</option><option value="ai">AI 봇 요청</option></select></div><div id="chart"></div><div id="hover" aria-live="polite"></div></div>
+  <div id="share"></div></div></div>
+  <section class="sheet comparison">
+   <div class="line title"><h2>사이트 비교</h2><button id="export">CSV 저장</button></div>
+   <nav aria-label="비교 항목" id="views"><button data-view="traffic" aria-pressed="true">트래픽</button><button data-view="search">검색과 인용</button><button data-view="goals">회원과 전환</button></nav>
+   <div class="scroll" tabindex="0" id="matrix"></div>
+   <p id="legend"></p>
+  </section>
+  <section class="sheet detail" id="focus"><div class="line title"><h2>사이트 상세</h2><select id="pick" aria-label="사이트 선택"></select></div><div id="detail"></div></section>
+  <details class="sheet manual"><summary>집계 기준과 자료 출처</summary>
+  <p>오늘은 한국 시간 자정부터입니다. 7일과 28일은 오늘을 포함합니다. 집계 전 기간과 미연동 항목은 대시로 표시합니다. 사이트별 합계에는 중복 이용자가 포함될 수 있습니다.</p>
+  <p>기본 네 사이트는 서버에서 일반 브라우저로 분류한 정상 HTML 열람을 셉니다. 새로고침도 포함합니다. 검색 봇, AI 봇, 테스트와 배포 요청은 별도로 분류합니다. 봇 구분은 추정치입니다. 추가 사이트는 설치한 스크립트에서 전송된 열람만 셉니다.</p>
+  <p>GA4 활성 사용자와 세션은 동의 기반 통계입니다. Google 검색 실적은 Search Console의 확정 보고서를 사용합니다. 일반 검색과 생성형 AI 노출은 집계 범위가 달라 합산하지 않습니다. Bing은 가져온 보고서 기준입니다.</p>
+  <p>자사 인용은 주간 질문에 링크로 답변한 AI 중 자사 도메인을 인용한 답변입니다. AI 유입은 알려진 출처 또는 허용한 캠페인 표시가 있는 동의 방문입니다. 30분 안에 사이트별 목표를 달성한 방문은 한 번만 전환으로 셉니다. 지도와 구매처 클릭은 실제 예약이나 구매를 뜻하지 않습니다.</p>
+  <p>회원은 현재 사용 가능한 일반 계정입니다. 신규 가입도 현재 사용 가능한 계정 기준입니다. 진단은 생성일 기준 완료 건수입니다. 결제는 환불되지 않은 결제 건수입니다. 관리자나 내부 테스트에서 실행한 진단도 포함될 수 있습니다.</p></details>
+ </section></main>
+</div>
+<dialog id="sites" aria-labelledby="modal-title">
+ <div class="line title"><h2 id="modal-title">사이트 관리</h2><button id="close">닫기</button></div>
+ <p>기본 네 사이트는 서버로 연결되어 있습니다. 추가 사이트는 소유한 공개 페이지에 집계 코드를 설치하면 열람과 유입 분류를 확인할 수 있습니다.</p>
+ <form id="register" method="post"><label>사이트 이름<input id="new-name" placeholder="사이트 이름" maxlength="40" required></label><label>도메인<input id="new-host" placeholder="example.com" maxlength="180" autocomplete="off" required></label><button class="solid">등록</button></form>
+ <p id="site-note" role="status"></p>
+ <div id="added"></div>
+ <h3>추가 사이트용 집계 코드</h3>
+ <p>등록한 주소와 정확히 같은 호스트의 공개 페이지에 아래 코드를 한 번만 넣으세요. 사이트의 동의 설정에 맞춰 로드하세요. 관리자와 결제 페이지는 제외하세요.</p>
+ <textarea readonly id="snippet" aria-label="추가 사이트 집계 코드" rows="3"></textarea><button id="copy">코드 복사</button>
+</dialog>
+</body></html>
