@@ -117,3 +117,5 @@ dialog h3{margin-top:22px}dialog textarea{background:var(--soft);font-size:14px;
 @media(min-width:791px) and (max-width:1090px){#numbers{display:grid;grid-template-columns:repeat(3,1fr);row-gap:18px}#numbers>div:nth-child(4){border-left:0}}
 @media(max-width:790px){#numbers>div:last-child{grid-column:auto;display:block;padding:15px 13px}#numbers>div:last-child strong{font-size:23px}#numbers small{overflow-wrap:anywhere}#numbers span{font-size:13px}}
 @media(max-width:380px){#numbers strong{font-size:21px}.modes label{margin-left:0}#numbers>div:last-child small{display:block}}
+.block .notice{background:#f0f6fc;color:#244968;border-left:3px solid #487ca9;padding:12px 14px;margin:12px 0;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.block h4{margin:24px 0 8px;font-size:16px;letter-spacing:-.02em}
