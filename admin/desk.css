@@ -78,3 +78,42 @@ dialog h3{margin-top:22px}dialog textarea{background:var(--soft);font-size:14px;
 .plot,.manual{padding:17px 15px}.title{padding:17px 15px 13px}nav{padding:0 15px;gap:18px}nav button{font-size:14px}.sheet{margin-bottom:14px;border-radius:12px}h2{font-size:18px}th:first-child{padding-left:15px;box-shadow:2px 0 0 #edf0f6}th button{font-size:13px;max-width:107px}td,th{font-size:14px;padding:11px}#detail{padding:0 15px 20px}#legend{padding:13px 15px}#hover{font-size:12px;gap:4px 9px}dialog{padding:18px}dialog form{display:flex;flex-direction:column;align-items:stretch}#numbers small{font-size:12px}#numbers>div{padding-inline:13px}.title select{max-width:56%}.stats{grid-template-columns:1fr 1fr}
 }
 @media(max-width:370px){.filters button{padding-inline:7px}.period button{padding-inline:8px}.rivers{height:48px}.line.filters{gap:4px}#numbers>div{padding-inline:11px}#numbers>div:last-child{padding:7px 11px}nav{gap:14px}}
+.modes{align-items:center;padding:0;gap:22px;margin-bottom:18px}
+.modes button{font-size:16px;white-space:nowrap}
+.modes label{font-size:13px;display:flex;align-items:center;gap:6px;margin-left:auto;color:var(--muted);padding-bottom:8px}
+.modes input{min-height:0;width:16px;height:16px;accent-color:var(--blue)}
+#switch,#views{overflow-x:auto;gap:21px;scrollbar-width:thin;white-space:nowrap;min-width:0}
+#switch{padding-bottom:0;margin-bottom:16px}#switch i{margin-right:7px}
+#switch button{max-width:205px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+#views button,#switch button{min-height:42px}
+#switch button:focus-visible,#views button:focus-visible{outline-offset:-3px}
+#detail .block:first-of-type{padding-top:16px;margin-top:16px}
+#detail .block:first-of-type .stat:first-child strong{color:#106e61}
+.breakdown{border-top:1px solid var(--rule);margin-top:9px}
+.breakdown summary{padding:13px 4px 6px;color:#304363}
+.breakdown summary small{margin-left:12px;font-weight:490;color:var(--muted)}
+.breakdown .scroll{max-height:345px;margin:8px 0}
+.breakdown th:first-child{max-width:min(45vw,450px);padding-left:12px;overflow-wrap:anywhere;white-space:normal}
+.breakdown thead th{position:sticky;top:0;z-index:2}
+.breakdown thead th:first-child{z-index:3}
+.breakdown td,.breakdown th{font-size:14px;padding-block:9px}
+.warning,#bill-state,#ops-status{color:#9d4414;display:block;margin:6px 0}
+#operations .title{padding-bottom:6px}
+.description{padding:0 27px 18px;font-size:14px}
+#operations .scroll+p{padding-top:16px}
+#operations table{font-size:14px}
+#operations td{font-size:14px}#operations td button{min-height:34px;padding:5px 12px}
+#operations td:last-child:has(button){position:sticky;right:0;background:white}
+#operations th:first-child{max-width:195px;white-space:normal;overflow-wrap:anywhere}
+.quotas{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)}
+.quotas>div{padding:19px 27px;min-width:0;border-left:1px solid var(--rule)}
+.quotas strong{display:block;font-size:24px;letter-spacing:-.035em;margin:4px 0 10px}
+.quotas p{font-size:14px;margin-top:8px}.quotas small{color:var(--muted)}.due{display:block;color:#a0440f;font-weight:650}
+#bill{grid-template-columns:1fr 1fr}#bill label{min-width:0}#bill input,#bill select{display:block;margin-top:5px;width:100%;min-height:42px}
+@media(max-width:800px){.quotas{grid-template-columns:1fr}.quotas>div{border-top:1px solid var(--rule);padding:15px}.description{padding:0 15px 15px}.modes{flex-wrap:wrap;gap:7px 16px}.modes button{font-size:14px}.modes label{font-size:12px;margin-left:0}.modes input{margin:0}#views,#switch{gap:14px}#operations th:first-child{max-width:34vw;padding-inline:10px}#operations td:last-child:has(button){padding-inline:6px}#bill input{font-size:14px;padding:5px}#payment{padding:16px}.breakdown th:first-child{max-width:38vw}}
+@media(max-width:385px){.modes{column-gap:12px}.modes button{font-size:13px}.modes label{width:100%;justify-content:flex-end}#views button{font-size:13px}}
+#numbers>div{padding-inline:clamp(11px,1.3vw,22px)}
+#numbers strong{font-size:clamp(23px,2.15vw,34px)}
+@media(min-width:791px) and (max-width:1090px){#numbers{display:grid;grid-template-columns:repeat(3,1fr);row-gap:18px}#numbers>div:nth-child(4){border-left:0}}
+@media(max-width:790px){#numbers>div:last-child{grid-column:auto;display:block;padding:15px 13px}#numbers>div:last-child strong{font-size:23px}#numbers small{overflow-wrap:anywhere}#numbers span{font-size:13px}}
+@media(max-width:380px){#numbers strong{font-size:21px}.modes label{margin-left:0}#numbers>div:last-child small{display:block}}
