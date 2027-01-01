@@ -252,10 +252,14 @@ function compare(){
  tableRows=model.rows.map((r,i)=>[cell=>{
   const b=btn(cell,null,()=>choose(r.site),hue(i));node('i',b);b.append(r.name+(r.error?' · 연결 확인':r.custom&&!r.enabled?' · 중지':''))
  },...values(r)[view]])
- table(box,['사이트',...groupCols[view]],tableRows,true)
+ if(view==='visitors'){
+  const fields=[0,1,2,5,6,7,8,10,11]
+  const titles=['GA4 전체','GA4 활성','직접·외부 진입','영역 페이지뷰','다른 호스트 ≈','확인된 봇 ≈','자동화 ≈','브라우저 진입 ≈','집계 시작 KST']
+  table(box,['사이트',...titles],tableRows.map(row=>[row[0],...fields.map(i=>row[i+1])]),true)
+ }else table(box,['사이트',...groupCols[view]],tableRows,true)
  fileRows=[['사이트','도메인','조회 시각 KST','조회 일수',...Object.values(groupCols).flat(),'주간 인용 기준','Google AI 시작','Google AI 끝','일반 검색 시작','일반 검색 끝','GA4 시작','GA4 끝','Cloudflare 시작','Cloudflare 끝','Cloudflare 수집 KST','GA4 수집 KST','일반 검색 수집 KST','조회 상태'],
  ...model.rows.map(r=>[r.name,r.site,kst(model.at),days,...Object.values(values(r)).flat(),r.probe?.week,r.search?.google?.start,r.search?.google?.end,r.extra?.web?.start,r.extra?.web?.end,r.extra?.ga?.start,r.extra?.ga?.end,r.extra?.cloud?.start,r.extra?.cloud?.end,...['cloud','ga','web'].map(k=>r.extra?.[k]?.at?kst(r.extra[k].at):''),warning(r)])]
- $('#legend').textContent=({visitors:'GA4 전체는 동의 후 이벤트가 측정된 사용자입니다. 직접·외부 진입은 사용자 동작이 확인된 횟수입니다. ≈ 열은 Cloudflare의 별도 HTML 표본 추정치로, 페이지뷰와 합계가 다를 수 있습니다.',cloud:'Cloudflare 영역 전체 · UTC 기준. 정적 파일, 봇, 하위 도메인도 포함합니다. 적중률은 요청 건수 기준입니다.',ga:'GA4 · 동의한 공개 사이트 방문 기준입니다. 30분은 속성 전체, 어제와 선택 기간은 한국 시간입니다.',web:'Search Console · 미국 태평양 시간 이틀 전까지의 확정 웹 검색 실적입니다. 자료가 없는 날은 대시입니다.',traffic:'Cloudflare는 영역 전체 요청(UTC), 브라우저 열람은 정상 HTML 응답(KST)입니다. 직접·외부 진입은 사용자 동작을 확인한 횟수로 새 집계가 시작된 이후만 포함합니다. GA4는 동의 기준이며 0이어도 실제 방문이 있을 수 있습니다.',search:'인용은 주간 질문, Bing은 가져온 보고서, Google AI와 개선 적용은 28일 기준입니다. 일반 검색에는 선택한 기간이 적용됩니다.',goals:'회원은 현재 기준이며 나머지 수치는 선택한 기간 기준입니다. 전환은 사이트별 목표를 달성한 AI 유입 방문입니다.'})[view]+' 사이트 이름을 선택하면 세부 내역을 볼 수 있습니다.'
+ $('#legend').textContent=({visitors:'GA4 전체는 동의 후 이벤트가 측정된 사용자입니다. 직접·외부 진입은 사용자 동작이 확인된 횟수입니다. ≈ 열은 Cloudflare의 별도 HTML 표본 추정치입니다. 직접·외부 진입은 새 집계 시작 이후만, 브라우저 진입은 선택 기간 전체를 다룹니다.',cloud:'Cloudflare 영역 전체 · UTC 기준. 정적 파일, 봇, 하위 도메인도 포함합니다. 적중률은 요청 건수 기준입니다.',ga:'GA4 · 동의한 공개 사이트 방문 기준입니다. 30분은 속성 전체, 어제와 선택 기간은 한국 시간입니다.',web:'Search Console · 미국 태평양 시간 이틀 전까지의 확정 웹 검색 실적입니다. 자료가 없는 날은 대시입니다.',traffic:'Cloudflare는 영역 전체 요청(UTC), 브라우저 열람은 정상 HTML 응답(KST)입니다. 직접·외부 진입은 사용자 동작을 확인한 횟수로 새 집계가 시작된 이후만 포함합니다. GA4는 동의 기준이며 0이어도 실제 방문이 있을 수 있습니다.',search:'인용은 주간 질문, Bing은 가져온 보고서, Google AI와 개선 적용은 28일 기준입니다. 일반 검색에는 선택한 기간이 적용됩니다.',goals:'회원은 현재 기준이며 나머지 수치는 선택한 기간 기준입니다. 전환은 사이트별 목표를 달성한 AI 유입 방문입니다.'})[view]+' 사이트 이름을 선택하면 세부 내역을 볼 수 있습니다.'
  const issues=model.rows.map(r=>warning(r)?r.name+' '+warning(r):'').filter(Boolean)
  if(issues.length)node('span',$('#legend'),issues.join(' · '),'warning')
 }

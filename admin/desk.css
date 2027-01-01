@@ -119,3 +119,6 @@ dialog h3{margin-top:22px}dialog textarea{background:var(--soft);font-size:14px;
 @media(max-width:380px){#numbers strong{font-size:21px}.modes label{margin-left:0}#numbers>div:last-child small{display:block}}
 .block .notice{background:#f0f6fc;color:#244968;border-left:3px solid #487ca9;padding:12px 14px;margin:12px 0;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
 .block h4{margin:24px 0 8px;font-size:16px;letter-spacing:-.02em}
+#matrix th[scope=row] button{min-width:118px}
+#matrix tr>:not(:first-child,:last-child){padding-inline:12px}
+@media(max-width:680px){#matrix th[scope=row] button{min-width:105px;font-size:13px}#matrix th:first-child{padding-right:8px}}
