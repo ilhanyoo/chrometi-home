@@ -121,7 +121,7 @@ all('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;compare()})
 $('#pick').onchange=e=>choose(e.target.value,false)
 $('#series').onchange=draw
 const external={people:['ga',7],zone:['cloud',1],zoneViews:['cloud',2],active:['ga',1],web:['web',1],clicks:['web',2]}
-const value=(r,key)=>key==='unique'?r.edge?.unique?.people:key==='entry'?r.edge?.navigation?.entries:external[key]?({people:r.extra?.ga?.totalUsers,zone:r.extra?.cloud?.totals?.[0],zoneViews:r.extra?.cloud?.totals?.[1],active:r.extra?.ga?.users,web:r.extra?.web?.impressions,clicks:r.extra?.web?.clicks})[key]:key==='pages'?r.edge?.totals.browser?.pages:r.edge?.totals[key]?.requests
+const value=(r,key)=>key==='unique'||key==='server'?r.edge?.[key]?.people:key==='entry'?r.edge?.navigation?.entries:external[key]?({people:r.extra?.ga?.totalUsers,zone:r.extra?.cloud?.totals?.[0],zoneViews:r.extra?.cloud?.totals?.[1],active:r.extra?.ga?.users,web:r.extra?.web?.impressions,clicks:r.extra?.web?.clicks})[key]:key==='pages'?r.edge?.totals.browser?.pages:r.edge?.totals[key]?.requests
 function choose(site,scroll=true){
  selected=site;compare();detail()
  if(scroll)$('#focus').scrollIntoView({block:'start'})
@@ -148,7 +148,7 @@ function draw(){
  const key=$('#series').value,chart=$('#chart'),share=$('#share'),rows=model.rows
  share.replaceChildren();chart.replaceChildren()
  node('h3',share,'사이트별 '+$('#series').selectedOptions[0].textContent)
- if(key==='unique')node('small',share,'차트는 일별, 아래는 선택 기간 전체입니다. 사이트 간에는 중복될 수 있습니다.')
+ if(key==='unique'||key==='server')node('small',share,'차트는 일별, 아래는 선택 기간 전체입니다. 사이트 간에는 중복될 수 있습니다.')
  const sum=total(rows.map(r=>value(r,key)))
  for(const [i,r] of rows.entries()){
   const n=value(r,key),b=btn(share,null,()=>choose(r.site),hue(i)),line=node('div',b,null,'shareline')
@@ -156,7 +156,7 @@ function draw(){
   if(Number.isFinite(n)){const m=node('meter',b);m.min=0;m.max=sum||1;m.value=n;m.setAttribute('aria-label',r.name+' '+pct(n,sum))}
  }
  const ext=external[key]
- const hourly=key!=='unique'&&!ext&&days===1
+ const hourly=key!=='unique'&&key!=='server'&&!ext&&days===1
  const count=hourly?+kst(model.at).slice(11,13)+1:days
  const end=ext&&rows.find(r=>r.extra?.[ext[0]]?.end)?.extra[ext[0]].end
  const keys=Array.from({length:count},(_,i)=>{
@@ -165,7 +165,7 @@ function draw(){
   return hourly?dt.slice(0,13)+':00':dt.slice(0,10)
  })
  const col=key==='pages'?7:1+kinds.indexOf(key)
- const series=keys.map(label=>rows.map(r=>key==='unique'?r.edge?.unique?.daily?.find(x=>x[0]===label)?.[1]??null:key==='entry'?r.edge?.navigation?.rows.find(x=>x[0]===label)?.[3]??null:ext?r.extra?.[ext[0]]?.daily?.find(x=>x[0]===label)?.[ext[1]]??null:r.edge?.rows.find(x=>x[0]===label)?.[col]??null))
+ const series=keys.map(label=>rows.map(r=>key==='unique'||key==='server'?r.edge?.[key]?.daily?.find(x=>x[0]===label)?.[1]??null:key==='entry'?r.edge?.navigation?.rows.find(x=>x[0]===label)?.[3]??null:ext?r.extra?.[ext[0]]?.daily?.find(x=>x[0]===label)?.[ext[1]]??null:r.edge?.rows.find(x=>x[0]===label)?.[col]??null))
  const sums=series.map(total)
  const w=Math.max(chart.clientWidth,210),h=192,base=h-24,x0=45,dx=(w-x0)/count
  const max=Math.max(1,...sums.map(n=>n||0))
@@ -223,8 +223,8 @@ function table(where,titles,lines,kind=false){
 }
 const perPerson=(views,people)=>Number.isFinite(views)&&people>0?Math.round(100*views/people)/100:null
 const groupCols={
- unique:['추정 순방문자','확인 열람','1인당 열람','초기 조작 인원','GA4 전체','GA4 활성','집계 범위','측정 시작 KST'],
- traffic:['추정 순방문자','Cloudflare 요청','브라우저 열람','직접·외부 진입','GA4 전체','GA4 활성','세션','검색 클릭','검색 봇','AI 봇','기간 내 첫 집계'],
+ unique:['화면 확인 ≈','서버 추정 ≈','초기 조작 ≈','확인 열람','1인당 열람','GA4 전체','집계 범위','화면 측정 시작 KST','서버 측정 시작 KST'],
+ traffic:['화면 확인 순방문자','Cloudflare 요청','브라우저 열람','직접·외부 진입','GA4 전체','GA4 활성','세션','검색 클릭','검색 봇','AI 봇','기간 내 첫 집계'],
  visitors:['GA4 전체 사용자','GA4 활성 사용자','직접·외부 진입','사용자 동작 열람','일반 문서 열람','Cloudflare 페이지뷰','다른 호스트 ≈','확인된 봇 ≈','자동화 추정 ≈','본사이트 브라우저 ≈','브라우저 진입 ≈','진입 집계 시작 KST'],
  cloud:['전체 요청','페이지뷰','전송량 (GB)','캐시 응답','캐시 적중률','캐시 전송 (GB)','위협 요청','UTC 기준일'],
  ga:['최근 30분','활성 사용자','어제 활성','해외 활성','신규 사용자','세션','화면 조회','참여율','평균 세션 (초)'],
@@ -233,10 +233,10 @@ const groupCols={
  goals:['현재 회원','신규 가입','진단 완료','결제 건수','AI 유입','전환 방문','전환율']
 }
 function values(r){
- const u=r.edge?.unique
+ const u=r.edge?.unique,n=r.edge?.server
  const t=r.traffic,f=r.figures,g=r.extra?.ga,s=r.extra?.web,a=r.search?.google,p=r.probe
  return {
- unique:[value(r,'unique'),u?.views,perPerson(u?.views,u?.people),u?.engaged,g?.totalUsers,g?.users,u?(u.partial?'부분 집계':'전체 기간'):(r.custom?'연동 필요':'확인 대기'),u?kst(u.since):null],
+ unique:[u?.people,n?.people,u?.engaged,u?.views,perPerson(u?.views,u?.people),g?.totalUsers,u&&n?(u.partial||n.partial?'부분 집계':'전체 기간'):(r.custom?'연동 필요':'확인 대기'),u?kst(u.since):null,n?kst(n.since):null],
  traffic:[value(r,'unique'),value(r,'zone'),value(r,'pages'),value(r,'entry'),g?.totalUsers,g?.users,g?.sessions,s?.clicks,value(r,'search'),value(r,'ai'),r.edge?.first?.slice(5)??(r.custom?(r.enabled?'코드 수신 대기':'집계 중지'):'자료 대기')],
  visitors:[g?.totalUsers,g?.users,value(r,'entry'),r.edge?.navigation?.activated,r.edge?.navigation?.pages,r.extra?.cloud?.totals?.[1],...['sub','verified','automated','browser','entries'].map(key=>r.extra?.cloud?.split?.[key]),r.edge?.navigation?.first],
  cloud:cloudValues(r.extra?.cloud),
@@ -265,7 +265,7 @@ function compare(){
  }else table(box,['사이트',...groupCols[view]],tableRows,true)
  fileRows=[['사이트','도메인','조회 시각 KST','조회 일수',...Object.values(groupCols).flat(),'주간 인용 기준','Google AI 시작','Google AI 끝','일반 검색 시작','일반 검색 끝','GA4 시작','GA4 끝','Cloudflare 시작','Cloudflare 끝','Cloudflare 수집 KST','GA4 수집 KST','일반 검색 수집 KST','조회 상태'],
  ...model.rows.map(r=>[r.name,r.site,kst(model.at),days,...Object.values(values(r)).flat(),r.probe?.week,r.search?.google?.start,r.search?.google?.end,r.extra?.web?.start,r.extra?.web?.end,r.extra?.ga?.start,r.extra?.ga?.end,r.extra?.cloud?.start,r.extra?.cloud?.end,...['cloud','ga','web'].map(k=>r.extra?.[k]?.at?kst(r.extra[k].at):''),warning(r)])]
- $('#legend').textContent=({unique:'공개 페이지를 2초 이상 보거나 그 전에 직접 조작한 방문을 집계합니다. 표는 선택 기간 전체의 순방문자입니다. 위 차트에서 추정 순방문자를 선택하면 일별로 비교할 수 있습니다. 측정 시작 전 날짜는 포함하지 않습니다. GA4는 별도 동의 기준입니다.',visitors:'GA4 전체는 동의 후 이벤트가 측정된 사용자입니다. 직접·외부 진입은 사용자 동작이 확인된 횟수입니다. ≈ 열은 Cloudflare의 별도 HTML 표본 추정치입니다. 직접·외부 진입은 새 집계 시작 이후만, 브라우저 진입은 선택 기간 전체를 다룹니다.',cloud:'Cloudflare 영역 전체 · UTC 기준. 정적 파일, 봇, 하위 도메인도 포함합니다. 적중률은 요청 건수 기준입니다.',ga:'GA4 · 동의한 공개 사이트 방문 기준입니다. 30분은 속성 전체, 어제와 선택 기간은 한국 시간입니다.',web:'Search Console · 미국 태평양 시간 이틀 전까지의 확정 웹 검색 실적입니다. 자료가 없는 날은 대시입니다.',traffic:'Cloudflare는 영역 전체 요청(UTC), 브라우저 열람은 정상 HTML 응답(KST)입니다. 직접·외부 진입은 사용자 동작을 확인한 횟수로 새 집계가 시작된 이후만 포함합니다. GA4는 동의 기준이며 0이어도 실제 방문이 있을 수 있습니다.',search:'인용은 주간 질문, Bing은 가져온 보고서, Google AI와 개선 적용은 28일 기준입니다. 일반 검색에는 선택한 기간이 적용됩니다.',goals:'회원은 현재 기준이며 나머지 수치는 선택한 기간 기준입니다. 전환은 사이트별 목표를 달성한 AI 유입 방문입니다.'})[view]+' 사이트 이름을 선택하면 세부 내역을 볼 수 있습니다.'
+ $('#legend').textContent=({unique:'≈ 열은 선택 기간 전체의 순방문자 추정치입니다. 화면 확인은 페이지를 2초 이상 보거나 그 전에 조작한 경우입니다. 서버 추정에는 빠른 이탈과 스크립트 차단 환경도 포함될 수 있습니다. 두 값은 합산하지 않습니다. 측정 전 날짜는 제외합니다.',visitors:'GA4 전체는 동의 후 이벤트가 측정된 사용자입니다. 직접·외부 진입은 사용자 동작이 확인된 횟수입니다. ≈ 열은 Cloudflare의 별도 HTML 표본 추정치입니다. 직접·외부 진입은 새 집계 시작 이후만, 브라우저 진입은 선택 기간 전체를 다룹니다.',cloud:'Cloudflare 영역 전체 · UTC 기준. 정적 파일, 봇, 하위 도메인도 포함합니다. 적중률은 요청 건수 기준입니다.',ga:'GA4 · 동의한 공개 사이트 방문 기준입니다. 30분은 속성 전체, 어제와 선택 기간은 한국 시간입니다.',web:'Search Console · 미국 태평양 시간 이틀 전까지의 확정 웹 검색 실적입니다. 자료가 없는 날은 대시입니다.',traffic:'Cloudflare는 영역 전체 요청(UTC), 브라우저 열람은 정상 HTML 응답(KST)입니다. 직접·외부 진입은 사용자 동작을 확인한 횟수로 새 집계가 시작된 이후만 포함합니다. GA4는 동의 기준이며 0이어도 실제 방문이 있을 수 있습니다.',search:'인용은 주간 질문, Bing은 가져온 보고서, Google AI와 개선 적용은 28일 기준입니다. 일반 검색에는 선택한 기간이 적용됩니다.',goals:'회원은 현재 기준이며 나머지 수치는 선택한 기간 기준입니다. 전환은 사이트별 목표를 달성한 AI 유입 방문입니다.'})[view]+' 사이트 이름을 선택하면 세부 내역을 볼 수 있습니다.'
  const issues=model.rows.map(r=>warning(r)?r.name+' '+warning(r):'').filter(Boolean)
  if(issues.length)node('span',$('#legend'),issues.join(' · '),'warning')
 }
@@ -410,13 +410,14 @@ const countryNames=new Intl.DisplayNames('ko',{type:'region'})
 const country=s=>/^[A-Z]{2}$/.test(s)?countryNames.of(s)||s:s
 function reportsUI(r,block){
  const {ga:g,cloud:z,web:w,live:l}=r.extra||{}
- const nav=r.edge?.navigation, split=z?.split, u=r.edge?.unique
+ const nav=r.edge?.navigation, split=z?.split, u=r.edge?.unique, n=r.edge?.server
  const people=block('순방문자 추정',[
-  ['추정 순방문자',u?.people],['확인 열람',u?.views],['1인당 열람',perPerson(u?.views,u?.people)],['초기 조작 인원',u?.engaged],['GA4 전체 사용자',g?.totalUsers],['GA4 활성 사용자',g?.users]
- ],u?(u.partial?'부분 집계 · ':'전체 기간 · ')+'측정 시작 '+kst(u.since)+' KST · 사이트별로 선택 기간 전체의 중복을 제거합니다.':'순방문자 집계를 아직 확인하지 못했습니다. 수신 전까지 대시로 표시합니다.')
+  ['화면 확인 순방문자',u?.people],['서버 추정 순방문자',n?.people],['확인 열람',u?.views],['1인당 열람',perPerson(u?.views,u?.people)],['초기 조작 인원',u?.engaged],['GA4 전체 사용자',g?.totalUsers],['GA4 활성 사용자',g?.users]
+ ],u?(u.partial||n?.partial?'부분 집계 · ':'전체 기간 · ')+'화면 확인 시작 '+kst(u.since)+' KST · 서버 추정 시작 '+(n?kst(n.since)+' KST':'대기 중')+' · 선택 기간 전체에서 중복을 줄입니다.':'순방문자 집계를 아직 확인하지 못했습니다. 수신 전까지 대시로 표시합니다.')
+ node('p',people,'서버 추정은 브라우저가 요청한 정상 공개 문서 기준입니다. 빠른 이탈과 스크립트가 차단된 방문도 포함될 수 있습니다. 화면 확인은 브라우저의 통계 거부 설정과 자동화 여부를 추가 확인합니다. 두 값의 차이만으로 봇 수나 이탈 수를 확정할 수 없습니다.','foot')
  node('p',people,'봇과 테스트를 걸러낸 뒤 페이지가 2초간 보이거나 그 전에 사용자가 조작하면 열람 1회로 셉니다. 초기 조작 인원은 첫 2초 안에 터치·클릭·키 입력·휠 동작이 확인된 순방문자 추정치입니다.','foot')
  node('p',people,'IP와 운영체제·브라우저 종류를 순간적으로 비교해 합산합니다. 통계에 원본 IP나 방문자별 식별값은 저장하지 않습니다. 공용 네트워크에서는 인원이 적게, 기기·브라우저나 네트워크가 바뀌면 많게 잡힐 수 있습니다. 추적 거부, 차단 설정과 위장 봇도 결과에 영향을 줍니다.','foot')
- breakdown(people,'일별 순방문자와 열람',['날짜 KST','추정 순방문자','확인 열람','1인당 열람','초기 조작 인원'],u?.daily?.map(([date,n,a,v])=>[date,n,v,perPerson(v,n),a]),true)
+ breakdown(people,'일별 순방문자와 열람',['날짜 KST','화면 확인 ≈','서버 추정 ≈','확인 열람','1인당 열람','초기 조작 ≈'],u?.daily?.map(([date,c,a,v])=>[date,c,n?.daily?.find(x=>x[0]===date)?.[1],v,perPerson(v,c),a]),true)
  const audience=block('방문자와 실제 진입 구분',[
   ['GA4 전체 사용자',g?.totalUsers],['GA4 활성 사용자',g?.users],['직접·외부 진입',nav?.entries],['사용자 동작 열람',nav?.activated],['일반 문서 열람',nav?.pages],['Cloudflare 페이지뷰',z?.totals?.[1]]
  ],nav?'기간 내 첫 진입 집계 '+nav.first+' KST · 집계 전 날짜는 제외했습니다.':'새 서버 집계 대기 중입니다. 집계 전 기간은 대시로 표시합니다.')
