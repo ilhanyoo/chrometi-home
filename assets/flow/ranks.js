@@ -7,7 +7,7 @@ window.chrometiRanks = {
       "강남역 화덕피자"
     ],
     "current": {
-      "at": 1798773330655,
+      "at": 1798859730512,
       "positions": [
         null,
         null,
@@ -17,7 +17,7 @@ window.chrometiRanks = {
       "excerpt": "구독자님의 권면으로 만든 영상입니다!\n04:52 나폴리회관"
     },
     "previous": {
-      "at": 1798686932503,
+      "at": 1798773330655,
       "positions": [
         null,
         null,
@@ -380,7 +380,7 @@ window.chrometiRanks = {
     ]
   },
   "video": {
-    "measured": "2027-01-01 12:15",
+    "measured": "2027-01-02 12:15",
     "categories": [
       {
         "name": "공기청정기",
@@ -1059,7 +1059,7 @@ window.chrometiRanks = {
   },
   "pages26": {
     "id": 26,
-    "at": 1798838373843,
+    "at": 1798889158085,
     "issues": [
       {
         "code": "menu-language",
@@ -1096,7 +1096,7 @@ window.chrometiRanks = {
   },
   "pages20": {
     "id": 20,
-    "at": 1798838373845,
+    "at": 1798889158087,
     "issues": [
       {
         "code": "signature",
